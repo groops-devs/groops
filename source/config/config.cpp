@@ -158,6 +158,8 @@ Bool Config::inputfileVariables(XmlNodePtr xmlNode, XmlAttrPtr label)
     fileName = StringParser::parse(label->getText(), fileName, stack.top().varList, resolved);
     if(!resolved)
       throw(Exception("In readConfig("+currentNodeName()+"."+label->getText()+", type=inputfileVariables)='"+fileName+"': unresolved variables"));
+    if(fileName.empty())
+      return FALSE;
 
     // check parentFileNames (infinite circular read?)
     for(const std::string &parentFileName : stack.top().parentFileNames)
@@ -331,14 +333,14 @@ XmlNodePtr Config::getChild(const std::string &name)
 
 /***********************************************/
 
-Bool Config::getConfigText(const std::string &name, const std::string &type, Config::Appearance mustSet,
-                           const std::string &defaultValue, const std::string &annotation, Bool parse, std::string &text)
+Bool Config::getConfigText(const std::string &name, const std::string &type, Config::Appearance mustSet, const std::string &defaultValue,
+                           const std::string &annotation, Bool parse, std::string &text, const std::vector<std::string> &variables)
 {
   if(createSchema)
   {
     if((mustSet == Config::DEFAULT) && defaultValue.empty())
       throw(Exception("In readConfig("+currentNodeName()+"."+name+", type="+type+"): Config::DEFAULT with empty defaultValue"));
-    xselement(name, type, mustSet, ONCE, defaultValue, annotation);
+    xselement(name, type, mustSet, ONCE, defaultValue, annotation, variables);
     return FALSE;
   }
 
@@ -367,12 +369,13 @@ Bool Config::getConfigText(const std::string &name, const std::string &type, Con
 
 /***********************************************/
 
-Bool Config::getConfigValue(const std::string &name, const std::string &type, Config::Appearance mustSet, const std::string &defaultValue, const std::string &annotation, Double &v)
+Bool Config::getConfigValue(const std::string &name, const std::string &type, Config::Appearance mustSet, const std::string &defaultValue,
+                            const std::string &annotation, Double &v, const std::vector<std::string> &variables)
 {
   std::string text;
   try
   {
-    if(!getConfigText(name, type, mustSet, defaultValue, annotation, TRUE, text))
+    if(!getConfigText(name, type, mustSet, defaultValue, annotation, TRUE, text, variables))
       return FALSE;
     v = ExpressionVariable::parse(text, stack.top().varList);
     return TRUE;
@@ -560,7 +563,7 @@ void Config::writeSchema(const std::string &fileName)
 
     // type definition finished, now the elements
     config.stack.top().type = SEQUENCE;
-    config.xscomplexElement("groops", Config::SEQUENCE, Config::MUSTSET, "", "GROOPS (Gravity Recovery Object Oriented Programming System)");
+    config.xscomplexElement("groops", Config::SEQUENCE, Config::MUSTSET, "", "GROOPS (Gravity Recovery Object Oriented Programming System)", {});
     renameDeprecatedConfig(config, "programme", "program", date2time(2020, 6, 3));
 
     // global section
@@ -622,7 +625,8 @@ void Config::xssimpleType(const std::string &name, const std::string &base)
 
 /***********************************************/
 
-void Config::xselement(const std::string &name, const std::string &type, Config::Appearance mustSet, Config::AppearanceCount count, const std::string &defaultValue, const std::string &annotation)
+void Config::xselement(const std::string &name, const std::string &type, Config::Appearance mustSet, Config::AppearanceCount count,
+                       const std::string &defaultValue, const std::string &annotation, const std::vector<std::string> &variables)
 {
   try
   {
@@ -638,8 +642,13 @@ void Config::xselement(const std::string &name, const std::string &type, Config:
       writeAttribute(xmlNode, "maxOccurs", "unbounded");
     if(!defaultValue.empty())
       writeAttribute(xmlNode, "default", defaultValue);
-    if(!annotation.empty())
-      writeXml(createXmlNode(xmlNode, "xs:annotation"), "xs:documentation", annotation);
+    if(!annotation.empty() || variables.size())
+    {
+      XmlNodePtr xmlAnnotation = createXmlNode(xmlNode, "xs:annotation");
+      if(!annotation.empty()) writeXml(xmlAnnotation, "xs:documentation", annotation);
+      // for(auto &name : variables)
+      //   writeXml(xmlAnnotation, "xs:appinfo", "var: "+name);
+    }
   }
   catch(std::exception &e)
   {
@@ -649,14 +658,20 @@ void Config::xselement(const std::string &name, const std::string &type, Config:
 
 /***********************************************/
 
-void Config::xscomplexElement(const std::string &name, Config::ComplexType type, Config::Appearance mustSet, const std::string &defaultValue, const std::string &annotation)
+void Config::xscomplexElement(const std::string &name, Config::ComplexType type, Config::Appearance mustSet, const std::string &defaultValue,
+                              const std::string &annotation, const std::vector<std::string> &variables)
 {
   try
   {
     XmlNodePtr xmlNode = createSchemaNode((stack.top().type == COMPLEXTYPE) ? "xs:complexType" : "xs:element");
     writeAttribute(xmlNode, "name", name);
-    if(!annotation.empty())
-      writeXml(createXmlNode(xmlNode, "xs:annotation"), "xs:documentation", annotation);
+    if(!annotation.empty() || variables.size())
+    {
+      XmlNodePtr xmlAnnotation = createXmlNode(xmlNode, "xs:annotation");
+      if(!annotation.empty()) writeXml(xmlAnnotation, "xs:documentation", annotation);
+      // for(auto &name : variables)
+      //   writeXml(xmlAnnotation, "xs:appinfo", "var: "+name);
+    }
 
     if(stack.top().type != Config::COMPLEXTYPE) // is not root level?
     {
@@ -875,11 +890,11 @@ Bool hasName(Config &config, const std::string &name, Config::Appearance mustSet
 
 /***********************************************/
 
-Bool readConfigSequence(Config &config, const std::string &name, Config::Appearance mustSet, const std::string &defaultValue, const std::string &annotation)
+Bool readConfigSequence(Config &config, const std::string &name, Config::Appearance mustSet, const std::string &defaultValue, const std::string &annotation, const std::vector<std::string> &variables)
 {
   if(isCreateSchema(config))
   {
-    config.xscomplexElement(name, Config::SEQUENCE, mustSet, defaultValue, annotation);
+    config.xscomplexElement(name, Config::SEQUENCE, mustSet, defaultValue, annotation, variables);
     return TRUE;
   }
 
@@ -913,11 +928,11 @@ void endSequence(Config &config)
 
 /***********************************************/
 
-Bool readConfigChoice(Config &config, const std::string &name, std::string &choice, Config::Appearance mustSet, const std::string &defaultValue, const std::string &annotation)
+Bool readConfigChoice(Config &config, const std::string &name, std::string &choice, Config::Appearance mustSet, const std::string &defaultValue, const std::string &annotation, const std::vector<std::string> &variables)
 {
   if(isCreateSchema(config))
   {
-    config.xscomplexElement(name, Config::CHOICE, mustSet, defaultValue, annotation);
+    config.xscomplexElement(name, Config::CHOICE, mustSet, defaultValue, annotation, variables);
     return TRUE;
   }
 
@@ -947,7 +962,7 @@ Bool readConfigChoiceElement(Config &config, const std::string &name, const std:
   {
     if(config.stack.top().type == Config::SEQUENCE) // is last choice element a SEQUENCE?
       endSequence(config);
-    config.xscomplexElement(name, Config::SEQUENCE, Config::MUSTSET, "", annotation);
+    config.xscomplexElement(name, Config::SEQUENCE, Config::MUSTSET, "", annotation, {});
     return TRUE;
   }
 
@@ -976,10 +991,11 @@ void endChoice(Config &config)
 /***********************************************/
 
 // read Int
-template<> Bool readConfig(Config &config, const std::string &name, Int &var, Config::Appearance mustSet, const std::string &defaultValue, const std::string &annotation)
+template<> Bool readConfig(Config &config, const std::string &name, Int &var, Config::Appearance mustSet, const std::string &defaultValue,
+                           const std::string &annotation, const std::vector<std::string> &variables)
 {
   Double v;
-  Bool   found = config.getConfigValue(name, "int", mustSet, defaultValue, annotation, v);
+  Bool   found = config.getConfigValue(name, "int", mustSet, defaultValue, annotation, v, variables);
   if(found)
     var = static_cast<Int>(round(v));
   return found;
@@ -988,10 +1004,11 @@ template<> Bool readConfig(Config &config, const std::string &name, Int &var, Co
 /***********************************************/
 
 // read UInt
-template<> Bool readConfig(Config &config, const std::string &name, UInt &var, Config::Appearance mustSet, const std::string &defaultValue, const std::string &annotation)
+template<> Bool readConfig(Config &config, const std::string &name, UInt &var, Config::Appearance mustSet, const std::string &defaultValue,
+                           const std::string &annotation, const std::vector<std::string> &variables)
 {
   Double v;
-  Bool   found = config.getConfigValue(name, "uint", mustSet, defaultValue, annotation, v);
+  Bool   found = config.getConfigValue(name, "uint", mustSet, defaultValue, annotation, v, variables);
   if(found)
     var = static_cast<UInt>(round(v));
   return found;
@@ -1000,10 +1017,11 @@ template<> Bool readConfig(Config &config, const std::string &name, UInt &var, C
 /***********************************************/
 
 // read Double
-template<> Bool readConfig(Config &config, const std::string &name, Double &var, Config::Appearance mustSet, const std::string &defaultValue, const std::string &annotation)
+template<> Bool readConfig(Config &config, const std::string &name, Double &var, Config::Appearance mustSet, const std::string &defaultValue,
+                           const std::string &annotation, const std::vector<std::string> &variables)
 {
   Double v;
-  Bool   found = config.getConfigValue(name, "double", mustSet, defaultValue, annotation, v);
+  Bool   found = config.getConfigValue(name, "double", mustSet, defaultValue, annotation, v, variables);
   if(found)
     var = v;
   return found;
@@ -1012,10 +1030,11 @@ template<> Bool readConfig(Config &config, const std::string &name, Double &var,
 /***********************************************/
 
 // read std::string
-template<> Bool readConfig(Config &config, const std::string &name, std::string &var, Config::Appearance mustSet, const std::string &defaultValue, const std::string &annotation)
+template<> Bool readConfig(Config &config, const std::string &name, std::string &var, Config::Appearance mustSet, const std::string &defaultValue,
+                           const std::string &annotation, const std::vector<std::string> &variables)
 {
   std::string text;
-  Bool found = config.getConfigText(name, "string", mustSet, defaultValue, annotation, TRUE, text);
+  Bool found = config.getConfigText(name, "string", mustSet, defaultValue, annotation, TRUE, text, variables);
   if(found)
     var = text;
   return found;
@@ -1024,10 +1043,11 @@ template<> Bool readConfig(Config &config, const std::string &name, std::string 
 /***********************************************/
 
 // read std::string
-template<> Bool readConfig(Config &config, const std::string &name, std::pair<std::string, VariableList> &var, Config::Appearance mustSet, const std::string &defaultValue, const std::string &annotation)
+template<> Bool readConfig(Config &config, const std::string &name, std::pair<std::string, VariableList> &var, Config::Appearance mustSet,
+                           const std::string &defaultValue, const std::string &annotation, const std::vector<std::string> &variables)
 {
   std::string text;
-  Bool found = config.getConfigText(name, "string", mustSet, defaultValue, annotation, FALSE, text);
+  Bool found = config.getConfigText(name, "string", mustSet, defaultValue, annotation, FALSE, text, variables);
   if(found)
   {
     Bool resolved = TRUE;
@@ -1043,10 +1063,11 @@ template<> Bool readConfig(Config &config, const std::string &name, std::pair<st
 /***********************************************/
 
 // read Bool
-template<> Bool readConfig(Config &config, const std::string &name, Bool &var, Config::Appearance mustSet, const std::string &defaultValue, const std::string &annotation)
+template<> Bool readConfig(Config &config, const std::string &name, Bool &var, Config::Appearance mustSet, const std::string &defaultValue,
+                           const std::string &annotation, const std::vector<std::string> &variables)
 {
   Double v;
-  Bool   found = config.getConfigValue(name, "boolean", mustSet, defaultValue, annotation, v);
+  Bool   found = config.getConfigValue(name, "boolean", mustSet, defaultValue, annotation, v, variables);
   if(found)
     var = static_cast<Bool>(v);
   return found;
@@ -1055,10 +1076,11 @@ template<> Bool readConfig(Config &config, const std::string &name, Bool &var, C
 /***********************************************/
 
 // read Angle
-template<> Bool readConfig(Config &config, const std::string &name, Angle &var, Config::Appearance mustSet, const std::string &defaultValue, const std::string &annotation)
+template<> Bool readConfig(Config &config, const std::string &name, Angle &var, Config::Appearance mustSet, const std::string &defaultValue,
+                           const std::string &annotation, const std::vector<std::string> &variables)
 {
   Double v;
-  Bool   found = config.getConfigValue(name, "angle", mustSet, defaultValue, annotation, v);
+  Bool   found = config.getConfigValue(name, "angle", mustSet, defaultValue, annotation, v, variables);
   if(found)
     var = Angle(v*DEG2RAD);
   return found;
@@ -1067,10 +1089,11 @@ template<> Bool readConfig(Config &config, const std::string &name, Angle &var, 
 /***********************************************/
 
 // read Time
-template<> Bool readConfig(Config &config, const std::string &name, Time &var, Config::Appearance mustSet, const std::string &defaultValue, const std::string &annotation)
+template<> Bool readConfig(Config &config, const std::string &name, Time &var, Config::Appearance mustSet, const std::string &defaultValue,
+                           const std::string &annotation, const std::vector<std::string> &variables)
 {
   Double v;
-  Bool   found = config.getConfigValue(name, "time", mustSet, defaultValue, annotation, v);
+  Bool   found = config.getConfigValue(name, "time", mustSet, defaultValue, annotation, v, variables);
   if(found)
     var = mjd2time(v);
   return found;
@@ -1079,10 +1102,11 @@ template<> Bool readConfig(Config &config, const std::string &name, Time &var, C
 /***********************************************/
 
 // read Doodson
-template<> Bool readConfig(Config &config, const std::string &name, Doodson &var, Config::Appearance mustSet, const std::string &defaultValue, const std::string &annotation)
+template<> Bool readConfig(Config &config, const std::string &name, Doodson &var, Config::Appearance mustSet, const std::string &defaultValue,
+                           const std::string &annotation, const std::vector<std::string> &variables)
 {
   std::string text;
-  Bool found = config.getConfigText(name, "doodson", mustSet, defaultValue, annotation, TRUE, text);
+  Bool found = config.getConfigText(name, "doodson", mustSet, defaultValue, annotation, TRUE, text, variables);
   if(found)
     var = Doodson(text);
   return found;
@@ -1091,10 +1115,11 @@ template<> Bool readConfig(Config &config, const std::string &name, Doodson &var
 /***********************************************/
 
 // read FileName
-template<> Bool readConfig(Config &config, const std::string &name, FileName &var, Config::Appearance mustSet, const std::string &defaultValue, const std::string &annotation)
+template<> Bool readConfig(Config &config, const std::string &name, FileName &var, Config::Appearance mustSet, const std::string &defaultValue,
+                           const std::string &annotation, const std::vector<std::string> &variables)
 {
   std::string text;
-  Bool found = config.getConfigText(name, "filename", mustSet, defaultValue, annotation, FALSE, text);
+  Bool found = config.getConfigText(name, "filename", mustSet, defaultValue, annotation, FALSE, text, variables);
   if(found)
   {
     Bool resolved = TRUE;
@@ -1110,10 +1135,11 @@ template<> Bool readConfig(Config &config, const std::string &name, FileName &va
 /***********************************************/
 
 // read Expression
-template<> Bool readConfig(Config &config, const std::string &name, ExpressionVariablePtr &var, Config::Appearance mustSet, const std::string &defaultValue, const std::string &annotation)
+template<> Bool readConfig(Config &config, const std::string &name, ExpressionVariablePtr &var, Config::Appearance mustSet,
+                           const std::string &defaultValue, const std::string &annotation, const std::vector<std::string> &variables)
 {
   std::string text;
-  Bool found = config.getConfigText(name, "expression", mustSet, defaultValue, annotation, FALSE, text);
+  Bool found = config.getConfigText(name, "expression", mustSet, defaultValue, annotation, FALSE, text, variables);
   if(found)
     var = std::make_shared<ExpressionVariable>(name, text, config.getVarList());
   return found;
@@ -1122,10 +1148,11 @@ template<> Bool readConfig(Config &config, const std::string &name, ExpressionVa
 /***********************************************/
 
 // read GnssType
-template<> Bool readConfig(Config &config, const std::string &name, GnssType &var, Config::Appearance mustSet, const std::string &defaultValue, const std::string &annotation)
+template<> Bool readConfig(Config &config, const std::string &name, GnssType &var, Config::Appearance mustSet, const std::string &defaultValue,
+                           const std::string &annotation, const std::vector<std::string> &variables)
 {
   std::string text;
-  Bool found = config.getConfigText(name, "gnssType", mustSet, defaultValue, annotation, TRUE, text);
+  Bool found = config.getConfigText(name, "gnssType", mustSet, defaultValue, annotation, TRUE, text, variables);
   if(found)
     var = GnssType(text);
   return found;
@@ -1134,11 +1161,12 @@ template<> Bool readConfig(Config &config, const std::string &name, GnssType &va
 /***********************************************/
 
 // read Program
-template<> Bool readConfig(Config &config, const std::string &name, ProgramConfig &var, Config::Appearance mustSet, const std::string &defaultValue, const std::string &annotation)
+template<> Bool readConfig(Config &config, const std::string &name, ProgramConfig &var, Config::Appearance mustSet, const std::string &defaultValue,
+                           const std::string &annotation, const std::vector<std::string> &variables)
 {
   if(isCreateSchema(config))
   {
-    config.xselement(name, "programType", mustSet, Config::UNBOUNDED, defaultValue, annotation);
+    config.xselement(name, "programType", mustSet, Config::UNBOUNDED, defaultValue, annotation, variables);
     return FALSE;
   }
 

@@ -2,7 +2,7 @@
 /**
 * @file archiveAscii.cpp
 *
-* @brief Write/read archives in ASCII format.
+* @brief Write/read archives in TEXT format.
 *
 * @author Torsten Mayer-Guerr
 * @date 2009-11-12

@@ -49,13 +49,13 @@ void SlrSinexDataHandling2Files::run(Config &config, Parallel::CommunicatorPtr /
     std::string              variableLoopStation, variableLoopSatellite;
     std::vector<std::string> stationNames;
 
-    readConfig(config, "outputfileRangeBiasStation",          fileNameRangeBiasStation,   Config::OPTIONAL, "rangeBias.{station}.txt",             "MISCVALUE [m]");
-    readConfig(config, "outputfileRangeBiasStationSatellite", fileNameRangeBiasSatellite, Config::OPTIONAL, "rangeBias.{station}.{satellite}.txt", "MISCVALUE [m]");
-    readConfig(config, "outputfileTimeBias",                  fileNameTimeBias,           Config::OPTIONAL, "timeBias.{station}.txt",              "MISCVALUES(bias [s], drift [s/d])");
-    readConfig(config, "variableLoopStation",                 variableLoopStation,        Config::DEFAULT,  "station",                             "variable name for station loop");
-    readConfig(config, "variableLoopSatellite",               variableLoopSatellite,      Config::DEFAULT,  "satellite",                           "variable name for satellite loop");
+    readConfig(config, "outputfileRangeBiasStation",          fileNameRangeBiasStation,   Config::OPTIONAL, "rangeBias.{station}.txt",             "MISCVALUE [m], loop variable: <variableLoopStation>", {"_specialVars"});
+    readConfig(config, "outputfileRangeBiasStationSatellite", fileNameRangeBiasSatellite, Config::OPTIONAL, "rangeBias.{station}.{satellite}.txt", "MISCVALUE [m], loop variables: <variableLoopStation>, <variableLoopSatellite>", {"_specialVars"});
+    readConfig(config, "outputfileTimeBias",                  fileNameTimeBias,           Config::OPTIONAL, "timeBias.{station}.txt",              "MISCVALUES(bias [s], drift [s/d]), loop variable: <variableLoopStation>", {"_specialVars"});
+    readConfig(config, "variableLoopStation",                 variableLoopStation,        Config::DEFAULT,  "station",                             "variable name for station loop",   {"_defineSpecialVar"});
+    readConfig(config, "variableLoopSatellite",               variableLoopSatellite,      Config::DEFAULT,  "satellite",                           "variable name for satellite loop", {"_defineSpecialVar"});
     readConfig(config, "inputfileSinex",                      fileNameSinex,              Config::MUSTSET,  "ILRS_Data_Handling_File.snx",         "SINEX file (.snx)");
-    readConfig(config, "inputfileSatelliteId",                fileNameSatelliteId,        Config::OPTIONAL, "",                                    "table SP3 and satellite name");
+    readConfig(config, "inputfileSatelliteId",                fileNameSatelliteId,        Config::OPTIONAL, "",                                    "string table SP3 and satellite name");
     readConfig(config, "stationName",                         stationNames,               Config::OPTIONAL, "",                                    "convert only these stations");
     if(isCreateSchema(config)) return;
 

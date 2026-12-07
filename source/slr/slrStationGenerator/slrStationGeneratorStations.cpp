@@ -34,18 +34,18 @@ SlrStationGeneratorStations::SlrStationGeneratorStations(Config &config)
 {
   try
   {
-    readConfig(config, "inputfileStationList",               fileNameStationList,     Config::MUSTSET,  "{groopsDataDir}/slr/stations/stationList.txt", "ascii file with station names");
-    readConfig(config, "inputfileStationInfo",               fileNameStationInfo,     Config::MUSTSET,  "{groopsDataDir}/slr/stations/stationInfo/stationInfo.{station}.xml", "station metadata");
-    readConfig(config, "inputfileStationPosition",           fileNameStationPosition, Config::OPTIONAL, "{groopsDataDir}/slr/stations/position/slrf2020_CM/stationPosition.{station}.dat", "station position");
+    readConfig(config, "inputfileStationList",               fileNameStationList,     Config::MUSTSET,  "{groopsDataDir}/slr/stations/stationList.txt", "string list of station names, used to loop variable {station}");
+    readConfig(config, "inputfileStationInfo",               fileNameStationInfo,     Config::MUSTSET,  "{groopsDataDir}/slr/stations/stationInfo/stationInfo.{station}.xml", "platform file, loop variable {station}", {"station"});
+    readConfig(config, "inputfileStationPosition",           fileNameStationPosition, Config::OPTIONAL, "{groopsDataDir}/slr/stations/position/slrf2020_CM/stationPosition.{station}.dat", "station position, loop variable {station}", {"station"});
     readConfig(config, "disableStationWithoutPosition",      disableWithoutPosition,  Config::DEFAULT,  "0",   "drop stations without apriori position");
-    readConfig(config, "inputfileObservations",              fileNameObs,             Config::OPTIONAL, "normalPoints_{satellite}_{station}_{loopTime:%D}.dat", "variable {station} {satellite} available");
-    readConfig(config, "accuracy",                           accuracyExpr,            Config::MUSTSET,  "if(abs(residual)>30, NAN, accuracy)", "[m] used for weighting, variables: {residual}, {accuracy}, {redundancy}, {laserWavelength}, {azimut}, {elevation}");
+    readConfig(config, "inputfileObservations",              fileNameObs,             Config::OPTIONAL, "normalPoints_{satellite}_{station}_{loopTime:%D}.dat", "loop variables {station} {satellite}", {"station", "satellite"});
+    readConfig(config, "accuracy",                           accuracyExpr,            Config::MUSTSET,  "if(abs(residual)>30, NAN, accuracy)", "[m] used for weighting, variables: {residual}, {accuracy}, {redundancy}, {laserWavelength}, {azimut}, {elevation}", {"residual", "accuracy", "redundancy", "laserWavelength", "azimut", "elevation"});
     readConfig(config, "loadingDisplacement",                gravityfield,            Config::DEFAULT,  "",    "loading deformation");
     readConfig(config, "tidalDisplacement",                  tides,                   Config::DEFAULT,  "",    "tidal deformation");
     readConfig(config, "ephemerides",                        ephemerides,             Config::OPTIONAL, "jpl", "for tidal deformation");
     readConfig(config, "inputfileDeformationLoadLoveNumber", deformationName,         Config::MUSTSET,  "{groopsDataDir}/loading/deformationLoveNumbers_CM_Gegout97.txt", "");
     readConfig(config, "inputfilePotentialLoadLoveNumber",   potentialName,           Config::OPTIONAL, "{groopsDataDir}/loading/loadLoveNumbers_Gegout97.txt", "if full potential is given and not only loading potential");
-    readConfig(config, "elevationCutOff",                    elevationCutOff,         Config::DEFAULT,  "5", "[degree] ignore observations below cutoff");
+    readConfig(config, "elevationCutOff",                    elevationCutOff,         Config::DEFAULT,  "5", "[deg] ignore observations below cutoff");
     readConfig(config, "interpolationDegree",                interpolationDegree,     Config::DEFAULT,  "7", "for position interpolation");
     if(isCreateSchema(config)) return;
   }

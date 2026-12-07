@@ -215,8 +215,7 @@ public:
   * @param minObsCountPerTrack Removes tracks that don't have enough observations.
   * @param lambda Regularization parameter (@see @a totalVariationDenoising) (e.g. @p lambda = 5 for GPS ground stations).
   * @param windowSize Size of the moving window used for the TEC smoothness evaluation. If 0, TEC is not analyzed.
-  * @param tecSigmaFactor Factor applied to moving standard deviation of AR model residuals to determine threshold for peak/outlier detection.
-  * @param extraTypes GPS L5 observations are handled separately due to temporal changing bias.*/
+  * @param tecSigmaFactor Factor applied to moving standard deviation of AR model residuals to determine threshold for peak/outlier detection. */
   void cycleSlipsDetection(ObservationEquationList &eqnList, UInt minObsCountPerTrack, Double lambda, UInt windowSize, Double tecSigmaFactor);
   void cycleSlipsDetection(ObservationEquationList &eqnList, GnssTrackPtr track, Double lambda, UInt windowSize, Double tecSigmaFactor);
 

@@ -34,8 +34,8 @@ ObservationTerrestrial::ObservationTerrestrial(Config &config)
     if(readConfigSequence(config, "rightHandSide", Config::MUSTSET, "", "input for observation vectors"))
     {
       readConfig(config, "inputfileGriddedData", fileNameGrid,   Config::MUSTSET,  "",                "");
-      readConfig(config, "observation",          exprValue,      Config::MUSTSET,  "data0",           "[SI units]");
-      readConfig(config, "sigma",                exprSigma,      Config::OPTIONAL, "sqrt(4*PI/area)", "accuracy, 1/sigma used as weighting");
+      readConfig(config, "observation",          exprValue,      Config::MUSTSET,  "data0",           "[SI units] (variables: gridded data...)", {"_gridVars"});
+      readConfig(config, "sigma",                exprSigma,      Config::OPTIONAL, "sqrt(4*PI/area)", "accuracy, 1/sigma used as weighting (variables: gridded data...)", {"_gridVars"});
       readConfig(config, "referencefield",       referencefield, Config::DEFAULT,  "",                "");
       endSequence(config);
     }

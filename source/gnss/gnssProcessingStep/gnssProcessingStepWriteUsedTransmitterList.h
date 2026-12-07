@@ -51,7 +51,7 @@ inline GnssProcessingStepWriteUsedTransmitterList::GnssProcessingStepWriteUsedTr
   try
   {
     readConfig(config, "selectTransmitters",            selectTransmitters,         Config::MUSTSET, "", "subset of used transmitters");
-    readConfig(config, "outputfileUsedTransmitterList", fileNameOutTransmitterList, Config::MUSTSET, "", "ascii file with PRNs");
+    readConfig(config, "outputfileUsedTransmitterList", fileNameOutTransmitterList, Config::MUSTSET, "", "string list of names of used PRNs");
   }
   catch(std::exception &e)
   {

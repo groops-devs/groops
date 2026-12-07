@@ -15,6 +15,9 @@
 static const char *docstring = R"(
 This program generates an \file{instrument file}{instrument},
 containing a time series.
+Extra \config{data} columns can be appended using expressions.
+A variable \verb|epoch| (MJD) (together with \verb|epochmean|, \verb|epochmin|, \ldots)
+can be used, see~\reference{dataVariables}{general.parser:dataVariables}.
 )";
 
 /***********************************************/
@@ -51,7 +54,7 @@ void TimeSeriesCreate::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
 
     readConfig(config, "outputfileTimeSeries", fileNameTimeSeries, Config::MUSTSET,  "", "instrument file");
     readConfig(config, "timeSeries",           timeSeries,         Config::MUSTSET,  "", "time series to be created");
-    readConfig(config, "data",                 dataExpr,           Config::OPTIONAL, "", "expression of output columns, extra 'epoch' variable");
+    readConfig(config, "data",                 dataExpr,           Config::OPTIONAL, "", "expression (variable: epoch...)", {"_epochVars"});
     if(isCreateSchema(config)) return;
 
     logStatus<<"create time series"<<Log::endl;

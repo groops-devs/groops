@@ -78,8 +78,8 @@ inline LoopSortAndRemoveDuplicates::LoopSortAndRemoveDuplicates(Config &config)
     readConfig(config, "sortString",             sortString,       Config::OPTIONAL, "",  "use {loopVariables}, sort alphabetically");
     readConfig(config, "descending",             descending,       Config::DEFAULT,  "0", "sorting descending instead of ascending");
     readConfig(config, "removeDuplicatesString", duplicatesString, Config::OPTIONAL, "",  "use {loopVariables}, remove duplicates (order is preserved)");
-    readConfig(config, "variableLoopIndex",      nameIndex,        Config::OPTIONAL, "",  "variable with index of current iteration (starts with zero)");
-    readConfig(config, "variableLoopCount",      nameCount,        Config::OPTIONAL, "",  "variable with total number of iterations");
+    readConfig(config, "variableLoopIndex",      nameIndex,        Config::OPTIONAL, "",  "variable with index of current iteration (starts with zero)", {"_defineLoopVar"});
+    readConfig(config, "variableLoopCount",      nameCount,        Config::OPTIONAL, "",  "variable with total number of iterations", {"_defineLoopVar"});
     readConfigCondition(config);
     if(isCreateSchema(config)) return;
 

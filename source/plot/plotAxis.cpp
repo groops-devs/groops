@@ -340,11 +340,11 @@ PlotAxisLabeled::PlotAxisLabeled(Config &config)
     grid       = 1;
 
     readConfig(config, "labels",           labels,          Config::MUSTSET,  "",             "tick labels (ticks are placed at their index. e.g. 0, 1, ..., 5)");
-    readConfig(config, "min",              exprMin,         Config::OPTIONAL, "0",            "minimum value of the axis");
-    readConfig(config, "max",              exprMax,         Config::OPTIONAL, "labelCount-1", "maximum values of the axis");
-    readConfig(config, "majorTickSpacing", exprAnnotation,  Config::OPTIONAL, "1",            "The boundary annotation.");
-    readConfig(config, "minorTickSpacing", exprFrame,       Config::OPTIONAL, "1",            "The spacing of the frame tick intervals.");
-    readConfig(config, "gridLineSpacing",  exprGrid,        Config::OPTIONAL, "1",            "The spacing of the grid line intervals");
+    readConfig(config, "min",              exprMin,         Config::OPTIONAL, "0",            "minimum value of the axis, variable labelCount",               {"labelCount"});
+    readConfig(config, "max",              exprMax,         Config::OPTIONAL, "labelCount-1", "maximum values of the axis, variable labelCount",              {"labelCount"});
+    readConfig(config, "majorTickSpacing", exprAnnotation,  Config::OPTIONAL, "1",            "The boundary annotation, variable labelCount",                 {"labelCount"});
+    readConfig(config, "minorTickSpacing", exprFrame,       Config::OPTIONAL, "1",            "The spacing of the frame tick intervals, variable labelCount", {"labelCount"});
+    readConfig(config, "gridLineSpacing",  exprGrid,        Config::OPTIONAL, "1",            "The spacing of the grid line intervals, variable labelCount",  {"labelCount"});
     readConfig(config, "gridLine",         gridLine,        Config::OPTIONAL, R"({"solid": {"width":"0.25", "color":"gray"}})", "The style of the grid lines.");
     readConfig(config, "color",            color,           Config::MUSTSET,  "",             "set the color of the axis and labels");
     readConfig(config, "orthogonalLabels", orthoLabels,     Config::DEFAULT,  "0",            "labels are oriented orthogonal to axis");

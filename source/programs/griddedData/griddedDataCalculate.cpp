@@ -85,22 +85,22 @@ void GriddedDataCalculate::run(Config &config, Parallel::CommunicatorPtr /*comm*
 
     readConfig(config, "outputfileGriddedData", fileNameOut, Config::OPTIONAL, "", "");
     readConfig(config, "inputfileGriddedData",  fileNamesIn, Config::MUSTSET,  "", "");
-    readConfig(config, "constant",              constExpr,   Config::OPTIONAL, "", "define a constant by name=value");
-    readConfig(config, "parameter",             paramExpr,   Config::OPTIONAL, "", "define a parameter by name[=value]");
-    readConfig(config, "leastSquares",          lsaExpr,     Config::OPTIONAL, "", "try to minimize the expression by adjustment of the parameters");
-    readConfig(config, "removalCriteria",       removeExpr,  Config::OPTIONAL, "", "points are removed if one criterion evaluates true. data0 is the first data field.");
-    readConfig(config, "longitude",             lonExpr,     Config::MUSTSET,  "longitude", "expression");
-    readConfig(config, "latitude",              latExpr,     Config::MUSTSET,  "latitude",  "expression");
-    readConfig(config, "height",                heightExpr,  Config::MUSTSET,  "height",    "expression");
-    readConfig(config, "area",                  areaExpr,    Config::OPTIONAL, "area",      "expression: e.g. deltaL * 2.0 * sin(deltaB/2.0) * cos(latitude/rho)");
-    readConfig(config, "value",                 valueExpr,   Config::OPTIONAL, R"(["data0"])", "expression to compute values (input columns are named data0, data1, ...)");
-    readConfig(config, "computeArea",           computeArea, Config::DEFAULT,  "0",         "automatically area computation of rectangular grids (overwrite area)");
+    readConfig(config, "constant",              constExpr,   Config::OPTIONAL, "", "define a constant by name=value",    {"_defineSpecialVar"});
+    readConfig(config, "parameter",             paramExpr,   Config::OPTIONAL, "", "define a parameter by name[=value]", {"_defineSpecialVar"});
+    readConfig(config, "leastSquares",          lsaExpr,     Config::OPTIONAL, "", "try to minimize the expression by adjustment of the parameters (variables: gridded data..., <constant>, <parameter>)", {"_specialVars", "_gridVars"});
+    readConfig(config, "removalCriteria",       removeExpr,  Config::OPTIONAL, "", "points are removed if one criterion evaluates true (variables: gridded data..., <constant>, <parameter>)", {"_specialVars", "_gridVars"});
+    readConfig(config, "longitude",             lonExpr,     Config::MUSTSET,  "longitude",    "expression (variables: gridded data..., <constant>, <parameter>)", {"_specialVars", "_gridVars"});
+    readConfig(config, "latitude",              latExpr,     Config::MUSTSET,  "latitude",     "expression (variables: gridded data..., <constant>, <parameter>)", {"_specialVars", "_gridVars"});
+    readConfig(config, "height",                heightExpr,  Config::MUSTSET,  "height",       "expression (variables: gridded data..., <constant>, <parameter>)", {"_specialVars", "_gridVars"});
+    readConfig(config, "area",                  areaExpr,    Config::OPTIONAL, "area",         "expression: e.g. deltaL * 2.0 * sin(deltaB/2.0) * cos(latitude/rho) (variables: gridded data..., <constant>, <parameter>)",         {"_specialVars", "_gridVars"});
+    readConfig(config, "value",                 valueExpr,   Config::OPTIONAL, R"(["data0"])", "expression (variables: gridded data..., <constant>, <parameter>)", {"_specialVars", "_gridVars"});
+    readConfig(config, "computeArea",           computeArea, Config::DEFAULT,  "0",            "automatically area computation of rectangular grids (overwrite area)");
     readConfig(config, "R",                     a,           Config::DEFAULT,  STRING_DEFAULT_GRS80_a, "reference radius for ellipsoidal coordinates");
     readConfig(config, "inverseFlattening",     f,           Config::DEFAULT,  STRING_DEFAULT_GRS80_f, "reference flattening for ellipsoidal coordinates");
-    if(readConfigSequence(config, "statistics", Config::OPTIONAL, "", ""))
+    if(readConfigSequence(config, "statistics", Config::OPTIONAL, "", "", {"_passSpecialVars"}))
     {
       readConfig(config, "outputfile", fileNameStatistics, Config::MUSTSET, "",         "matrix with one row, columns are user defined");
-      readConfig(config, "outColumn",  statisticsExpr,     Config::MUSTSET, "data0rms", "expression to compute statistics columns, data* are the outputColumns");
+      readConfig(config, "outColumn",  statisticsExpr,     Config::MUSTSET, "data0rms", "expression to compute statistics columns (variables: gridded data... of outputColumns, <constant>, <parameter>)", {"_specialVars", "_gridVars"});
       endSequence(config);
     }
     if(isCreateSchema(config)) return;

@@ -60,7 +60,7 @@ inline GnssProcessingStepForEachReceiverSeparately::GnssProcessingStepForEachRec
     GnssProcessingStepPtr processingSteps;
 
     readConfig(config, "selectReceivers",  selectReceivers,  Config::MUSTSET,  "",        "");
-    readConfig(config, "variableReceiver", variableReceiver, Config::OPTIONAL, "station", "variable is set for each receiver");
+    readConfig(config, "variableReceiver", variableReceiver, Config::OPTIONAL, "station", "variable is set for each receiver", {"_defineVar"});
     readConfigLater(config, "processingStep", processingSteps, configProcessingSteps, Config::MUSTSET, "", "steps are processed consecutively");
   }
   catch(std::exception &e)

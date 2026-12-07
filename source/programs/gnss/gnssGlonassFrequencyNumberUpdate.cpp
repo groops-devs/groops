@@ -48,11 +48,11 @@ void GnssGlonassFrequencyNumberUpdate::run(Config &config, Parallel::Communicato
     std::vector<std::string> prnList;
     std::string variableNamePrn;
 
-    readConfig(config, "outputfileTransmitterInfo",    fileNameOutTransmitterInfo,       Config::OPTIONAL, "",    "templated for PRN list (variableNamePrn)");
-    readConfig(config, "inputfileTransmitterInfo",     fileNameInTransmitterInfo,        Config::MUSTSET,  "",    "templated for PRN list (variableNamePrn)");
+    readConfig(config, "outputfileTransmitterInfo",    fileNameOutTransmitterInfo,       Config::OPTIONAL, "",    "loop variable <variableNamePrn>", {"_specialVars"});
+    readConfig(config, "inputfileTransmitterInfo",     fileNameInTransmitterInfo,        Config::MUSTSET,  "",    "loop variable <variableNamePrn>", {"_specialVars"});
     readConfig(config, "inputfilePrn2FrequencyNumber", fileNameInPrnSvn2FrequencyNumber, Config::MUSTSET,  "{groopsDataDir}/gnss/transmitter/glonassPrnSvn2FrequencyNumber.txt", "matrix with columns: GLONASS PRN, SVN, mjdStart, mjdEnd, frequencyNumber");
     readConfig(config, "prn",                          prnList,                          Config::OPTIONAL, "",    "PRN (e.g. R01) for transmitter info files");
-    readConfig(config, "variableNamePrn",              variableNamePrn,                  Config::OPTIONAL, "prn", "variable name for PRN in transmitter info files");
+    readConfig(config, "variableNamePrn",              variableNamePrn,                  Config::OPTIONAL, "prn", "variable name for PRN in transmitter info files", {"_defineSpecialVar"});
     if(isCreateSchema(config)) return;
 
     std::vector<Platform> transmitterInfos(prnList.size());

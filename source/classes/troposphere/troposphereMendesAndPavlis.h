@@ -68,7 +68,7 @@ inline TroposphereMendesAndPavlis::TroposphereMendesAndPavlis(Config &config)
 {
   try
   {
-    readConfig(config, "inputfileStationMeteorology", fileNameMeteo, Config::MUSTSET, "meteorology_{loopTime:%y}.{station}.dat",  "");
+    readConfig(config, "inputfileStationMeteorology", fileNameMeteo, Config::MUSTSET, "meteorology_{loopTime:%y}.{station}.dat", "loop variable {station}", {"station"});
     if(isCreateSchema(config)) return;
   }
   catch(std::exception &e)

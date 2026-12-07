@@ -1,7 +1,7 @@
 \section{Graphical User Interface (GUI)}\label{general.gui}
 
 The graphical user interface program \verb|groopsGui| enables the convenient creation of GROOPS config files.
-It uses the \href{https://qt.io}{Qt5 framework} for cross-platform support.
+It uses the \href{https://qt.io}{Qt framework} for cross-platform support.
 
 \fig{!ht}{1.0}{gui_overview}{fig:gui_overview}{Overview of the GUI (components mentioned below marked in red)}
 
@@ -12,18 +12,15 @@ This schema file can be created with the command:
 \begin{verbatim}
   groops --xsd <groopsDir>/groops.xsd
 \end{verbatim}
-At least one schema file has to be set via
-the menu \verb|Settings - Default Paths and Files|. Setting more than one schema files enables the \emph{schema selector} in the toolbar.
-The selected schema will be used when (re-)opening or creating a config file.
-This feature is useful when working with different versions of GROOPS at the same time.
+The schema file has to be set via the menu \verb|Settings - Default Paths and Files|.
 
 It is possible to set a \emph{template file} via the menu \verb|Settings - Default Paths and Files|. This can be any GROOPS config file.
 Whenever a new config file is created via the GUI, all global elements and programs defined in the template file are automatically created in the new config file.
-It is highly recommended to create a template file containing at least the global element \verb|groopsDataDir| of type \verb|filename|.
+It is highly recommended to create a template file containing at least the global element \configVar{groopsDataDir} of type \verb|filename|.
 This element is used as a \reference{variable}{general.parser} in most default file paths throughout many GROOPS programs.
 Thus, setting the path to the base directory containing all GROOPS data once in the template file, for example as
-\config{groopsDataDir}=\verb|/home/<user>/groops/data|, is the most convenient way to handle default paths in GROOPS.
-The template file can also contain other often-used global elements, for example \verb|tmpDir| or  \verb|timeStart| and  \verb|timeEnd|.
+\configVar{groopsDataDir}=\verb|/home/<user>/groops/data|, is the most convenient way to handle default paths in GROOPS.
+The template file can also contain other often-used global elements, for example \configVar{tmpDir} or \configVar{timeStart} and \configVar{timeEnd}.
 
 A \emph{working directory} can be set via \verb|Settings - Default Paths and Files|.
 This directory is used as the default directory in the save dialog of new config files.
@@ -58,7 +55,6 @@ Most basic features used to manipulate a config element are accessible via the c
 for example attributing \reference{loops and conditions}{general.loopsAndConditions} or setting an element global.
 Global elements automatically appear in the dropdown value list of config elements of the same type.
 Selecting a global element from the dropdown list as a value links this config element to the global element.
-In case the global element is removed, all linked elements' values are replaced by the value of the deleted global element.
 
 The sidebar features three widgets:
 \begin{itemize}
@@ -69,7 +65,7 @@ The sidebar features three widgets:
 
 In case the names of programs or config elements change over time, the GUI offers a rename feature to update outdated config files.
 The changes must be documented in the schema using GROOPS' rename feature. Affected elements will be marked with an icon and
-the context menu item \verb|Update name| will be available to change the element to the new name defined in the schema.
+can be changed to the new name defined in the schema.
 
 \subsection{Additional keyboard shortcuts}
 

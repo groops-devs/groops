@@ -59,10 +59,10 @@ void SlrComModel2RangeBiasStationSatellite::run(Config &config, Parallel::Commun
     std::string              variableLoopStation;
     std::vector<std::string> stationNames;
 
-    readConfig(config, "outputfileRangeBias",    fileNameOut,         Config::MUSTSET, "rangeBias.{station}.{satellite}.txt",  "MISCVALUE, variable {station} available");
-    readConfig(config, "inputfileSatelliteInfo", fileNamePlatform,    Config::MUSTSET, "{groopsDataDir}/slr/satellites/satelliteInfo/satelliteInfo.{satellite}.xml", "");
+    readConfig(config, "outputfileRangeBias",    fileNameOut,         Config::MUSTSET, "rangeBias.{station}.{satellite}.txt",  "MISCVALUE, loop variable: <variableLoopStation>", {"_specialVars"});
+    readConfig(config, "variableLoopStation",    variableLoopStation, Config::DEFAULT, "station", "variable name for station loop", {"_defineSpecialVar"});
+    readConfig(config, "inputfileSatelliteInfo", fileNamePlatform,    Config::MUSTSET, "{groopsDataDir}/slr/satellites/satelliteInfo/satelliteInfo.{satellite}.xml", "platform file");
     readConfig(config, "inputfile",              fileNameIn,          Config::MUSTSET, "com/com_<aji|et1|la2|las|lg1|lg2|str>.dat", "from Rodriguez model");
-    readConfig(config, "variableLoopStation",    variableLoopStation, Config::DEFAULT,  "station", "variable name for station loop");
     readConfig(config, "stationName",            stationNames,        Config::OPTIONAL, "",        "convert only these stations");
     if(isCreateSchema(config)) return;
 

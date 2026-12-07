@@ -59,10 +59,10 @@ void SimulateKeplerOrbit::run(Config &config, Parallel::CommunicatorPtr /*comm*/
       Angle  i, Omega, omega, M;
       readConfig(config, "majorAxis",         a,     Config::MUSTSET, "", "[m]");
       readConfig(config, "eccentricity",      e,     Config::MUSTSET, "", "[-]");
-      readConfig(config, "inclination",       i,     Config::MUSTSET, "", "[degree]");
-      readConfig(config, "ascendingNode",     Omega, Config::MUSTSET, "", "[degree]");
-      readConfig(config, "argumentOfPerigee", omega, Config::MUSTSET, "", "[degree]");
-      readConfig(config, "meanAnomaly",       M,     Config::MUSTSET, "", "[degree]");
+      readConfig(config, "inclination",       i,     Config::MUSTSET, "", "[deg]");
+      readConfig(config, "ascendingNode",     Omega, Config::MUSTSET, "", "[deg]");
+      readConfig(config, "argumentOfPerigee", omega, Config::MUSTSET, "", "[deg]");
+      readConfig(config, "meanAnomaly",       M,     Config::MUSTSET, "", "[deg]");
       readConfig(config, "time",              time0, Config::MUSTSET, "", "integration constants are valid at this epoch");
       if(!isCreateSchema(config))
       {

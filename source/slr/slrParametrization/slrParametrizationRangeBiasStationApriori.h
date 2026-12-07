@@ -58,7 +58,7 @@ inline SlrParametrizationRangeBiasStationApriori::SlrParametrizationRangeBiasSta
   try
   {
     readConfig(config, "selectStations",     selectorStations,  Config::MUSTSET, R"(["all"])", "");
-    readConfig(config, "inputfileRangeBias", fileNameRangeBias, Config::MUSTSET, "{groopsDataDir}/slr/stations/rangeBias/rangeBias.{station}.txt", "variable {station} available");
+    readConfig(config, "inputfileRangeBias", fileNameRangeBias, Config::MUSTSET, "{groopsDataDir}/slr/stations/rangeBias/rangeBias.{station}.txt", "loop variable {station}", {"station"});
     if(isCreateSchema(config)) return;
   }
   catch(std::exception &e)

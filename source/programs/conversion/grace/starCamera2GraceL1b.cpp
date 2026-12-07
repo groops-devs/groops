@@ -58,7 +58,7 @@ void StarCamera2GraceL1b::run(Config &config, Parallel::CommunicatorPtr /*comm*/
     std::string satelliteId;
 
     readConfig(config, "outputfile",               fileNameOut,    Config::MUSTSET,  "", "SCA1B");
-    readConfig(config, "inputfileHeader",          fileNameHeader, Config::OPTIONAL, "", "YAML Header, {epochmin}, {epochmax}, {epochcount} available");
+    readConfig(config, "inputfileHeader",          fileNameHeader, Config::OPTIONAL, "", "YAML Header, variables: {epoch...}");
     readConfig(config, "inputfileStarCamera",      fileNameSca,    Config::MUSTSET,  "", "STARCAMERA");
     readConfig(config, "inputfileStarCameraFlags", fileNameFlags,  Config::OPTIONAL, "", "MISCVALUES(sca_id, qual_rss, qualflg)");
     readConfig(config, "satelliteId",              satelliteId,    Config::MUSTSET,  "", "A, B, C or D");

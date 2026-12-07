@@ -47,7 +47,7 @@ void GnssSignalBias2Matrix::run(Config &config, Parallel::CommunicatorPtr /*comm
     std::vector<GnssType> types;
 
     readConfig(config, "outputfileMatrix",    fileNameMatrix,     Config::MUSTSET,  "", "");
-    readConfig(config, "outputfileTypes",     fileNameTypes,      Config::OPTIONAL, "", "ASCII list of types");
+    readConfig(config, "outputfileTypes",     fileNameTypes,      Config::OPTIONAL, "", "string list of types");
     readConfig(config, "inputfileSignalBias", fileNameSignalBias, Config::MUSTSET,  "", "");
     readConfig(config, "types",               types,              Config::OPTIONAL, "", "if not set, all types in the file are used");
     if(isCreateSchema(config)) return;

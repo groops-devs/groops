@@ -51,7 +51,7 @@ inline SlrProcessingStepWriteUsedStationList::SlrProcessingStepWriteUsedStationL
   try
   {
     readConfig(config, "selectStations",            selectorStations,        Config::MUSTSET, "", "subset of used stations");
-    readConfig(config, "outputfileUsedStationList", fileNameUsedStationList, Config::MUSTSET, "output/stationList.txt", "ascii file with names of used stations");
+    readConfig(config, "outputfileUsedStationList", fileNameUsedStationList, Config::MUSTSET, "output/stationList.txt", "string list of used stations");
   }
   catch(std::exception &e)
   {

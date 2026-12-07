@@ -79,7 +79,7 @@
     <main class="container px-0 pt-2 top-buffer">
         <div id="content" class="container">
             <h1 id="general.fileFormat">File formats</h1><p>
-All GROOPS files are written either in XML, JSON, binary, or ASCII format depending on the filename extension.
+All GROOPS files are written either in XML, JSON, binary, or TEXT format depending on the filename extension.
 <ul>
 
 <li><code>.xml</code>: XML format
@@ -88,9 +88,9 @@ All GROOPS files are written either in XML, JSON, binary, or ASCII format depend
 </li><li>
 <code>.dat</code>: binary format
 </li><li>
-<code>.txt</code> and all other extensions: ASCII format
+<code>.txt</code> and all other extensions: TEXT format
 </li></ul>
-</p><p>With an additional extension of '<code>.gz</code>' files are directly compressed and uncompressed. It is also possible to directly uncompress and read (but not write) <a href="https://en.wikipedia.org/wiki/Compress">Unix compress</a>'d files ('<code>.Z</code>').</p><p>Comments are allowed in ASCII files and all the text starting from the character '<code>#</code>' to the end of the line is ignored.</p><p>The program <a class="groops-program" href="FileConvert.html">FileConvert</a> can be used to convert between the different formats. This program is also useful to get
+</p><p>With an additional extension of '<code>.gz</code>' files are directly compressed and uncompressed. It is also possible to directly uncompress and read (but not write) <a href="https://en.wikipedia.org/wiki/Compress">Unix compress</a>'d files ('<code>.Z</code>').</p><p>Comments are allowed in TEXT files, and any text from the '<code>#</code>' character to the end of the line is ignored.</p><p>The program <a class="groops-program" href="FileConvert.html">FileConvert</a> can be used to convert between the different formats. This program is also useful to get
 some general information of files in binary format.</p><p>The following special file types are used in GROOPS:
 </p>
 <p><ul>

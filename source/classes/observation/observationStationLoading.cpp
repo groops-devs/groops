@@ -37,12 +37,12 @@ ObservationStationLoading::ObservationStationLoading(Config &config)
     if(readConfigSequence(config, "rightHandSide", Config::MUSTSET, "", "input for observation vectors"))
     {
       readConfig(config, "inputfileGriddedData", fileNameGrid,   Config::MUSTSET,  "",      "station positions with displacement data");
-      readConfig(config, "observationNorth",     exprNorth,      Config::MUSTSET,  "data0", "displacement [m]");
-      readConfig(config, "observationEast",      exprEast,       Config::MUSTSET,  "data1", "displacement [m]");
-      readConfig(config, "observationUp",        exprUp,         Config::MUSTSET,  "data2", "displacement [m]");
-      readConfig(config, "sigmaNorth",           exprSigmaNorth, Config::OPTIONAL, "data3", "accuracy, 1/sigma used as weighting");
-      readConfig(config, "sigmaEast",            exprSigmaEast,  Config::OPTIONAL, "data4", "accuracy, 1/sigma used as weighting");
-      readConfig(config, "sigmaUp",              exprSigmaUp,    Config::OPTIONAL, "data5", "accuracy, 1/sigma used as weighting");
+      readConfig(config, "observationNorth",     exprNorth,      Config::MUSTSET,  "data0", "displacement [m] (variables: gridded data...)", {"_gridVars"});
+      readConfig(config, "observationEast",      exprEast,       Config::MUSTSET,  "data1", "displacement [m] (variables: gridded data...)", {"_gridVars"});
+      readConfig(config, "observationUp",        exprUp,         Config::MUSTSET,  "data2", "displacement [m] (variables: gridded data...)", {"_gridVars"});
+      readConfig(config, "sigmaNorth",           exprSigmaNorth, Config::OPTIONAL, "data3", "accuracy, 1/sigma used as weighting (variables: gridded data...)", {"_gridVars"});
+      readConfig(config, "sigmaEast",            exprSigmaEast,  Config::OPTIONAL, "data4", "accuracy, 1/sigma used as weighting (variables: gridded data...)", {"_gridVars"});
+      readConfig(config, "sigmaUp",              exprSigmaUp,    Config::OPTIONAL, "data5", "accuracy, 1/sigma used as weighting (variables: gridded data...)", {"_gridVars"});
       readConfig(config, "inGlobalFrame",        inGlobalFrame,  Config::DEFAULT,  "0",     "obs/sigmas given in global x,y,z frame instead of north,east,up");
       readConfig(config, "referencefield",       referencefield, Config::OPTIONAL, "",      "");
       endSequence(config);

@@ -57,9 +57,9 @@ inline LoopNumberSequence::LoopNumberSequence(Config &config)
     readConfig(config, "rangeStart",         rangeStart, Config::MUSTSET,   "",           "start of range");
     readConfig(config, "rangeEnd",           rangeEnd,   Config::MUSTSET,   "",           "end of range (inclusive)");
     readConfig(config, "sampling",           sampling,   Config::MUSTSET,   "",           "sampling");
-    readConfig(config, "variableLoopNumber", nameNumber, Config::OPTIONAL,  "loopNumber", "name of the variable to be replaced");
-    readConfig(config, "variableLoopIndex",  nameIndex,  Config::OPTIONAL,  "",           "variable with index of current iteration (starts with zero)");
-    readConfig(config, "variableLoopCount",  nameCount,  Config::OPTIONAL,  "",           "variable with total number of iterations");
+    readConfig(config, "variableLoopNumber", nameNumber, Config::OPTIONAL,  "loopNumber", "name of the variable to be replaced", {"_defineLoopVar"});
+    readConfig(config, "variableLoopIndex",  nameIndex,  Config::OPTIONAL,  "",           "variable with index of current iteration (starts with zero)", {"_defineLoopVar"});
+    readConfig(config, "variableLoopCount",  nameCount,  Config::OPTIONAL,  "",           "variable with total number of iterations", {"_defineLoopVar"});
     readConfigCondition(config);
     if(isCreateSchema(config)) return;
 

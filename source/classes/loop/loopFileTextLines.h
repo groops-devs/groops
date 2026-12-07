@@ -59,9 +59,9 @@ inline LoopFileTextLines::LoopFileTextLines(Config &config)
     readConfig(config, "inputfile",         fileNames,     Config::MUSTSET,  "",         "simple text file with lines");
     readConfig(config, "startIndex",        startIndex,    Config::DEFAULT,  "0",        "start at element startIndex (counting from 0)");
     readConfig(config, "count",             countElements, Config::OPTIONAL, "",         "use number of loops only (default: use all)");
-    readConfig(config, "variableLoopLine",  nameLine,      Config::OPTIONAL, "loopLine", "name of the variable to be replaced");
-    readConfig(config, "variableLoopIndex", nameIndex,     Config::OPTIONAL, "",         "variable with index of current iteration (starts with zero)");
-    readConfig(config, "variableLoopCount", nameCount,     Config::OPTIONAL, "",         "variable with total number of iterations");
+    readConfig(config, "variableLoopLine",  nameLine,      Config::OPTIONAL, "loopLine", "name of the variable to be replaced", {"_defineLoopVar"});
+    readConfig(config, "variableLoopIndex", nameIndex,     Config::OPTIONAL, "",         "variable with index of current iteration (starts with zero)", {"_defineLoopVar"});
+    readConfig(config, "variableLoopCount", nameCount,     Config::OPTIONAL, "",         "variable with total number of iterations", {"_defineLoopVar"});
     readConfigCondition(config);
     if(isCreateSchema(config)) return;
 

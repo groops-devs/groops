@@ -72,16 +72,16 @@ void InstrumentArcCalculate::run(Config &config, Parallel::CommunicatorPtr comm)
 
     readConfig(config, "outputfileInstrument",    fileNameOut, Config::OPTIONAL, "",      "");
     readConfig(config, "inputfileInstrument",     fileNamesIn, Config::MUSTSET,  "",      "data columns are appended to the right");
-    readConfig(config, "constant",                constExpr,   Config::OPTIONAL, "",      "define a constant by name=value");
-    readConfig(config, "parameter",               paramExpr,   Config::OPTIONAL, "",      "define a parameter by name[=value]");
-    readConfig(config, "leastSquares",            lsaExpr,     Config::OPTIONAL, "",      "try to minimize the expression by adjustment of the parameters");
-    readConfig(config, "removalCriteria",         removeExpr,  Config::OPTIONAL, "",      "row is removed if one criterion evaluates true.");
+    readConfig(config, "constant",                constExpr,   Config::OPTIONAL, "",      "define a constant by name=value",    {"_defineSpecialVar"});
+    readConfig(config, "parameter",               paramExpr,   Config::OPTIONAL, "",      "define a parameter by name[=value]", {"_defineSpecialVar"});
+    readConfig(config, "leastSquares",            lsaExpr,     Config::OPTIONAL, "",      "try to minimize the expression by adjustment of the parameters (variables: epoch..., data..., <constant>, <parameter>)", {"_specialVars", "_epochVars", "_dataVars"});
+    readConfig(config, "removalCriteria",         removeExpr,  Config::OPTIONAL, "",      "row is removed if one criterion evaluates true (variables: epoch..., data..., <constant>, <parameter>)", {"_specialVars", "_epochVars", "_dataVars"});
     readConfig(config, "outType",                 type,        Config::OPTIONAL, "",      "");
-    readConfig(config, "outColumn",               outExpr,     Config::OPTIONAL, R"(["data0"])", "expression of output columns, extra 'epoch' variable");
-    if(readConfigSequence(config, "statistics", Config::OPTIONAL, "", ""))
+    readConfig(config, "outColumn",               outExpr,     Config::OPTIONAL, R"(["data0"])", "expression of output columns (variables: epoch..., data..., <constant>, <parameter>)", {"_specialVars", "_epochVars", "_dataVars"});
+    if(readConfigSequence(config, "statistics", Config::OPTIONAL, "", "", {"_passSpecialVars"}))
     {
       readConfig(config, "outputfileInstrument", fileNameStatistics, Config::MUSTSET, "",         "instrument file with mid epoch per arc, data columns are user defined");
-      readConfig(config, "outColumn",            statisticsExpr,     Config::MUSTSET, "data0rms", "expression to compute statistics columns, data* are from outColumn");
+      readConfig(config, "outColumn",            statisticsExpr,     Config::MUSTSET, "data0rms", "expression to compute statistics columns (variables: data.. from outColumn, <constant>, <parameter>)", {"_specialVars", "_dataVars"});
       endSequence(config);
     }
     if(isCreateSchema(config)) return;

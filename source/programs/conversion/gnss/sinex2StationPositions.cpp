@@ -62,8 +62,8 @@ void Sinex2StationPositions::run(Config &config, Parallel::CommunicatorPtr /*com
     Bool                     extrapolateForward, extrapolateBackward;
     std::vector<std::string> stationNames;
 
-    readConfig(config, "outputfileInstrument",                  fileNameInstrument,  Config::MUSTSET,   "stationPosition.{station}.dat", "loop variable is replaced with station name (e.g. wtzz)");
-    readConfig(config, "variableLoopStation",                   variableLoopStation, Config::DEFAULT,   "station", "variable name for station loop");
+    readConfig(config, "outputfileInstrument",                  fileNameInstrument,  Config::MUSTSET,   "stationPosition.{station}.dat", "time series of positions (VECTOR3D) for each station, loop variable <variableLoopStation>", {"_specialVars"});
+    readConfig(config, "variableLoopStation",                   variableLoopStation, Config::DEFAULT,   "station", "variable name for station loop", {"_defineSpecialVar"});
     readConfig(config, "inputfileSinexSolution",                fileNameSinex,       Config::MUSTSET,   "ITRF2020-IGS-TRF.SSC",            "SINEX file");
     readConfig(config, "inputfileSinexDiscontinuities",         fileNameSinexDisc,   Config::OPTIONAL,  "ITRF2020-soln-gnss.snx",          "SINEX file");
     readConfig(config, "inputfileSinexPostSeismicDeformations", fileNameSinexPsd,    Config::OPTIONAL,  "ITRF2020-psd-gnss.snx",           "SINEX file");

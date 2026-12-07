@@ -102,11 +102,7 @@ and are ignored during execution. Mandatory config elements are indicated by a s
 Empty optional elements are ignored or a meaningful default value is assumed.</p><p>The elements of a configuration file can be one of the following basic data types:
 <ul>
 
-<li><code>int</code>: integer number
-</li><li>
-<code>uint</code>: unsigned integer number
-</li><li>
-<code>double</code>: floating point number
+<li><code>int</code>, <code>uint</code>, <code>double</code>: numbers
 </li><li>
 <code>angle</code>: given in degree
 </li><li>
@@ -120,9 +116,9 @@ Empty optional elements are ignored or a meaningful default value is assumed.</p
 </li><li>
 <code>expression</code>: numerical expression evaluated during execution
 </li><li>
-<code>doodson</code>: Doodson number or Darwin's name of a tidal frequency
+<code>doodson</code>: <a class="groops-ref" href="doodson.html">Doodson</a> number or Darwin's name of a tidal frequency
 </li><li>
-<code>gnssType</code>: GNSS observation type according to the RINEX 3 definition
+<code>gnssType</code>: <a class="groops-ref" href="gnssType.html">GNSS observation type</a> according to the RINEX 3 definition
 </li></ul>
 
 The first 5 data types also allow numerical expressions as input in addition to pure numbers.
@@ -137,19 +133,20 @@ such as <a class="groops-class" href="gravityfieldType.html">gravityfield</a>. T
 in the global section and use it multiple times in different programs.</p><p>Variables can be declared anywhere in the configuration file. Variables in locations other than the global section
 have a local scope and hide global variables or variables from a hierarchy level above. They are valid after
 declaration until the end of the hierarchy level is reached or a new variable with the same name is declared.</p><p>Variables are not evaluated directly when they are declared, but only later when they are used in a config element.
-This means, for example, that a variable <code>satelliteFile</code> with <code>data/swarm_orbit_{loopTime:%D}.dat</code>
-can be declared in the global section without the variable <code>loopTime</code> having to be known at this time.</p><p>One special variable is <code>groopsDataDir</code>, which is used as a variable in most default
+This means, for example, that a variable <strong class="groops-config-variable">satelliteFile</strong> with <code>data/swarm_orbit_{loopTime:%D}.dat</code>
+can be declared in the global section without the variable <strong class="groops-config-variable">loopTime</strong> having to be known at this time.</p><p>One special variable is <strong class="groops-config-variable">groopsDataDir</strong>, which is used as a variable in most default
 file paths throughout many GROOPS programs. Since this variable is going to be needed in
 most config files, it is recommended to define it in a template file that is used when creating
 new config files in the GUI. See section <a class="groops-ref" href="general.gui.html">Graphical User Interface (GUI)</a>
-for details on how to set up a template file.</p><p>In addition, the variables <code>groopsConfigFile</code> and <code>workingDir</code> are set automatically.</p><p>Global variables can be manipulated when running a config file by passing the argument <code>--global &lt;name>=&lt;value></code>.
+for details on how to set up a template file.
+In addition, the variables <strong class="groops-config-variable">groopsConfigFile</strong> and <strong class="groops-config-variable">workingDir</strong> are set automatically.</p><p>In addition, the variables <code>groopsConfigFile</code> and <code>workingDir</code> are set automatically.</p><p>Global variables can be manipulated when running a config file by passing the argument <code>--global &lt;name>=&lt;value></code>.
 For example, running the command
 <pre>
   groops --global timeStart=58849 --global satellite=swarm config.xml
 </pre>
-runs the config file <code>config.xml</code> but replaces the values of the global variable <code>timeStart</code>
-and <code>satellite</code> with <code>58849</code> and <code>swarm</code>, respectively. If a global variable passed as
-an argument does not already exist in the config file, it will be added with the type <code>string</code>.
+runs the config file <code>config.xml</code> but replaces the values of the global variable <strong class="groops-config-variable">timeStart</strong>
+and <strong class="groops-config-variable">satellite</strong> with <code>58849</code> and <code>swarm</code>, respectively. If a global variable passed as
+an argument does not already exist in the config file, it will be added.
 Only the basic data types listed above are supported. This feature can be useful when running GROOPS
 from the command line or from an external script file.
 </p>

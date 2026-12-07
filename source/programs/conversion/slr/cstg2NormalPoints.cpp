@@ -51,8 +51,8 @@ void Cstg2NormalPoints::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
     FileName fileNameMeteorological;
     FileName fileNameIn;
 
-    readConfig(config, "outputfileNormalPoints",    fileNameNormalPoints,   Config::MUSTSET,  "output/normalsPoints_{station}.dat", "variable {station} available");
-    readConfig(config, "outputfileMeteorological",  fileNameMeteorological, Config::MUSTSET,  "output/meteorological_{station}.dat", "variable {station} available");
+    readConfig(config, "outputfileNormalPoints",    fileNameNormalPoints,   Config::MUSTSET,  "output/normalsPoints_{station}.dat",  "loop variable: {station}", {"station"});
+    readConfig(config, "outputfileMeteorological",  fileNameMeteorological, Config::MUSTSET,  "output/meteorological_{station}.dat", "loop variable: {station}", {"station"});
     readConfig(config, "inputfileSlrData",          fileNameIn,             Config::MUSTSET,  "", "SLR CSTG file");
     if(isCreateSchema(config)) return;
 

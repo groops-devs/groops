@@ -22,10 +22,9 @@ is estimated from deflections of the vertical measurements.
 A \configClass{referencefield}{gravityfieldType} can be reduced beforehand.
 
 The observations $\xi$ in north direction and $\eta$ in east direction
-at given positions are calculated from
-\configFile{inputfileGriddedData}{griddedData}.
-The input columns are enumerated by \verb|data0|,~\verb|data1|,~\ldots,
-see~\reference{dataVariables}{general.parser:dataVariables}.
+at given positions are calculated from \configFile{inputfileGriddedData}{griddedData}.
+The standard \reference{dataVariables}{general.parser:dataVariables} for gridded data
+are available to select the data columns.
 
 The ellipsoid parameters \config{R} and \config{inverseFlattening} are used
 to define the local normal direction.

@@ -66,11 +66,11 @@ PlotGraphLayerLinesAndPoints::PlotGraphLayerLinesAndPoints(Config &config)
     ExpressionVariablePtr exprX, exprY, exprZ, exprError;
 
     readConfig(config, "inputfileMatrix",  fileName,     Config::MUSTSET,  "",      "each line contains x,y");
-    readConfig(config, "valueX",           exprX,        Config::OPTIONAL, "data0", "expression for x-values (input columns are named data0, data1, ...)");
-    readConfig(config, "valueY",           exprY,        Config::MUSTSET,  "data1", "expression for y-values (input columns are named data0, data1, ...)");
-    readConfig(config, "valueZ",           exprZ,        Config::OPTIONAL, "",      "expression for the colorbar");
-    readConfig(config, "valueErrorBar",    exprError,    Config::OPTIONAL, "",      "expression for error bars (input columns are named data0, data1, ...)");
-    readConfig(config, "description",      description,  Config::OPTIONAL, "",      "text of the legend");
+    readConfig(config, "valueX",           exprX,        Config::OPTIONAL, "data0", "expression for x-values (variables: data...)", {"_dataVars"});
+    readConfig(config, "valueY",           exprY,        Config::MUSTSET,  "data1", "expression for y-values (variables: data...)", {"_dataVars"});
+    readConfig(config, "valueZ",           exprZ,        Config::OPTIONAL, "",      "expression for the colorbar (variables: data...)", {"_dataVars"});
+    readConfig(config, "valueErrorBar",    exprError,    Config::OPTIONAL, "",      "expression for error bars (variables: data...)", {"_dataVars"});
+    readConfig(config, "description",      description,  Config::OPTIONAL, "",      "text of the legend (variables: data...)", {"_dataVars"});
     readConfig(config, "line",             line,         Config::OPTIONAL, "solid", "");
     readConfig(config, "symbol",           symbol,       Config::OPTIONAL, "",      "");
     readConfig(config, "plotOnSecondAxis", onSecondAxis, Config::DEFAULT,  "0",     "draw dataset on a second Y-axis (if available).");
@@ -226,10 +226,10 @@ PlotGraphLayerErrorEnvelope::PlotGraphLayerErrorEnvelope(Config &config)
     ExpressionVariablePtr exprX, exprY, exprErrors;
 
     readConfig(config, "inputfileMatrix",  fileName,     Config::MUSTSET,  "",      "each line contains x,y");
-    readConfig(config, "valueX",           exprX,        Config::OPTIONAL, "data0", "expression for x-values (input columns are named data0, data1, ...)");
-    readConfig(config, "valueY",           exprY,        Config::MUSTSET,  "data1", "expression for y-values (input columns are named data0, data1, ...)");
-    readConfig(config, "valueErrors",      exprErrors,   Config::MUSTSET,  "data2", "expression for error values");
-    readConfig(config, "description",      description,  Config::OPTIONAL, "",      "text of the legend");
+    readConfig(config, "valueX",           exprX,        Config::OPTIONAL, "data0", "expression for x-values (variables: data...)", {"_dataVars"});
+    readConfig(config, "valueY",           exprY,        Config::MUSTSET,  "data1", "expression for y-values (variables: data...)", {"_dataVars"});
+    readConfig(config, "valueErrors",      exprErrors,   Config::MUSTSET,  "data2", "expression for error values (variables: data...)", {"_dataVars"});
+    readConfig(config, "description",      description,  Config::OPTIONAL, "",      "text of the legend (variables: data...)", {"_dataVars"});
     readConfig(config, "fillColor",        fillColor,    Config::OPTIONAL, "gray",  "fill color of the envelope");
     readConfig(config, "edgeLine",         edgeLine,     Config::OPTIONAL, "",      "edge line style of the envelope");
     readConfig(config, "plotOnSecondAxis", onSecondAxis, Config::DEFAULT,  "0",     "draw dataset on a second Y-axis (if available).");
@@ -381,13 +381,13 @@ PlotGraphLayerBars::PlotGraphLayerBars(Config &config)
     horizontal = FALSE;
 
     readConfig(config, "inputfileMatrix",  fileName,     Config::MUSTSET,  "",      "each line contains x,y");
-    readConfig(config, "valueX",           exprX,        Config::OPTIONAL, "data0", "expression for x-values (input columns are named data0, data1, ...)");
-    readConfig(config, "valueY",           exprY,        Config::MUSTSET,  "data1", "expression for y-values (input columns are named data0, data1, ...)");
-    readConfig(config, "valueZ",           exprZ,        Config::OPTIONAL, "",      "expression for the colorbar");
-    readConfig(config, "valueBase",        exprBase,     Config::OPTIONAL, "",      "base value of bars (default: minimum y-value)");
-    readConfig(config, "width",            exprWidth,    Config::OPTIONAL, "",      "width of bars (default: minimum x-gap)");
+    readConfig(config, "valueX",           exprX,        Config::OPTIONAL, "data0", "expression for x-values (variables: data...)", {"_dataVars"});
+    readConfig(config, "valueY",           exprY,        Config::MUSTSET,  "data1", "expression for y-values (variables: data...)", {"_dataVars"});
+    readConfig(config, "valueZ",           exprZ,        Config::OPTIONAL, "",      "expression for the colorbar (variables: data...)", {"_dataVars"});
+    readConfig(config, "valueBase",        exprBase,     Config::OPTIONAL, "",      "base value of bars (default: minimum y-value) (variables: data...)", {"_dataVars"});
+    readConfig(config, "width",            exprWidth,    Config::OPTIONAL, "",      "width of bars (default: minimum x-gap) (variables: data...)", {"_dataVars"});
     readConfig(config, "horizontal",       horizontal,   Config::OPTIONAL, "",      "draw horizontal bars instead of vertical");
-    readConfig(config, "description",      description,  Config::OPTIONAL, "",      "text of the legend");
+    readConfig(config, "description",      description,  Config::OPTIONAL, "",      "text of the legend (variables: data...)", {"_dataVars"});
     readConfig(config, "color",            color,        Config::OPTIONAL, "black", "");
     readConfig(config, "edgeLine",         edgeLine,     Config::OPTIONAL, "",      "line");
     readConfig(config, "plotOnSecondAxis", onSecondAxis, Config::DEFAULT,  "0",     "draw dataset on a second Y-axis (if available).");
@@ -559,9 +559,9 @@ PlotGraphLayerGridded::PlotGraphLayerGridded(Config &config)
     incX = incY = NAN_EXPR;
 
     readConfig(config, "inputfileMatrix",  fileName,     Config::MUSTSET,   "",      "each line contains x,y,z");
-    readConfig(config, "valueX",           exprX,        Config::OPTIONAL,  "data0", "expression for x-values (input columns are named data0, data1, ...)");
-    readConfig(config, "valueY",           exprY,        Config::MUSTSET,   "data1", "expression for y-values (input columns are named data0, data1, ...)");
-    readConfig(config, "valueZ",           exprZ,        Config::MUSTSET,   "data2", "expression for the colorbar");
+    readConfig(config, "valueX",           exprX,        Config::OPTIONAL,  "data0", "expression for x-values (variables: data...)", {"_dataVars"});
+    readConfig(config, "valueY",           exprY,        Config::MUSTSET,   "data1", "expression for y-values (variables: data...)", {"_dataVars"});
+    readConfig(config, "valueZ",           exprZ,        Config::MUSTSET,   "data2", "expression for the colorbar (variables: data...)", {"_dataVars"});
     readConfig(config, "incrementX",       incX,         Config::OPTIONAL,  "",      "the grid spacing");
     readConfig(config, "incrementY",       incY,         Config::OPTIONAL,  "",      "the grid spacing");
     readConfig(config, "plotOnSecondAxis", onSecondAxis, Config::DEFAULT,   "0",     "draw dataset on a second Y-axis (if available).");
@@ -888,10 +888,10 @@ PlotGraphLayerDegreeAmplitudes::PlotGraphLayerDegreeAmplitudes(Config &config)
     ExpressionVariablePtr exprDegree, exprSignal, exprErrors;
 
     readConfig(config, "inputfileMatrix",  fileName,     Config::MUSTSET,  "",      "degree amplitudes");
-    readConfig(config, "valueDegree",      exprDegree,   Config::OPTIONAL, "data0", "expression for x-values (degrees) (input columns are named data0, data1, ...)");
-    readConfig(config, "valueSignal",      exprSignal,   Config::OPTIONAL, "data1", "expression for y-values (signal) (input columns are named data0, data1, ...)");
-    readConfig(config, "valueErrors",      exprErrors,   Config::OPTIONAL, "data2", "expression for y-values (formal errors)");
-    readConfig(config, "description",      description,  Config::OPTIONAL, "",      "text of the legend");
+    readConfig(config, "valueDegree",      exprDegree,   Config::OPTIONAL, "data0", "expression for x-values (degrees) (variables: data...)", {"_dataVars"});
+    readConfig(config, "valueSignal",      exprSignal,   Config::OPTIONAL, "data1", "expression for y-values (signal) (variables: data...)",  {"_dataVars"});
+    readConfig(config, "valueErrors",      exprErrors,   Config::OPTIONAL, "data2", "expression for y-values (formal errors) (variables: data...)", {"_dataVars"});
+    readConfig(config, "description",      description,  Config::OPTIONAL, "",      "text of the legend (variables: data...)", {"_dataVars"});
     readConfig(config, "lineSignal",       lineSignal,   Config::OPTIONAL, "solid", "");
     readConfig(config, "lineErrors",       lineErrors,   Config::OPTIONAL, R"({"custom": {"style":"5_2:0"}})", "");
     readConfig(config, "plotOnSecondAxis", onSecondAxis, Config::DEFAULT,  "0",     "draw dataset on a second Y-axis (if available).");

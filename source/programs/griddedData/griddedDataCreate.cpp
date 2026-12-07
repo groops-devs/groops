@@ -55,7 +55,7 @@ void GriddedDataCreate::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
     readConfig(config, "grid",              gridPtr,      Config::MUSTSET,  "",    "");
     readConfig(config, "R",                 a,            Config::DEFAULT,  STRING_DEFAULT_GRS80_a, "reference radius for ellipsoidal coordinates on output");
     readConfig(config, "inverseFlattening", f,            Config::DEFAULT,  STRING_DEFAULT_GRS80_f, "reference flattening for ellipsoidal coordinates on output, 0: spherical coordinates");
-    readConfig(config, "value",             exprValues,   Config::OPTIONAL, "0.0", "expression (variables as 'longitude', 'height', 'area' are taken from the gridded data)");
+    readConfig(config, "value",             exprValues,   Config::OPTIONAL, "0.0", "expression (variables: gridded data...)", {"_gridVars"});
     if(isCreateSchema(config)) return;
 
     logStatus<<"create grid"<<Log::endl;

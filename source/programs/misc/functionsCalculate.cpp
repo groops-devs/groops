@@ -95,15 +95,15 @@ void FunctionsCalculate::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
 
     readConfig(config, "outputfile",      fileNameOut, Config::OPTIONAL, "",      "");
     readConfig(config, "inputfile",       fileNamesIn, Config::MUSTSET,  "",      "");
-    readConfig(config, "constant",        constExpr,   Config::OPTIONAL, "",      "define a constant by name=value");
-    readConfig(config, "parameter",       paramExpr,   Config::OPTIONAL, "",      "define a parameter by name[=value]");
-    readConfig(config, "leastSquares",    lsaExpr,     Config::OPTIONAL, "",      "try to minimize the expression by adjustment of the parameters");
-    readConfig(config, "removalCriteria", removeExpr,  Config::OPTIONAL, "",      "row is removed if one criterion evaluates true.");
-    readConfig(config, "outColumn",       outExpr,     Config::OPTIONAL, R"(["data0"])", "expression to compute output columns (input columns are named data0, data1, ...)");
-    if(readConfigSequence(config, "statistics", Config::OPTIONAL, "", ""))
+    readConfig(config, "constant",        constExpr,   Config::OPTIONAL, "",      "define a constant by name=value",    {"_defineSpecialVar"});
+    readConfig(config, "parameter",       paramExpr,   Config::OPTIONAL, "",      "define a parameter by name[=value]", {"_defineSpecialVar"});
+    readConfig(config, "leastSquares",    lsaExpr,     Config::OPTIONAL, "",      "try to minimize the expression by adjustment of the parameters (variables: data..., <constant>, <parameter>)", {"_specialVars", "_dataVars"});
+    readConfig(config, "removalCriteria", removeExpr,  Config::OPTIONAL, "",      "row is removed if one criterion evaluates true (variables: data..., <constant>, <parameter>)", {"_specialVars", "_dataVars"});
+    readConfig(config, "outColumn",       outExpr,     Config::OPTIONAL, R"(["data0"])", "expression to compute output columns (variables: data..., <constant>, <parameter>)", {"_specialVars", "_dataVars"});
+    if(readConfigSequence(config, "statistics", Config::OPTIONAL, "", "", {"_passSpecialVars"}))
     {
       readConfig(config, "outputfile", fileNameStatistics, Config::MUSTSET, "",         "matrix with one row, columns are user defined");
-      readConfig(config, "outColumn",  statisticsExpr,     Config::MUSTSET, "data0rms", "expression to compute statistics columns, data* are the outputColumns");
+      readConfig(config, "outColumn",  statisticsExpr,     Config::MUSTSET, "data0rms", "expression to compute statistics columns (variables: data.. of outputColumns, <constant>, <parameter>)", {"_specialVars", "_dataVars"});
       endSequence(config);
     }
     if(isCreateSchema(config)) return;

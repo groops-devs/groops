@@ -35,9 +35,9 @@ SlrParametrizationDynamicOrbits::SlrParametrizationDynamicOrbits(Config &config)
 
     readConfig(config, "name",                        name,                        Config::OPTIONAL, "parameter.dynamicOrbits", "used for parameter selection");
     readConfig(config, "selectSatellites",            selectorSatellites,          Config::MUSTSET,  "",     "");
-    readConfig(config, "outputfileOrbit",             fileNameOrbit,               Config::OPTIONAL, "",     "variable {satellite} available");
-    readConfig(config, "outputfileParameters",        fileNameParameter,           Config::OPTIONAL, "",     "variable {satellite} available");
-    readConfig(config, "inputfileVariational",        fileNameVariational,         Config::MUSTSET,  "variational_{loopTime:%D}.{satellite}.dat", "variable {satellite} available");
+    readConfig(config, "outputfileOrbit",             fileNameOrbit,               Config::OPTIONAL, "",     "loop variable {satellite}", {"satellite"});
+    readConfig(config, "outputfileParameters",        fileNameParameter,           Config::OPTIONAL, "",     "loop variable {satellite}", {"satellite"});
+    readConfig(config, "inputfileVariational",        fileNameVariational,         Config::MUSTSET,  "variational_{loopTime:%D}.{satellite}.dat", "loop variable {satellite}", {"satellite"});
     readConfig(config, "stochasticPulse",             stochasticPulse,             Config::DEFAULT,  "",     "[mu/s] parametrization of stochastic pulses");
     readConfig(config, "parametrizationAcceleration", parametrizationAcceleration, Config::DEFAULT,  "",     "orbit force parameters");
     readConfig(config, "ephemerides",                 ephemerides,                 Config::MUSTSET,  "",     "");

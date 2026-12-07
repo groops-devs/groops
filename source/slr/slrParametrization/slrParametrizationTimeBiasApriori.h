@@ -57,7 +57,7 @@ inline SlrParametrizationTimeBiasApriori::SlrParametrizationTimeBiasApriori(Conf
   try
   {
     readConfig(config, "selectStations",    selectorStations, Config::MUSTSET,  R"(["all"])", "");
-    readConfig(config, "inputfileTimeBias", fileNameTimeBias, Config::MUSTSET,  "{groopsDataDir}/slr/stations/timeBias/timeBias.{station}.txt", "variable {station} available");
+    readConfig(config, "inputfileTimeBias", fileNameTimeBias, Config::MUSTSET,  "{groopsDataDir}/slr/stations/timeBias/timeBias.{station}.txt", "loop variable {station}", {"station"});
     if(isCreateSchema(config)) return;
   }
   catch(std::exception &e)

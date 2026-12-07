@@ -59,7 +59,7 @@ void GnssResiduals2TransmitterAccuracyDefinition::run(Config &config, Parallel::
     readConfig(config, "outputfileAntennaMean",        fileNameAntennaMean,       Config::OPTIONAL, "",   "weighted mean of the residuals");
     readConfig(config, "outputfileAntennaRedundancy",  fileNameAntennaRedundancy, Config::OPTIONAL, "",   "redundancy of adjustment");
     readConfig(config, "inputfileAccuracyDefinition",  fileNameAntenna,           Config::MUSTSET,  "",   "apriori accuracies");
-    readConfig(config, "inputfileTransmitterInfo",     fileNameTransmitterInfo,   Config::MUSTSET,  "{groopsDataDir}/gnss/transmitter/transmitterInfo/igs/igs20/transmitterInfo_igs20.{prn}.xml", "variable {prn} available, to assign residuals to antennas");
+    readConfig(config, "inputfileTransmitterInfo",     fileNameTransmitterInfo,   Config::MUSTSET,  "{groopsDataDir}/gnss/transmitter/transmitterInfo/igs/igs20/transmitterInfo_igs20.{prn}.xml", "platform file to assign residuals to antennas, variable: {prn}", {"prn"});
     readConfig(config, "minRedundancy",                minRedundancy,             Config::DEFAULT,  "3",   "min. redundancy of residuals to estimate sigma");
     readConfig(config, "huber",                        huber,                     Config::DEFAULT,  "2.5", "residuals > huber*sigma0 have been downweighted");
     readConfig(config, "huberPower",                   huberPower,                Config::DEFAULT,  "1.5", "residuals > huber: sigma=(e/huber)^huberPower*sigma0");

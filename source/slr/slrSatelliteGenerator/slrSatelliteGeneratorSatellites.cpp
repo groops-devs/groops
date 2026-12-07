@@ -25,10 +25,10 @@ SlrSatelliteGeneratorSatellites::SlrSatelliteGeneratorSatellites(Config &config)
 {
   try
   {
-    readConfig(config, "inputfileSatelliteList", fileNamesSatelliteList, Config::MUSTSET,  "{groopsDataDir}/slr/satellites/satelliteList.txt", "ascii file with satellite names, used to loop variable {satellite}");
-    readConfig(config, "inputfileSatelliteInfo", fileNameSatelliteInfo,  Config::MUSTSET,  "{groopsDataDir}/slr/satellites/satelliteInfo/satelliteInfo.{satellite}.xml", "variable {satellite} available");
-    readConfig(config, "inputfileOrbit",         fileNameOrbit,          Config::MUSTSET,  "{satellite}_orbit_{loopTime:%D}.dat",    "variable {satellite} available");
-    readConfig(config, "inputfileAttitude",      fileNameAttitude,       Config::OPTIONAL, "{satellite}_attitude_{loopTime:%D}.dat", "variable {satellite} available");
+    readConfig(config, "inputfileSatelliteList", fileNamesSatelliteList, Config::MUSTSET,  "{groopsDataDir}/slr/satellites/satelliteList.txt", "string list with satellite names, used to loop variable {satellite}");
+    readConfig(config, "inputfileSatelliteInfo", fileNameSatelliteInfo,  Config::MUSTSET,  "{groopsDataDir}/slr/satellites/satelliteInfo/satelliteInfo.{satellite}.xml", "loop variable {satellite}", {"satellite"});
+    readConfig(config, "inputfileOrbit",         fileNameOrbit,          Config::MUSTSET,  "{satellite}_orbit_{loopTime:%D}.dat",    "loop variable {satellite}", {"satellite"});
+    readConfig(config, "inputfileAttitude",      fileNameAttitude,       Config::OPTIONAL, "{satellite}_attitude_{loopTime:%D}.dat", "loop variable {satellite}", {"satellite"});
     readConfig(config, "interpolationDegree",    interpolationDegree,    Config::DEFAULT,  "7", "for orbit interpolation and velocity calculation");
   }
   catch(std::exception &e)

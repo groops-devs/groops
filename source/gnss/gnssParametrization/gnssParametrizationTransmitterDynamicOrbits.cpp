@@ -35,9 +35,9 @@ GnssParametrizationTransmitterDynamicOrbits::GnssParametrizationTransmitterDynam
 
     readConfig(config, "name",                        name,                        Config::OPTIONAL, "parameter.transmitterDynamicOrbits", "used for parameter selection");
     readConfig(config, "selectTransmitters",          selectTransmitters,          Config::MUSTSET,  "",     "");
-    readConfig(config, "outputfileOrbit",             fileNameOrbit,               Config::OPTIONAL, "",     "variable {prn} available");
-    readConfig(config, "outputfileParameters",        fileNameParameter,           Config::OPTIONAL, "",     "variable {prn} available");
-    readConfig(config, "inputfileVariational",        fileNameVariational,         Config::MUSTSET,  "variational_{loopTime:%D}.{prn}.dat", "variable {prn} available");
+    readConfig(config, "outputfileOrbit",             fileNameOrbit,               Config::OPTIONAL, "",     "loop variable: {prn}", {"prn"});
+    readConfig(config, "outputfileParameters",        fileNameParameter,           Config::OPTIONAL, "",     "loop variable: {prn}", {"prn"});
+    readConfig(config, "inputfileVariational",        fileNameVariational,         Config::MUSTSET,  "variational_{loopTime:%D}.{prn}.dat", "loop variable: {prn}", {"prn"});
     readConfig(config, "stochasticPulse",             stochasticPulse,             Config::DEFAULT,  "",     "[mu/s] parametrization of stochastic pulses");
     readConfig(config, "parametrizationAcceleration", parametrizationAcceleration, Config::DEFAULT,  "",     "orbit force parameters");
     readConfig(config, "ephemerides",                 ephemerides,                 Config::MUSTSET,  "",     "");

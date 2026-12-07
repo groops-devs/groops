@@ -68,8 +68,8 @@ PlotMapLayerGrid::PlotMapLayerGrid(Config &config)
     resample = FALSE;
 
     readConfig(config, "inputfileGriddedData", fileNameGrid, Config::MUSTSET,  "",      "");
-    readConfig(config, "value",                exprValue,    Config::MUSTSET,  "data0", "expression to compute values (input columns are named data0, data1, ...)");
-    readConfig(config, "increment",            incrementLon, Config::OPTIONAL, "",      "the grid spacing [degrees]");
+    readConfig(config, "value",                exprValue,    Config::MUSTSET,  "data0", "expression (variables: data...)", {"_dataVars"});
+    readConfig(config, "increment",            incrementLon, Config::OPTIONAL, "",      "the grid spacing [deg]");
     readConfig(config, "illuminate",           illuminate,   Config::DEFAULT,  "0",     "illuminate grid");
     if(readConfigSequence(config, "resample", Config::OPTIONAL, "", ""))
     {
@@ -208,7 +208,7 @@ PlotMapLayerPoints::PlotMapLayerPoints(Config &config)
     ExpressionVariablePtr exprValue;
 
     readConfig(config, "inputfileGriddedData", fileNameGrid, Config::MUSTSET,  "",      "");
-    readConfig(config, "value",                exprValue,    Config::OPTIONAL, "data0", "expression to compute color (input columns are named data0, data1, ...)");
+    readConfig(config, "value",                exprValue,    Config::OPTIONAL, "data0", "expression to compute color (variables: data...)", {"_dataVars"});
     readConfig(config, "symbol",               symbol,       Config::OPTIONAL, "1",     "");
     readConfig(config, "line",                 line,         Config::OPTIONAL, "",      "style of connecting lines");
     readConfig(config, "drawLineAsGreatCircle",greatCircle,  Config::DEFAULT,  "1",     "draw connecting lines as great circles (otherwise, a straight line is drawn instead)");
@@ -322,9 +322,9 @@ PlotMapLayerArrows::PlotMapLayerArrows(Config &config)
     ExpressionVariablePtr exprValueNorth, exprValueEast, exprValue;
 
     readConfig(config, "inputfileGriddedData", fileNameGrid,   Config::MUSTSET,  "",      "grid file with north and east values for arrows");
-    readConfig(config, "valueNorth",           exprValueNorth, Config::MUSTSET,  "data0", "expression to compute north values (input columns are named data0, data1, ...)");
-    readConfig(config, "valueEast",            exprValueEast,  Config::MUSTSET,  "data1", "expression to compute east values (input columns are named data0, data1, ...)");
-    readConfig(config, "value",                exprValue,      Config::OPTIONAL, "",      "expression to compute arrow color (input columns are named data0, data1, ...)");
+    readConfig(config, "valueNorth",           exprValueNorth, Config::MUSTSET,  "data0", "expression to compute north values (variables: data...)", {"_dataVars"});
+    readConfig(config, "valueEast",            exprValueEast,  Config::MUSTSET,  "data1", "expression to compute east values (variables: data...)",  {"_dataVars"});
+    readConfig(config, "value",                exprValue,      Config::OPTIONAL, "",      "expression to compute arrow color (variables: data...)",  {"_dataVars"});
     readConfig(config, "scale",                scale,          Config::DEFAULT,  "50",    "[cm per input unit] length scale factor");
     readConfig(config, "penSize",              penSize,        Config::MUSTSET,  "1",     "[pt] width of arrow shaft");
     readConfig(config, "headSize",             headSize,       Config::MUSTSET,  "5",     "[pt] size of arrow head, 0: no head, negative: reverse head");

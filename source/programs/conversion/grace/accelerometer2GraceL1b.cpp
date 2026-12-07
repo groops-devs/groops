@@ -54,7 +54,7 @@ void Accelerometer2GraceL1b::run(Config &config, Parallel::CommunicatorPtr /*com
     std::string satelliteId;
 
     readConfig(config, "outputfile",                    fileNameOut,    Config::MUSTSET,  "", "ACT1B");
-    readConfig(config, "inputfileHeader",               fileNameHeader, Config::OPTIONAL, "", "YAML Header, {epochmin}, {epochmax}, {epochcount} available");
+    readConfig(config, "inputfileHeader",               fileNameHeader, Config::OPTIONAL, "", "YAML Header, variables: {epoch...}");
     readConfig(config, "inputfileAccelerometer",        fileNameAcc,    Config::MUSTSET,  "", "ACCELEROMETER");
     readConfig(config, "inputfileAngularAccelerometer", fileNameAng,    Config::OPTIONAL, "", "ACCELEROMETER");
     readConfig(config, "inputfileFlags",                fileNameFlags,  Config::OPTIONAL, "", "MISCVALUES(qualflg, acl_res.x, acl_res.y, acl_res.z)");

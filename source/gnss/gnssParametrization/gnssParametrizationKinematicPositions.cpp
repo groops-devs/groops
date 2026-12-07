@@ -26,8 +26,8 @@ GnssParametrizationKinematicPositions::GnssParametrizationKinematicPositions(Con
   {
     readConfig(config, "name",                      name,               Config::OPTIONAL, "parameter.kinematicPositions", "used for parameter selection");
     readConfig(config, "selectReceivers",           selectReceivers,    Config::MUSTSET,  "", "");
-    readConfig(config, "outputfilePositions",       fileNamePositions,  Config::OPTIONAL, "output/positions_{loopTime:%D}.{station}.dat",          "variable {station} available, estimated kinematic positions/orbit");
-    readConfig(config, "outputfileCovarianceEpoch", fileNameCovariance, Config::OPTIONAL, "output/covariance3x3Epoch_{loopTime:%D}.{station}.dat", "variable {station} available, 3x3 epoch covariances");
+    readConfig(config, "outputfilePositions",       fileNamePositions,  Config::OPTIONAL, "output/positions_{loopTime:%D}.{station}.dat",          "loop variable: {station}, estimated kinematic positions/orbit", {"station"});
+    readConfig(config, "outputfileCovarianceEpoch", fileNameCovariance, Config::OPTIONAL, "output/covariance3x3Epoch_{loopTime:%D}.{station}.dat", "loop variable: {station}, 3x3 epoch covariances", {"station"});
     if(isCreateSchema(config)) return;
   }
   catch(std::exception &e)

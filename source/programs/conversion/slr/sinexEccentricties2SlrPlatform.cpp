@@ -46,8 +46,8 @@ void SinexEccentricties2SlrPlatform::run(Config &config, Parallel::CommunicatorP
     std::vector<std::string> stationNames;
     std::string variableLoopStation;
 
-    readConfig(config, "outputfileStationInfo", fileNamePlatform,    Config::MUSTSET,  "",        "loop variable is replaced with station name");
-    readConfig(config, "variableLoopStation",   variableLoopStation, Config::DEFAULT,  "station", "variable name for station loop");
+    readConfig(config, "outputfileStationInfo", fileNamePlatform,    Config::MUSTSET,  "",        "platform files, loop variable: <variableLoopStation>", {"_specialVars"});
+    readConfig(config, "variableLoopStation",   variableLoopStation, Config::DEFAULT,  "station", "variable name for station loop", {"_defineSpecialVar"});
     readConfig(config, "inputfileSinex",        fileNameSinex,       Config::MUSTSET,  "",        "SINEX file (.snx or .ssc)");
     readConfig(config, "stationName",           stationNames,        Config::OPTIONAL, "",        "convert only these stations");
     if(isCreateSchema(config)) return;

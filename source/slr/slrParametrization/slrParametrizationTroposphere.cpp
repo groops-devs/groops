@@ -27,7 +27,7 @@ SlrParametrizationTroposphere::SlrParametrizationTroposphere(Config &config)
   {
     readConfig(config, "name",                  name,             Config::OPTIONAL, "parameter.troposphere", "used for parameter selection");
     readConfig(config, "selectStations",        selectorStations, Config::MUSTSET,  "",  "");
-    readConfig(config, "outputfileTroposphere", fileNameTropo,    Config::OPTIONAL, "output/troposphere_{loopTime:%D}.{station}.txt", "columns: MJD, ZHD, ZWD, dry north gradient, wet north gradient, dry east gradient, wet east gradient");
+    readConfig(config, "outputfileTroposphere", fileNameTropo,    Config::OPTIONAL, "output/troposphere_{loopTime:%D}.{station}.txt", "columns: MJD, ZHD, ZWD, dry north gradient, wet north gradient, dry east gradient, wet east gradient, loop variable {station}", {"station"});
     readConfig(config, "troposphere",           troposphere,      Config::MUSTSET,  R"({"mendesAndPavlis":{}})",  "a priori troposphere model");
     readConfig(config, "troposphereEstimation", parametrization,  Config::DEFAULT,  "",  "[m] parametrization of zenith delays");
     if(isCreateSchema(config)) return;

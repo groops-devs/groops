@@ -56,10 +56,10 @@ void GriddedDataTimeSeries2GriddedData::run(Config &config, Parallel::Communicat
     std::string   nameTime, nameIndex, nameCount;
     TimeSeriesPtr timeSeries;
 
-    readConfig(config, "outputfilesGriddedData",         fileNameOut, Config::MUSTSET,  "grid_{loopTime:%y-%m}.dat", "for each epoch");
-    readConfig(config, "variableLoopTime",               nameTime,    Config::OPTIONAL, "loopTime", "variable with time of each epoch");
-    readConfig(config, "variableLoopIndex",              nameIndex,   Config::OPTIONAL, "",         "variable with index of current epoch (starts with zero)");
-    readConfig(config, "variableLoopCount",              nameCount,   Config::OPTIONAL, "",         "variable with total number of epochs");
+    readConfig(config, "outputfilesGriddedData",         fileNameOut, Config::MUSTSET,  "grid_{loopTime:%y-%m}.dat", "for each epoch, variables: <variableLoopTime>, <variableLoopIndex>, <variableLoopCount>", {"_specialVars"});
+    readConfig(config, "variableLoopTime",               nameTime,    Config::OPTIONAL, "loopTime", "variable with time of each epoch", {"_defineSpecialVar"});
+    readConfig(config, "variableLoopIndex",              nameIndex,   Config::OPTIONAL, "",         "variable with index of current epoch (starts with zero)", {"_defineSpecialVar"});
+    readConfig(config, "variableLoopCount",              nameCount,   Config::OPTIONAL, "",         "variable with total number of epochs", {"_defineSpecialVar"});
     readConfig(config, "inputfileGriddedDataTimeSeries", fileNameIn,  Config::MUSTSET,  "",         "");
     readConfig(config, "timeSeries",                     timeSeries,  Config::OPTIONAL, "",         "otherwise times from inputfile are used");
     if(isCreateSchema(config)) return;

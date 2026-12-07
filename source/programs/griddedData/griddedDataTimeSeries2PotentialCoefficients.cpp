@@ -67,14 +67,14 @@ void GriddedDataTimeSeries2PotentialCoefficients::run(Config &config, Parallel::
     UInt                  minDegree, maxDegree;
     Bool                  useLeastSquares;
 
-    readConfig(config, "outputfilesPotentialCoefficients", fileNameOut,     Config::MUSTSET,  "coeff_{loopTime:%D}.gfc", "for each epoch");
-    readConfig(config, "variableLoopTime",                 nameTime,        Config::OPTIONAL, "loopTime", "variable with time of each epoch");
-    readConfig(config, "variableLoopIndex",                nameIndex,       Config::OPTIONAL, "",         "variable with index of current epoch (starts with zero)");
-    readConfig(config, "variableLoopCount",                nameCount,       Config::OPTIONAL, "",         "variable with total number of epochs");
+    readConfig(config, "outputfilesPotentialCoefficients", fileNameOut,     Config::MUSTSET,  "coeff_{loopTime:%D}.gfc", "for each epoch, variables: <variableLoopTime>, <variableLoopIndex>, <variableLoopCount>", {"_specialVars"});
+    readConfig(config, "variableLoopTime",                 nameTime,        Config::OPTIONAL, "loopTime", "variable with time of each epoch", {"_defineSpecialVar"});
+    readConfig(config, "variableLoopIndex",                nameIndex,       Config::OPTIONAL, "",         "variable with index of current epoch (starts with zero)", {"_defineSpecialVar"});
+    readConfig(config, "variableLoopCount",                nameCount,       Config::OPTIONAL, "",         "variable with total number of epochs", {"_defineSpecialVar"});
     readConfig(config, "inputfileGriddedDataTimeSeries",   fileNameIn,      Config::MUSTSET,  "",         "");
     readConfig(config, "timeSeries",                       timeSeries,      Config::OPTIONAL, "",         "otherwise times from inputfile are used");
-    readConfig(config, "value",                            exprValue,       Config::MUSTSET,  "data0",    "expression (variables: longitude, latitude, height, area, data0, data1, ...)");
-    readConfig(config, "weight",                           exprArea,        Config::MUSTSET,  "area",     "expression to compute values (input columns are named data0, data1, ...)");
+    readConfig(config, "value",                            exprValue,       Config::MUSTSET,  "data0",    "expression  (variables: gridded data...)", {"_gridVars"});
+    readConfig(config, "weight",                           exprArea,        Config::MUSTSET,  "area",     "expression  (variables: gridded data...)", {"_gridVars"});
     readConfig(config, "kernel",                           kernel,          Config::MUSTSET,  "",         "kernel in which the grid values are given");
     readConfig(config, "minDegree",                        minDegree,       Config::DEFAULT,  "0",        "");
     readConfig(config, "maxDegree",                        maxDegree,       Config::MUSTSET,  "",         "");

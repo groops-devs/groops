@@ -50,7 +50,7 @@ void ViennaMappingFunctionStation2File::run(Config &config, Parallel::Communicat
     FileName fileNameStationInfo, fileNameStation, fileNameIn;
 
     readConfig(config, "outputfileVmfCoefficients", fileNameVmfCoefficients, Config::OPTIONAL, "", "");
-    readConfig(config, "inputfileStationInfo",      fileNameStationInfo,     Config::MUSTSET,  "{groopsDataDir}/gnss/receiverStation/stationInfo/igs/stationInfo.{station}.xml", "");
+    readConfig(config, "inputfileStationInfo",      fileNameStationInfo,     Config::MUSTSET,  "{groopsDataDir}/gnss/receiverStation/stationInfo/igs/stationInfo.{station}.xml", "", {"station"});
     readConfig(config, "inputfileStation",          fileNameStation,         Config::MUSTSET,  "", "");
     readConfig(config, "inputfileVmf",              fileNameIn,              Config::MUSTSET,  "", "");
     if(isCreateSchema(config)) return;

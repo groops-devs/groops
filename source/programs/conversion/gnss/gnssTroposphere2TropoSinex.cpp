@@ -103,7 +103,7 @@ void GnssTroposphere2TropoSinex::run(Config &config, Parallel::CommunicatorPtr /
 
     readConfig(config, "outputfileTropoSinex",        fileNameTropoSinex,      Config::MUSTSET,  "",    "");
     readConfig(config, "station",                     stations,                Config::MUSTSET,  "",    "");
-    readConfig(config, "inputfileAntennaDefinition",  fileNameAntennaDef,      Config::MUSTSET,  "{groopsDataDir}/gnss/receiverStation/antennaDefinition/igs/igs20/antennaDefinition_igs20.dat", "station phase centers and variations");
+    readConfig(config, "inputfileAntennaDefinition",  fileNameAntennaDef,      Config::MUSTSET,  "{groopsDataDir}/gnss/receiverStation/antennaDefinition/igs/igs20/antennaDefinition_igs20.dat", "station phase centers and variations (ANTEX like)");
     readConfig(config, "inputfileGriddedGeoidHeight", fileNameGeoidHeight,     Config::OPTIONAL, "",    "value closest to the station's position is used in each case");
     readConfig(config, "dataSamplingInterval",        dataSampling,            Config::OPTIONAL, "",    "[sec] GNSS data sampling rate");
     readConfig(config, "tropoSamplingInterval",       troSampling,             Config::OPTIONAL, "",    "[sec] Tropospheric parameter sampling interval");

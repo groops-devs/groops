@@ -61,20 +61,20 @@ void Matrix2GriddedData::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
     {
       if(readConfigChoiceElement(config, "ellipsoidal", choice, ""))
       {
-        readConfig(config, "longitude", exprLon,    Config::MUSTSET,  "data0", "expression");
-        readConfig(config, "latitude",  exprLat,    Config::MUSTSET,  "data1", "expression");
-        readConfig(config, "height",    exprHeight, Config::MUSTSET,  "data2", "expression");
+        readConfig(config, "longitude", exprLon,    Config::MUSTSET,  "data0", "[deg] expression (variables: data...)", {"_dataVars"});
+        readConfig(config, "latitude",  exprLat,    Config::MUSTSET,  "data1", "[deg] expression (variables: data...)", {"_dataVars"});
+        readConfig(config, "height",    exprHeight, Config::MUSTSET,  "data2", "[deg] expression (variables: data...)", {"_dataVars"});
       }
       if(readConfigChoiceElement(config, "cartesian", choice, ""))
       {
-        readConfig(config, "x", exprX, Config::MUSTSET,  "data0", "expression");
-        readConfig(config, "y", exprY, Config::MUSTSET,  "data1", "expression");
-        readConfig(config, "z", exprZ, Config::MUSTSET,  "data2", "expression");
+        readConfig(config, "x", exprX, Config::MUSTSET,  "data0", "[m] expression (variables: data...)", {"_dataVars"});
+        readConfig(config, "y", exprY, Config::MUSTSET,  "data1", "[m] expression (variables: data...)", {"_dataVars"});
+        readConfig(config, "z", exprZ, Config::MUSTSET,  "data2", "[m] expression (variables: data...)", {"_dataVars"});
       }
       endChoice(config);
     }
-    readConfig(config, "area",              exprArea,    Config::OPTIONAL, "", "expression (e.g. deltaL*2*sin(deltaB/2)*cos(data1/RHO))");
-    readConfig(config, "value",             exprValues,  Config::OPTIONAL, R"(["data3"])", "expression");
+    readConfig(config, "area",              exprArea,    Config::OPTIONAL, "", "expression (e.g. deltaL*2*sin(deltaB/2)*cos(data1/RHO)) (variables: data...)", {"_dataVars"});
+    readConfig(config, "value",             exprValues,  Config::OPTIONAL, R"(["data3"])", "expression (variables: data...)", {"_dataVars"});
     readConfig(config, "sortPoints",        sortPoints,  Config::DEFAULT,  "0", "sort from north/west to south east");
     readConfig(config, "computeArea",       computeArea, Config::DEFAULT,  "0", "the area can be computed automatically for rectangular grids");
     readConfig(config, "R",                 a,           Config::DEFAULT,  STRING_DEFAULT_GRS80_a, "reference radius for ellipsoidal coordinates");

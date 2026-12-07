@@ -20,9 +20,10 @@ The resulting linear operator can be written as
 \mathbf{W} = \mathbf{K} \mathbf{A} \mathbf{\Omega} \mathbf{S} \mathbf{K}^{-1}.
 \end{equation}
 Here, $\mathbf{K}$ is a diagonal matrix with the \configClass{kernel}{kernelType} coefficients on the main diagonal,
-$\mathbf{S}$ is the spherical harmonic synthesis matrix, $\mathbf{\Omega}$ is defined by the values in
-\file{inputfileGriddedData}{griddedData} and the
-expression \config{value}, $\mathbf{A}$ is the spherical harmonic analysis matrix.
+$\mathbf{S}$ is the spherical harmonic synthesis matrix and $\mathbf{A}$ is the spherical harmonic analysis matrix.
+The $\mathbf{\Omega}$ is defined by the expression \config{value}.
+The standard \reference{dataVariables}{general.parser:dataVariables} for grids
+are available to select the data column of \configFile{inputfileGriddedData}{griddedData}.
 The resulting window matrix is written to a \file{matrix}{matrix} file.
 
 The spherical harmonic degree range, and coefficient numbering are defined by
@@ -70,7 +71,7 @@ void FilterMatrixWindowedPotentialCoefficients::run(Config &config, Parallel::Co
 
     readConfig(config, "outputfileWindowMatrix", fileNameOut, Config::OPTIONAL, "",  "");
     readConfig(config, "inputfileGriddedData",   fileNameIn,  Config::MUSTSET,  "",  "gridded data which defines the window function in space domain");
-    readConfig(config, "value",                  exprValue,   Config::MUSTSET,  "data0", "expression to compute the window function (input columns are named data0, data1, ...)");
+    readConfig(config, "value",                  exprValue,   Config::MUSTSET,  "data0", "expression to compute the window function (variables: gridded data...)", {"_gridVars"});
     readConfig(config, "kernel",                 kernel,      Config::MUSTSET,  "",  "kernel for windowing");
     readConfig(config, "minDegree",              minDegree,   Config::DEFAULT,  "0", "");
     readConfig(config, "maxDegree",              maxDegree,   Config::MUSTSET,  "",  "");

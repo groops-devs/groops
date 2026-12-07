@@ -81,7 +81,7 @@
             <h1 id="general.parser">Parsers and variables</h1><p>
 The XML configuration file is evaluated by two parsers. In a first step a text parser is applied.
 In the second step mathematical expressions are resolved to a number.
-Variables (see section <a class="groops-ref" href="general.configFiles.html#variables">variables</a>) can be referenced via their
+<strong class="groops-config-variable">Variables</strong> (see section <a class="groops-ref" href="general.configFiles.html#variables">variables</a>) can be referenced via their
 name directly for the expression parser or in the form <code>{name}</code> for the text parser.</p><p><h2 id="expression">Mathematical expression parser</h2><p>
 In all input fields that accept numbers (int, uint, double, angle, time) numerical
 expressions are also allowed. Declared variables can be accessed via their name. The following
@@ -198,10 +198,10 @@ If the value to be printed is shorter than this number, the result is padded wit
 (or zeros if <code>[width]</code> starts with a zero).
 The <code>[.precision]</code> defines the number of digits after the period (for <code>%g</code> the number of
 significant digits instead).</p><p>Example:
-Two variables <strong class="groops-config-element">time</strong>=<code>57493+19/24+12/1440</code> and <strong class="groops-config-element">satellite</strong>=<code>swarm</code> are
+Two variables <strong class="groops-config-variable">time</strong>=<code>57493+19/24+12/1440</code> and <strong class="groops-config-variable">satellite</strong>=<code>swarm</code> are
 set in the global section. The <strong class="groops-config-element">inputfile</strong>=<code>data/{time:%y}/{satellite}_{time:%D}.dat</code>
 is expanded to <code>"data/2016/swarm_2016-04-15.dat"</code>.</p><p>Example:
-The variable <strong class="groops-config-element">x</strong>=<code>3+5</code> is set in the global section.
+The variable <strong class="groops-config-variable">x</strong>=<code>3+5</code> is set in the global section.
 The expression <strong class="groops-config-element">number</strong>=<code>2*x</code> is evaluated by the expression parser to <code>=16</code>.
 In contrast if we use brackets like in <strong class="groops-config-element">number</strong>=<code>2*{x}</code> the expression is first evaluated
 by the text parser to <code>"2*3+5"</code> and the expression parser now gives the result <code>=11</code>.</p><p>

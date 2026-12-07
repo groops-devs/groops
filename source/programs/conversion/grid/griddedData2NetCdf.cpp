@@ -97,7 +97,7 @@ template<> Bool readConfig(Config &config, const std::string &name, GriddedData2
   if(!readConfigSequence(config, name, mustSet, defaultValue, annotation))
     return FALSE;
   readConfig(config, "name",  var.name,      Config::MUSTSET,  "data0", "netCDF variable name");
-  readConfig(config, "value", var.valueExpr, Config::DEFAULT,  "data0", "expression (variables 'height', 'data', 'longitude', 'latitude' and, 'area' are taken from the gridded data");
+  readConfig(config, "value", var.valueExpr, Config::DEFAULT,  "data0", "expression (variables: gridded data...)", {"_gridVars"});
   std::string choice;
   if(readConfigChoice(config, "dataType", choice, Config::MUSTSET, "", ""))
   {

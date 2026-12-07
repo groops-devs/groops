@@ -69,10 +69,10 @@ void Sinex2StationPosition::run(Config &config, Parallel::CommunicatorPtr /*comm
     TimeSeriesPtr timeSeries;
     Bool extrapolateForward, extrapolateBackward;
 
-    readConfig(config, "outputfileInstrument",     fileNameInstrument,      Config::MUSTSET,   "",        "loop variable is replaced with station name (e.g. wtzz)");
+    readConfig(config, "outputfileInstrument",     fileNameInstrument,      Config::MUSTSET,   "",        "loop variable is replaced with station name (e.g. wtzz)", {"_specialVars"});
     readConfig(config, "inputfileSinex",           fileNameSinex,           Config::MUSTSET,   "",        "SINEX file (.snx or .ssc)");
-    readConfig(config, "inputfileDiscontinuities", fileNameDiscontinuities, Config::OPTIONAL,  "",        "discontinuities file per station; loop variable is replaced with station name (e.g. wtzz)");
-    readConfig(config, "variableLoopStation",      variableLoopStation,     Config::DEFAULT,   "station", "variable name for station loop");
+    readConfig(config, "inputfileDiscontinuities", fileNameDiscontinuities, Config::OPTIONAL,  "",        "discontinuities file per station; loop variable is replaced with station name (e.g. wtzz)", {"_specialVars"});
+    readConfig(config, "variableLoopStation",      variableLoopStation,     Config::DEFAULT,   "station", "variable name for station loop", {"_defineSpecialVar"});
     readConfig(config, "stationName",              stationNames,            Config::OPTIONAL,  "",        "convert only these stations");
     readConfig(config, "timeSeries",               timeSeries,              Config::DEFAULT,   "",        "compute positions for these epochs based on velocity");
     readConfig(config, "extrapolateForward",       extrapolateForward,      Config::DEFAULT,   "0",       "also compute positions for epochs after last interval defined in SINEX file");

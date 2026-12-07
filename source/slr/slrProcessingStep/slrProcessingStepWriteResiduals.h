@@ -53,7 +53,7 @@ inline SlrProcessingStepWriteResiduals::SlrProcessingStepWriteResiduals(Config &
   {
     readConfig(config, "selectStations",      selectorStations,   Config::MUSTSET, "", "subset of used stations");
     readConfig(config, "selectSatellites",    selectorSatellites, Config::MUSTSET, "", "subset of used satellites");
-    readConfig(config, "outputfileResiduals", fileNameResiduals,  Config::MUSTSET, "output/residuals_{loopTime:%D}.{station}.{satellite}.dat", "variable {station} available");
+    readConfig(config, "outputfileResiduals", fileNameResiduals,  Config::MUSTSET, "output/residuals_{loopTime:%D}.{station}.{satellite}.dat", "loop variables {station}, {satellite}", {"station", "satellite"});
   }
   catch(std::exception &e)
   {

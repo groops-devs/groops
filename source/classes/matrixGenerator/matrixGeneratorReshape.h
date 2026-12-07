@@ -50,8 +50,8 @@ inline MatrixGeneratorReshape::MatrixGeneratorReshape(Config &config)
   try
   {
     readConfig(config, "matrix",  matrix,   Config::MUSTSET, "", "");
-    readConfig(config, "rows",    exprRows, Config::MUSTSET, "0", "0: auto-determine rows, (variables: rowsBefore, columnsBefore)");
-    readConfig(config, "columns", exprCols, Config::MUSTSET, "0", "0: auto-determine columns (variables: rowsBefore, columnsBefore)");
+    readConfig(config, "rows",    exprRows, Config::MUSTSET, "0", "0: auto-determine rows, (variables: rowsBefore, columnsBefore)" , {"rows", "columns", "rowsBefore", "columnsBefore"});
+    readConfig(config, "columns", exprCols, Config::MUSTSET, "0", "0: auto-determine columns (variables: rowsBefore, columnsBefore", {"rows", "columns", "rowsBefore", "columnsBefore"});
     if(isCreateSchema(config)) return;
   }
   catch(std::exception &e)

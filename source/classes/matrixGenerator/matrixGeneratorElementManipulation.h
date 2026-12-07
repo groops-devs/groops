@@ -55,7 +55,8 @@ inline MatrixGeneratorElementManipulation::MatrixGeneratorElementManipulation(Co
   try
   {
     readConfig(config, "matrix",  matrix,     Config::MUSTSET, "",     "");
-    readConfig(config, "element", expression, Config::MUSTSET, "data", "for each element of matrix (variables: data, row, column, rows, columns, rowsBefore, columnsBefore)");
+    readConfig(config, "element", expression, Config::MUSTSET, "data", "for each element of matrix (variables: data, data..., row, column, rows, columns, rowsBefore, columnsBefore)",
+               {"data", "row", "column", "rows", "columns", "rowsBefore", "columnsBefore", "_dataVars"});
     if(isCreateSchema(config)) return;
   }
   catch(std::exception &e)

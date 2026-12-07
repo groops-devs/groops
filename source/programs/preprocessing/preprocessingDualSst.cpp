@@ -137,47 +137,47 @@ void PreprocessingDualSst::run(Config &config, Parallel::CommunicatorPtr comm)
     std::string                    iterVariableName;
     UInt                           defaultBlockSize;
 
-    readConfig(config, "outputfileSolution",      fileNameSolution, Config::OPTIONAL, "", "estimated parameter vector (static part only)");
-    readConfig(config, "outputfileSigmax",        fileNameSigmax,   Config::OPTIONAL, "", "standard deviations of the parameters (sqrt of the diagonal of the inverse normal equation)");
-    readConfig(config, "outputfileParameterName", fileNameParaName, Config::OPTIONAL, "", "estimated signal parameters (index is appended)");
-    if(readConfigSequence(config, "estimateArcSigmas", Config::OPTIONAL, "", ""))
+    readConfig(config, "outputfileSolution",      fileNameSolution, Config::OPTIONAL, "", "estimated parameter vector (static part only), variable: <variableNameIterations>", {"_specialVars"});
+    readConfig(config, "outputfileSigmax",        fileNameSigmax,   Config::OPTIONAL, "", "standard deviations of the parameters (sqrt of the diagonal of the inverse normal equation), variable: <variableNameIterations>", {"_specialVars"});
+    readConfig(config, "outputfileParameterName", fileNameParaName, Config::OPTIONAL, "", "estimated signal parameters (index is appended), variable: <variableNameIterations>", {"_specialVars"});
+    if(readConfigSequence(config, "estimateArcSigmas", Config::OPTIONAL, "", "", {"_passSpecialVars"}))
     {
       estimateArcSigmas = TRUE;
-      readConfig(config, "outputfileSigmasPerArcSst1", fileNameOutArcSigma.at(SST1), Config::OPTIONAL, "", "accuracies of each arc (SST1)");
-      readConfig(config, "outputfileSigmasPerArcSst2", fileNameOutArcSigma.at(SST2), Config::OPTIONAL, "", "accuracies of each arc (SST2)");
-      readConfig(config, "outputfileSigmasPerArcAcc",  fileNameOutArcSigma.at(ACC),  Config::OPTIONAL, "", "accuracies of each arc (ACC)");
-      readConfig(config, "outputfileSigmasPerArcPod1", fileNameOutArcSigma.at(POD1), Config::OPTIONAL, "", "accuracies of each arc (POD1)");
-      readConfig(config, "outputfileSigmasPerArcPod2", fileNameOutArcSigma.at(POD2), Config::OPTIONAL, "", "accuracies of each arc (POD2)");
+      readConfig(config, "outputfileSigmasPerArcSst1", fileNameOutArcSigma.at(SST1), Config::OPTIONAL, "", "accuracies of each arc (SST1), variable: <variableNameIterations>", {"_specialVars"});
+      readConfig(config, "outputfileSigmasPerArcSst2", fileNameOutArcSigma.at(SST2), Config::OPTIONAL, "", "accuracies of each arc (SST2), variable: <variableNameIterations>", {"_specialVars"});
+      readConfig(config, "outputfileSigmasPerArcAcc",  fileNameOutArcSigma.at(ACC),  Config::OPTIONAL, "", "accuracies of each arc (ACC),  variable: <variableNameIterations>", {"_specialVars"});
+      readConfig(config, "outputfileSigmasPerArcPod1", fileNameOutArcSigma.at(POD1), Config::OPTIONAL, "", "accuracies of each arc (POD1), variable: <variableNameIterations>", {"_specialVars"});
+      readConfig(config, "outputfileSigmasPerArcPod2", fileNameOutArcSigma.at(POD2), Config::OPTIONAL, "", "accuracies of each arc (POD2), variable: <variableNameIterations>", {"_specialVars"});
       endSequence(config);
     }
-    if(readConfigSequence(config, "estimateEpochSigmas", Config::OPTIONAL, "", ""))
+    if(readConfigSequence(config, "estimateEpochSigmas", Config::OPTIONAL, "", "", {"_passSpecialVars"}))
     {
       estimateEpochSigmas = TRUE;
-      readConfig(config, "outputfileSigmasPerEpochSst1", fileNameOutEpochSigma.at(SST1), Config::OPTIONAL, "", "accuracies of each epoch (SST1)");
-      readConfig(config, "outputfileSigmasPerEpochSst2", fileNameOutEpochSigma.at(SST2), Config::OPTIONAL, "", "accuracies of each epoch (SST2)");
-      readConfig(config, "outputfileSigmasPerEpochAcc",  fileNameOutEpochSigma.at(ACC),  Config::OPTIONAL, "", "accuracies of each epoch (ACC)");
-      readConfig(config, "outputfileSigmasPerEpochPod1", fileNameOutEpochSigma.at(POD1), Config::OPTIONAL, "", "accuracies of each epoch (POD1)");
-      readConfig(config, "outputfileSigmasPerEpochPod2", fileNameOutEpochSigma.at(POD2), Config::OPTIONAL, "", "accuracies of each epoch (POD2)");
+      readConfig(config, "outputfileSigmasPerEpochSst1", fileNameOutEpochSigma.at(SST1), Config::OPTIONAL, "", "accuracies of each epoch (SST1), variable: <variableNameIterations>", {"_specialVars"});
+      readConfig(config, "outputfileSigmasPerEpochSst2", fileNameOutEpochSigma.at(SST2), Config::OPTIONAL, "", "accuracies of each epoch (SST2), variable: <variableNameIterations>", {"_specialVars"});
+      readConfig(config, "outputfileSigmasPerEpochAcc",  fileNameOutEpochSigma.at(ACC),  Config::OPTIONAL, "", "accuracies of each epoch (ACC), variable: <variableNameIterations>",  {"_specialVars"});
+      readConfig(config, "outputfileSigmasPerEpochPod1", fileNameOutEpochSigma.at(POD1), Config::OPTIONAL, "", "accuracies of each epoch (POD1), variable: <variableNameIterations>", {"_specialVars"});
+      readConfig(config, "outputfileSigmasPerEpochPod2", fileNameOutEpochSigma.at(POD2), Config::OPTIONAL, "", "accuracies of each epoch (POD2), variable: <variableNameIterations>", {"_specialVars"});
       endSequence(config);
     }
-    if(readConfigSequence(config, "estimateCovarianceFunctions", Config::OPTIONAL, "", ""))
+    if(readConfigSequence(config, "estimateCovarianceFunctions", Config::OPTIONAL, "", "", {"_passSpecialVars"}))
     {
       estimateCovarianceFunctionVCE = TRUE;
-      readConfig(config, "outputfileCovarianceFunctionSst1", fileNameOutCovFunc.at(SST1), Config::OPTIONAL, "", "covariance function");
-      readConfig(config, "outputfileCovarianceFunctionSst2", fileNameOutCovFunc.at(SST2), Config::OPTIONAL, "", "covariance function");
-      readConfig(config, "outputfileCovarianceFunctionAcc",  fileNameOutCovFunc.at(ACC),  Config::OPTIONAL, "", "covariance function");
-      readConfig(config, "outputfileCovarianceFunctionPod1", fileNameOutCovFunc.at(POD1), Config::OPTIONAL, "", "covariance functions for along, cross, radial direction");
-      readConfig(config, "outputfileCovarianceFunctionPod2", fileNameOutCovFunc.at(POD2), Config::OPTIONAL, "", "covariance functions for along, cross, radial direction");
+      readConfig(config, "outputfileCovarianceFunctionSst1", fileNameOutCovFunc.at(SST1), Config::OPTIONAL, "", "covariance function, variable: <variableNameIterations>", {"_specialVars"});
+      readConfig(config, "outputfileCovarianceFunctionSst2", fileNameOutCovFunc.at(SST2), Config::OPTIONAL, "", "covariance function, variable: <variableNameIterations>", {"_specialVars"});
+      readConfig(config, "outputfileCovarianceFunctionAcc",  fileNameOutCovFunc.at(ACC),  Config::OPTIONAL, "", "covariance function, variable: <variableNameIterations>", {"_specialVars"});
+      readConfig(config, "outputfileCovarianceFunctionPod1", fileNameOutCovFunc.at(POD1), Config::OPTIONAL, "", "covariance functions for along, cross, radial direction, variable: <variableNameIterations>", {"_specialVars"});
+      readConfig(config, "outputfileCovarianceFunctionPod2", fileNameOutCovFunc.at(POD2), Config::OPTIONAL, "", "covariance functions for along, cross, radial direction, variable: <variableNameIterations>", {"_specialVars"});
       endSequence(config);
     }
-    if(readConfigSequence(config, "computeResiduals", Config::OPTIONAL, "", ""))
+    if(readConfigSequence(config, "computeResiduals", Config::OPTIONAL, "", "", {"_passSpecialVars"}))
     {
       estimateResiduals = TRUE;
-      readConfig(config, "outputfileSst1Residuals", fileNameResiduals.at(SST1), Config::OPTIONAL, "", "");
-      readConfig(config, "outputfileSst2Residuals", fileNameResiduals.at(SST2), Config::OPTIONAL, "", "");
-      readConfig(config, "outputfileAccResiduals",  fileNameResiduals.at(ACC),  Config::OPTIONAL, "", "");
-      readConfig(config, "outputfilePod1Residuals", fileNameResiduals.at(POD1), Config::OPTIONAL, "", "");
-      readConfig(config, "outputfilePod2Residuals", fileNameResiduals.at(POD2), Config::OPTIONAL, "", "");
+      readConfig(config, "outputfileSst1Residuals", fileNameResiduals.at(SST1), Config::OPTIONAL, "", "variable: <variableNameIterations>", {"_specialVars"});
+      readConfig(config, "outputfileSst2Residuals", fileNameResiduals.at(SST2), Config::OPTIONAL, "", "variable: <variableNameIterations>", {"_specialVars"});
+      readConfig(config, "outputfileAccResiduals",  fileNameResiduals.at(ACC),  Config::OPTIONAL, "", "variable: <variableNameIterations>", {"_specialVars"});
+      readConfig(config, "outputfilePod1Residuals", fileNameResiduals.at(POD1), Config::OPTIONAL, "", "variable: <variableNameIterations>", {"_specialVars"});
+      readConfig(config, "outputfilePod2Residuals", fileNameResiduals.at(POD2), Config::OPTIONAL, "", "variable: <variableNameIterations>", {"_specialVars"});
       endSequence(config);
     }
     readConfig(config, "observation", observationMisc, Config::MUSTSET,  "", "");
@@ -244,7 +244,7 @@ void PreprocessingDualSst::run(Config &config, Parallel::CommunicatorPtr comm)
     readConfig(config, "downweightPod",          downweightPod,    Config::DEFAULT,  "1",    "downweight factor for POD");
     readConfig(config, "inputfileArcList",       fileNameArcList,  Config::OPTIONAL, "",     "list to correspond points of time to arc numbers");
     readConfig(config, "iterationCount",         iterCount,        Config::DEFAULT,  "3",    "(maximum) number of iterations for the estimation of calibration parameter and error PSD");
-    readConfig(config, "variableNameIterations", iterVariableName, Config::OPTIONAL, "",     "All output fileNames in preprocessing iteration are expanded with this variable prior to writing to disk");
+    readConfig(config, "variableNameIterations", iterVariableName, Config::OPTIONAL, "",     "All output fileNames in preprocessing iteration are expanded with this variable prior to writing to disk", {"_defineSpecialVar"});
     readConfig(config, "defaultBlockSize",       defaultBlockSize, Config::DEFAULT,  "2048", "block size of static normal equation blocks");
     if(isCreateSchema(config)) return;
 

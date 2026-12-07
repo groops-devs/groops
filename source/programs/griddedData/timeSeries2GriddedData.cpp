@@ -62,10 +62,10 @@ void TimeSeries2GriddedData::run(Config &config, Parallel::CommunicatorPtr /*com
     Bool        groupData;
     Double      a, f;
 
-    readConfig(config, "outputfilesGriddedData", fileNameGrid,       Config::MUSTSET,  "grid_{loopTime:%y-%m}.dat", "for each epoch");
-    readConfig(config, "variableLoopTime",       nameTime,           Config::OPTIONAL, "loopTime",                  "variable with time of each epoch");
-    readConfig(config, "variableLoopIndex",      nameIndex,          Config::OPTIONAL, "",                          "variable with index of current epoch (starts with zero)");
-    readConfig(config, "variableLoopCount",      nameCount,          Config::OPTIONAL, "",                          "variable with total number of epochs");
+    readConfig(config, "outputfilesGriddedData", fileNameGrid,       Config::MUSTSET,  "grid_{loopTime:%y-%m}.dat", "for each epoch, variables: <variableLoopTime>, <variableLoopIndex>, <variableLoopCount>", {"_specialVars"});
+    readConfig(config, "variableLoopTime",       nameTime,           Config::OPTIONAL, "loopTime",                  "variable with time of each epoch", {"_defineSpecialVar"});
+    readConfig(config, "variableLoopIndex",      nameIndex,          Config::OPTIONAL, "",                          "variable with index of current epoch (starts with zero)", {"_defineSpecialVar"});
+    readConfig(config, "variableLoopCount",      nameCount,          Config::OPTIONAL, "",                          "variable with total number of epochs", {"_defineSpecialVar"});
     readConfig(config, "inputfileTimeSeries",    fileNameInstrument, Config::MUSTSET,  "",                          "each epoch: multiple data for points (MISCVALUES)");
     readConfig(config, "grid",                   gridPtr,            Config::MUSTSET,  "",                          "corresponding grid points");
     readConfig(config, "isDataGroupedByPoint",   groupData,          Config::DEFAULT, "1",                          "multiple data are given point by point, otherwise: first data0 for all points, followed by all data1");

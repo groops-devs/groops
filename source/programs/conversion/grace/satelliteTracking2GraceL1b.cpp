@@ -57,7 +57,7 @@ void SatelliteTracking2GraceL1b::run(Config &config, Parallel::CommunicatorPtr /
     std::string satelliteId;
 
     readConfig(config, "outputfile",                 fileNameOut,       Config::MUSTSET,  "", "KBR1B or LRI1B");
-    readConfig(config, "inputfileHeader",            fileNameHeader,    Config::OPTIONAL, "", "YAML Header, {epochmin}, {epochmax}, {epochcount} available");
+    readConfig(config, "inputfileHeader",            fileNameHeader,    Config::OPTIONAL, "", "YAML Header, variables: {epoch...}");
     readConfig(config, "inputfileSatelliteTracking", fileNameSst,       Config::MUSTSET,  "", "SATELLITETRACKING");
     readConfig(config, "inputfileIonoCorr",          fileNameIonoCorr,  Config::OPTIONAL, "", "MISCVALUE");
     readConfig(config, "inputfileLighttime",         fileNameLighttime, Config::OPTIONAL, "", "SATELLITETRACKING");

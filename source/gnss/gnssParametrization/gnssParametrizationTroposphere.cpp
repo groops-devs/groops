@@ -28,10 +28,10 @@ GnssParametrizationTroposphere::GnssParametrizationTroposphere(Config &config)
   {
     readConfig(config, "name",                          name,                    Config::OPTIONAL, "parameter.troposphere", "used for parameter selection");
     readConfig(config, "selectReceivers",               selectReceivers,         Config::MUSTSET,  "",  "");
-    readConfig(config, "outputfileTroposphere",         fileNameTropo,           Config::OPTIONAL, "output/troposphere_{loopTime:%D}.{station}.txt", "columns: MJD, ZHD, ZWD, dry north gradient, wet north gradient, dry east gradient, wet east gradient, ...");
+    readConfig(config, "outputfileTroposphere",         fileNameTropo,           Config::OPTIONAL, "output/troposphere_{loopTime:%D}.{station}.txt", "loop variable {station}, columns: MJD, ZHD, ZWD, dry north gradient, wet north gradient, dry east gradient, wet east gradient, ...", {"station"});
     readConfig(config, "troposphere",                   troposphere,             Config::MUSTSET,  "",  "a priori troposphere model");
     readConfig(config, "troposphereWetEstimation",      parametrizationWet,      Config::DEFAULT,  "",  "[m] parametrization of zenith wet delays");
-    readConfig(config, "troposphereGradientEstimation", parametrizationGradient, Config::DEFAULT,  "",  "[degree] parametrization of north and east gradients");
+    readConfig(config, "troposphereGradientEstimation", parametrizationGradient, Config::DEFAULT,  "",  "[deg] parametrization of north and east gradients");
     if(isCreateSchema(config)) return;
   }
   catch(std::exception &e)

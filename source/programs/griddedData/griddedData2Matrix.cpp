@@ -56,7 +56,7 @@ void GriddedData2Matrix::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
     readConfig(config, "inputfileGriddedData", fileNameGrid, Config::MUSTSET,  "",      "");
     readConfig(config, "R",                    a,            Config::DEFAULT,  STRING_DEFAULT_GRS80_a, "reference radius for ellipsoidal coordinates on output");
     readConfig(config, "inverseFlattening",    f,            Config::DEFAULT,  STRING_DEFAULT_GRS80_f, "reference flattening for ellipsoidal coordinates on output, 0: spherical coordinates");
-    readConfig(config, "outColumn",            expression,   Config::OPTIONAL, R"(["longitude", "latitude", "height", "data0"])", "expression (variables: longitude, latitude, height, area, data0, data1, ...)");
+    readConfig(config, "outColumn",            expression,   Config::OPTIONAL, R"(["longitude", "latitude", "height", "data0"])", "expression (variables: gridded data...)", {"_gridVars"});
     if(isCreateSchema(config)) return;
 
     // create grid

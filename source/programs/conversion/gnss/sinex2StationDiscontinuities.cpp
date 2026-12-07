@@ -53,9 +53,9 @@ void Sinex2StationDiscontinuities::run(Config &config, Parallel::CommunicatorPtr
     std::vector<std::string> stationNames;
     std::string variableLoopStation;
 
-    readConfig(config, "outputfileInstrument",     outName,             Config::MUSTSET,  "",        "loop variable is replaced with station name (e.g. wtzz)");
+    readConfig(config, "outputfileInstrument",     outName,             Config::MUSTSET,  "",        "time series of discontinuities (MISCVALUE), loop variable <variableLoopStation>", {"_specialVars"});
     readConfig(config, "inputfileDiscontinuities", fileNameSinex,       Config::MUSTSET,  "",        "SINEX (e.g. ITRF20) station discontinuities");
-    readConfig(config, "variableLoopStation",      variableLoopStation, Config::DEFAULT,  "station", "variable name for station loop");
+    readConfig(config, "variableLoopStation",      variableLoopStation, Config::DEFAULT,  "station", "variable name for station loop", {"_defineSpecialVar"});
     readConfig(config, "stationName",              stationNames,        Config::OPTIONAL, "",        "only export these stations");
     if(isCreateSchema(config)) return;
 

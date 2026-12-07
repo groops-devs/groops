@@ -65,12 +65,12 @@ void DoodsonHarmonics2PotentialCoefficients::run(Config &config, Parallel::Commu
     Double      GM, R;
     Bool        applyXi;
 
-    readConfig(config, "outputfilePotentialCoefficients",  fileNameOut, Config::MUSTSET,  "coeff_{doodson}_{name}_{cossin}.gfc", "");
-    readConfig(config, "variableLoopName",                 nameName,    Config::OPTIONAL, "name",    "variable with darwins's name of each constituent");
-    readConfig(config, "variableLoopDoodson",              nameDoodson, Config::OPTIONAL, "doodson", "variable with doodson code of each constituent");
-    readConfig(config, "variableLoopCosSin",               nameCosSin,  Config::OPTIONAL, "cossin",  "variable with 'cos' or 'sin' of each constituent");
-    readConfig(config, "variableLoopIndex",                nameIndex,   Config::OPTIONAL, "",        "variable with index of each constituent (starts with zero)");
-    readConfig(config, "variableLoopCount",                nameCount,   Config::OPTIONAL, "",        "variable with total number of constituents");
+    readConfig(config, "outputfilePotentialCoefficients",  fileNameOut, Config::MUSTSET,  "coeff_{doodson}_{name}_{cossin}.gfc", "loop variables: <nameName>, <nameDoodson>, <nameCosSin>, <nameIndex>, <nameCount>", {"_specialVars"});
+    readConfig(config, "variableLoopName",                 nameName,    Config::OPTIONAL, "name",    "variable with darwins's name of each constituent", {"_defineSpecialVar"});
+    readConfig(config, "variableLoopDoodson",              nameDoodson, Config::OPTIONAL, "doodson", "variable with doodson code of each constituent", {"_defineSpecialVar"});
+    readConfig(config, "variableLoopCosSin",               nameCosSin,  Config::OPTIONAL, "cossin",  "variable with 'cos' or 'sin' of each constituent", {"_defineSpecialVar"});
+    readConfig(config, "variableLoopIndex",                nameIndex,   Config::OPTIONAL, "",        "variable with index of each constituent (starts with zero)", {"_defineSpecialVar"});
+    readConfig(config, "variableLoopCount",                nameCount,   Config::OPTIONAL, "",        "variable with total number of constituents", {"_defineSpecialVar"});
     readConfig(config, "inputfileDoodsonHarmonics",        fileNameIn,  Config::MUSTSET,  "", "");
     readConfig(config, "inputfileTideGeneratingPotential", fileNameTGP, Config::OPTIONAL, "{groopsDataDir}/tides/generatingTide_HW95.txt", "to compute Xi phase correction");
     readConfig(config, "minDegree",                        minDegree,   Config::DEFAULT,  "0", "");

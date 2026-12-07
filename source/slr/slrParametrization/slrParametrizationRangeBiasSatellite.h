@@ -73,7 +73,7 @@ inline SlrParametrizationRangeBiasSatellite::SlrParametrizationRangeBiasSatellit
   {
     readConfig(config, "name",                     name,                     Config::OPTIONAL, "parameter.rangeBiasSatellite", "used for parameter selection");
     readConfig(config, "selectSatellites",         selectorSatellites,       Config::MUSTSET,  R"(["all"])", "");
-    readConfig(config, "outputfileRangeBias",      fileNameRangeBias,        Config::MUSTSET,  "rangeBias_{satellite}.dat", "variable {satellite} available");
+    readConfig(config, "outputfileRangeBias",      fileNameRangeBias,        Config::MUSTSET,  "rangeBias_{satellite}.dat", "loop variable {satellite}", {"satellite"});
     if(isCreateSchema(config)) return;
   }
   catch(std::exception &e)

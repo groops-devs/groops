@@ -62,9 +62,9 @@ inline LoopDirectoryListing::LoopDirectoryListing(Config &config)
     readConfig(config, "directory",           directory,           Config::MUSTSET,  "",         "directory");
     readConfig(config, "pattern",             pattern,             Config::DEFAULT,  "*",        "wildcard pattern");
     readConfig(config, "isRegularExpression", isRegularExpression, Config::DEFAULT,  "0",        "pattern is a regular expression");
-    readConfig(config, "variableLoopFile",    nameFile,            Config::OPTIONAL, "loopFile", "name of the variable to be replaced");
-    readConfig(config, "variableLoopIndex",   nameIndex,           Config::OPTIONAL, "",         "variable with index of current iteration (starts with zero)");
-    readConfig(config, "variableLoopCount",   nameCount,           Config::OPTIONAL, "",         "variable with total number of iterations");
+    readConfig(config, "variableLoopFile",    nameFile,            Config::OPTIONAL, "loopFile", "name of the variable to be replaced", {"_defineLoopVar"});
+    readConfig(config, "variableLoopIndex",   nameIndex,           Config::OPTIONAL, "",         "variable with index of current iteration (starts with zero)", {"_defineLoopVar"});
+    readConfig(config, "variableLoopCount",   nameCount,           Config::OPTIONAL, "",         "variable with total number of iterations", {"_defineLoopVar"});
     readConfigCondition(config);
     if(isCreateSchema(config)) return;
 

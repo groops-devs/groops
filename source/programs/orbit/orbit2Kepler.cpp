@@ -19,12 +19,12 @@ The \configFile{inputfileOrbit}{instrument} must contain positions and velocitie
 The \config{outputfileKepler} is an \file{instrument file}{instrument} (MISCVALUES)
 with the Keplerian elements at each epoch in the following order
 \begin{itemize}
-\item Ascending Node $\Omega$ [degree]
-\item Inclination $i$ [degree]
-\item Argument of perigee $\omega$ [degree]
+\item Ascending Node $\Omega$ [deg]
+\item Inclination $i$ [deg]
+\item Argument of perigee $\omega$ [deg]
 \item major axis $a$ [m]
 \item eccentricity $e$
-\item mean anomaly $M$ [degree]
+\item mean anomaly $M$ [deg]
 \item transit time of perigee $\tau$ [mjd]
 \end{itemize}
 The data of \configFile{inputfileInstrument}{instrument} are appended as values to each epoch.
@@ -58,7 +58,7 @@ void Orbit2Kepler::run(Config &config, Parallel::CommunicatorPtr comm)
     std::vector<FileName> fileNamesInstrument;
     Double                GM;
 
-    readConfig(config, "outputfileKepler",    fileNameOut,         Config::MUSTSET,  "", "instrument file (MISCVALUES: Omega, i, omega [degree], a [m], e, M [degree], tau [mjd], ...)");
+    readConfig(config, "outputfileKepler",    fileNameOut,         Config::MUSTSET,  "", "instrument file (MISCVALUES: Omega, i, omega [deg], a [m], e, M [deg], tau [mjd], ...)");
     readConfig(config, "inputfileOrbit",      fileNameOrbit,       Config::MUSTSET,  "", "position and velocity at each epoch define the kepler orbit");
     readConfig(config, "inputfileInstrument", fileNamesInstrument, Config::OPTIONAL, "", "data is appended");
     readConfig(config, "GM",                  GM,                  Config::DEFAULT,  STRING_DEFAULT_GM, "Geocentric gravitational constant");

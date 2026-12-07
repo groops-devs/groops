@@ -112,8 +112,8 @@ Parameter index vector from range.
 </p>
 <table class="table table-hover">
 <tr class="table-primary"><th>Name</th><th>Type</th><th>Annotation</th></tr>
-<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">start</div></div></td><td>expression</td><td>start at this index (variables: length)</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">count</div></div></td><td>expression</td><td>count of parameters, default: all parameters to the end (variables: length)</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">start</div></div></td><td>expression</td><td>start at this index (variable: length)</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">count</div></div></td><td>expression</td><td>count of parameters, default: all parameters to the end (variable: length)</td></tr>
 </table>
 
 <h2>Matrix</h2><p>
@@ -122,9 +122,9 @@ Parameter index vector from matrix.
 <table class="table table-hover">
 <tr class="table-primary"><th>Name</th><th>Type</th><th>Annotation</th></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">inputfileMatrix</div></div></td><td>filename</td><td>index in old parameter list or -1 for new parameter</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">column</div></div></td><td>expression</td><td>use this column (counting from 0, variables: columns)</td></tr>
-<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">startRow</div></div></td><td>expression</td><td>start at this row (counting from 0, variables: rows)</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">countRows</div></div></td><td>expression</td><td>use these many rows (default: use all, variables: rows)</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">column</div></div></td><td>expression</td><td>use this column (counting from 0), variables: rows, columns)</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">startRow</div></div></td><td>expression</td><td>start at this row (counting from 0), variables: rows, columns)</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">countRows</div></div></td><td>expression</td><td>use these many rows (default: use all) variables: rows, columns)</td></tr>
 </table>
 
 <h2>Zeros</h2><p>
@@ -132,7 +132,7 @@ Expand parameter index vector by adding zero parameters.
 </p>
 <table class="table table-hover">
 <tr class="table-primary"><th>Name</th><th>Type</th><th>Annotation</th></tr>
-<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">count</div></div></td><td>expression</td><td>count of zero parameters (variables: length)</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">count</div></div></td><td>expression</td><td>count of zero parameters (variable: length)</td></tr>
 </table>
 
 <h2 id="group">Group</h2><p>

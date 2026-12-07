@@ -28,8 +28,8 @@ GnssParametrizationClocksModel::GnssParametrizationClocksModel(Config &config)
     readConfig(config, "name",                       name,                       Config::OPTIONAL, "parameter.clocks", "used for parameter selection");
     readConfig(config, "selectTransmitters",         selectTransmitters,         Config::DEFAULT,  R"(["all"])", "");
     readConfig(config, "selectReceivers",            selectReceivers,            Config::DEFAULT,  R"(["all"])", "");
-    readConfig(config, "outputfileClockTransmitter", fileNameTransmitter,        Config::OPTIONAL, "",    "variable {prn} available");
-    readConfig(config, "outputfileClockReceiver",    fileNameReceiver,           Config::OPTIONAL, "",    "variable {station} available");
+    readConfig(config, "outputfileClockTransmitter", fileNameTransmitter,        Config::OPTIONAL, "",    "loop variable: {prn}", {"prn"});
+    readConfig(config, "outputfileClockReceiver",    fileNameReceiver,           Config::OPTIONAL, "",    "loop variable: {station}", {"station"});
     readConfig(config, "huber",                      huber,                      Config::DEFAULT,  "4",   "clock jumps > huber*sigma0 are downweighted");
     readConfig(config, "huberPower",                 huberPower,                 Config::DEFAULT,  "1.5", "clock jumps > huber: sigma=(e/huber)^huberPower*sigma0");
     readConfig(config, "nameConstraint",             nameConstraint,             Config::OPTIONAL, "constraintEpoch.clocksModel", "used for parameter selection");

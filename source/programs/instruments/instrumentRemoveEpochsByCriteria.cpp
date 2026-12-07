@@ -20,6 +20,8 @@ This program removes epochs from \configFile{inputfileInstrument}{instrument}
 by evaluating a set of \config{removalCriteria} expressions. For the data
 columns the standard data variables are available,
 see~\reference{dataVariables}{general.parser:dataVariables}.
+For the time column (MJD) a variable \verb|epoch| (together with \verb|epochmean|, \verb|epochmin|, \ldots)
+is defined additionally.
 
 The instrument data can be reduced by data from \configFile{inputfileInstrumentReference}{instrument}
 prior to evaluation of the expressions.
@@ -66,7 +68,7 @@ void InstrumentRemoveEpochsByCriteria::run(Config &config, Parallel::Communicato
     readConfig(config, "outputfileInstrumentRemovedEpochs",  fileNameRemovedEpochs, Config::OPTIONAL, "", "all data is stored in one arc");
     readConfig(config, "inputfileInstrument",                fileNameIn,            Config::MUSTSET,  "", "arcs are concatenated for processing");
     readConfig(config, "inputfileInstrumentReference",       fileNameRef,           Config::OPTIONAL, "", "if given, the reference data is reduced prior to the expressions being evaluated");
-    readConfig(config, "removalCriteria",                    expressions,           Config::MUSTSET,  "abs(data0-data0median) > 3*1.4826*data0mad",  "epochs are removed if one criterion evaluates true. data0 is the first data field.");
+    readConfig(config, "removalCriteria",                    expressions,           Config::MUSTSET,  "abs(data0-data0median) > 3*1.4826*data0mad",  "epochs are removed if one criterion evaluates true (variables: epoch..., data..)", {"_epochVars", "_dataVars"});
     readConfig(config, "margin",                             margin,                Config::DEFAULT,  "1e-5", "remove data around identified epochs (on both sides) [seconds]");
     if(isCreateSchema(config)) return;
 
@@ -77,6 +79,7 @@ void InstrumentRemoveEpochsByCriteria::run(Config &config, Parallel::Communicato
     logStatus<<"read instrument data <"<<fileNameIn<<">"<<Log::endl;
     const Arc arc = InstrumentFile::read(fileNameIn);
     Matrix data = arc.matrix();
+    const std::vector<Time> times = arc.times();
     if(data.columns()<2)
       throw(Exception("input file <"+fileNameIn.str()+"> does not have enough columns (Found: "+data.columns()%"%i)."s));
 
@@ -103,21 +106,23 @@ void InstrumentRemoveEpochsByCriteria::run(Config &config, Parallel::Communicato
     // initialize data variables
     // -------------------------
     VariableList varList;
+    addDataVariables("epoch", times, varList);
     addDataVariables(data, varList);
     for(UInt i=0; i<expressions.size(); i++)
       expressions.at(i)->simplify(varList);
 
     // criteria evaluation
     // -------------------
-    std::vector<Time> times;
+    std::vector<Time> timesRemove;
     logStatus<<"evaluate criteria"<<Log::endl;
     Single::forEach(data.rows(), [&](UInt idEpoch)
     {
       evaluateDataVariables(data, idEpoch, varList);
+      varList.setVariable("epoch", times.at(idEpoch).mjd());
       for(UInt i=0; i<expressions.size(); i++)
         if(expressions.at(i)->evaluate(varList))
         {
-          times.push_back(arc.at(idEpoch).time);
+          timesRemove.push_back(arc.at(idEpoch).time);
           break;
         }
     });
@@ -127,15 +132,15 @@ void InstrumentRemoveEpochsByCriteria::run(Config &config, Parallel::Communicato
     // remove epochs within buffer
     // ---------------------------
     Arc arcNew, arcEpochsForRemoval;
-    if(times.size())
+    if(timesRemove.size())
     {
       logStatus<<"remove epochs (+/- "<<margin<<" sec) from instrument data"<<Log::endl;
       UInt idxTime = 0;
       Single::forEach(arc.size(), [&](UInt i)
       {
-        while((idxTime < times.size()) && ((times.at(idxTime)-arc.at(i).time).seconds() < -margin))
+        while((idxTime < timesRemove.size()) && ((timesRemove.at(idxTime)-arc.at(i).time).seconds() < -margin))
           idxTime++;
-        if((idxTime >= times.size()) || ((times.at(idxTime)-arc.at(i).time).seconds() > +margin))
+        if((idxTime >= timesRemove.size()) || ((timesRemove.at(idxTime)-arc.at(i).time).seconds() > +margin))
           arcNew.push_back(arc.at(i));
         else
           arcEpochsForRemoval.push_back(arc.at(i));
@@ -153,7 +158,7 @@ void InstrumentRemoveEpochsByCriteria::run(Config &config, Parallel::Communicato
 
     // save file
     // ---------
-    if((!fileNameOut.empty()) && ((times.size()!=0) || (fileNameIn.str() != fileNameOut.str())))
+    if((!fileNameOut.empty()) && ((timesRemove.size()!=0) || (fileNameIn.str() != fileNameOut.str())))
     {
       logStatus<<"write instrument data to file <"<<fileNameOut<<">"<<Log::endl;
       InstrumentFile::write(fileNameOut, arcNew);

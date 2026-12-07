@@ -138,9 +138,9 @@ void GnssAntennaNormalsConstraint::run(Config &config, Parallel::CommunicatorPtr
     readConfig(config, "antennaName",              name,               Config::OPTIONAL, "*",  "apply constraints to all machting antennas");
     readConfig(config, "antennaSerial",            serial,             Config::OPTIONAL, "*",  "apply constraints to all machting antennas");
     readConfig(config, "antennaRadome",            radome,             Config::OPTIONAL, "*",  "apply constraints to all machting antennas");
-    readConfig(config, "deltaAzimuth",             dAzimuth,           Config::DEFAULT,  "1",  "[degree] sampling of pattern to estimate center/constant");
-    readConfig(config, "deltaZenith",              dZenith,            Config::DEFAULT,  "1",  "[degree] sampling of pattern to estimate center/constant");
-    readConfig(config, "maxZenith",                maxZenith,          Config::DEFAULT,  "90", "[degree] sampling of pattern to estimate center/constant");
+    readConfig(config, "deltaAzimuth",             dAzimuth,           Config::DEFAULT,  "1",  "[deg] sampling of pattern to estimate center/constant");
+    readConfig(config, "deltaZenith",              dZenith,            Config::DEFAULT,  "1",  "[deg] sampling of pattern to estimate center/constant");
+    readConfig(config, "maxZenith",                maxZenith,          Config::DEFAULT,  "90", "[deg] sampling of pattern to estimate center/constant");
     if(isCreateSchema(config)) return;
 
     // ============================

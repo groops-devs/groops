@@ -52,9 +52,10 @@ inline MatrixGeneratorExpression::MatrixGeneratorExpression(Config &config)
 {
   try
   {
-    readConfig(config, "rows",    exprRows,   Config::MUSTSET,  "", "(variables: rowsBefore, columnsBefore)");
-    readConfig(config, "columns", exprCols,   Config::MUSTSET,  "", "(variables: rowsBefore, columnsBefore)");
-    readConfig(config, "element", expression, Config::MUSTSET,  "if(row==column,1,0)",  "for each element of matrix (variables: row, column, rows, columns, rowsBefore, columnsBefore)");
+    readConfig(config, "rows",    exprRows,   Config::MUSTSET,  "", "(variables: rowsBefore, columnsBefore)", {"rowsBefore", "columnsBefore"});
+    readConfig(config, "columns", exprCols,   Config::MUSTSET,  "", "(variables: rowsBefore, columnsBefore)", {"rowsBefore", "columnsBefore"});
+    readConfig(config, "element", expression, Config::MUSTSET,  "if(row==column,1,0)",  "for each element of matrix (variables: row, column, rows, columns, rowsBefore, columnsBefore)",
+               {"row", "column", "rows", "columns", "rowsBefore", "columnsBefore"});
     if(isCreateSchema(config)) return;
   }
   catch(std::exception &e)

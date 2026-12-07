@@ -131,12 +131,12 @@ The extra statistics file could contain in this case:
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset-unbounded">inputfile</div></div></td><td>filename</td><td></td></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional-unbounded">constant</div></div></td><td>expression</td><td>define a constant by name=value</td></tr>
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional-unbounded">parameter</div></div></td><td>expression</td><td>define a parameter by name[=value]</td></tr>
-<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional-unbounded">leastSquares</div></div></td><td>expression</td><td>try to minimize the expression by adjustment of the parameters</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional-unbounded">removalCriteria</div></div></td><td>expression</td><td>row is removed if one criterion evaluates true.</td></tr>
-<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional-unbounded">outColumn</div></div></td><td>expression</td><td>expression to compute output columns (input columns are named data0, data1, ...)</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional-unbounded">leastSquares</div></div></td><td>expression</td><td>try to minimize the expression by adjustment of the parameters (variables: data..., <constant>, <parameter>)</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional-unbounded">removalCriteria</div></div></td><td>expression</td><td>row is removed if one criterion evaluates true (variables: data..., <constant>, <parameter>)</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional-unbounded">outColumn</div></div></td><td>expression</td><td>expression to compute output columns (variables: data..., <constant>, <parameter>)</td></tr>
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">statistics</div></div></td><td>sequence</td><td></td></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-1"><div class="h-100 config mustset">outputfile</div></div></td><td>filename</td><td>matrix with one row, columns are user defined</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-1"><div class="h-100 config mustset-unbounded">outColumn</div></div></td><td>expression</td><td>expression to compute statistics columns, data* are the outputColumns</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-1"><div class="h-100 config mustset-unbounded">outColumn</div></div></td><td>expression</td><td>expression to compute statistics columns (variables: data.. of outputColumns, <constant>, <parameter>)</td></tr>
 </table>
 
         </div>

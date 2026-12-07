@@ -17,8 +17,8 @@ Converts \href{https://files.igs.org/pub/station/general/blank.log}{IGS station 
 \href{https://files.igs.org/pub/station/general/blank_v2.0.log}{IGS station log format v2.0} to \configFile{outputfileStationPlatform}{platform}.
 
 If \configFile{inputfileAntennaDefinition}{gnssAntennaDefinition} is provided, station log data is cross-checked with the given antenna definitions.
-Cross-checking station log data with a \href{https://www.iers.org/IERS/EN/Organization/AnalysisCoordinator/SinexFormat/sinex.html}{SINEX file} is
-possible with \program{CheckStationsPlatformsWithSinex}.
+% Cross-checking station log data with a \href{https://www.iers.org/IERS/EN/Organization/AnalysisCoordinator/SinexFormat/sinex.html}{SINEX file} is
+% possible with \program{CheckStationsPlatformsWithSinex}.
 )";
 
 /***********************************************/

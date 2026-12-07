@@ -51,7 +51,7 @@ inline SlrProcessingStepWriteUsedSatelliteList::SlrProcessingStepWriteUsedSatell
   try
   {
     readConfig(config, "selectSatellites",            selectorSatellites,       Config::MUSTSET, "", "subset of used satellites");
-    readConfig(config, "outputfileUsedSatelliteList", fileNameOutSatelliteList, Config::MUSTSET, "output/satelliteList.txt", "ascii file with names");
+    readConfig(config, "outputfileUsedSatelliteList", fileNameOutSatelliteList, Config::MUSTSET, "output/satelliteList.txt", "string list of used satellites");
   }
   catch(std::exception &e)
   {

@@ -14,6 +14,8 @@
 static const char *docstring = R"(
 Converts TEC maps from GROOPS \file{gridded data time series}{griddedDataTimeSeries} format
 to IGS \href{https://files.igs.org/pub/data/format/ionex1.pdf}{IONEX file format}.
+The standard \reference{dataVariables}{general.parser:dataVariables} are available to select
+the data column of \configFile{inputfileGriddedDataTimeSeries}{griddedDataTimeSeries}.
 
 Currently only supports 2D TEC maps.
 
@@ -58,7 +60,7 @@ void GnssGriddedDataTimeSeries2Ionex::run(Config &config, Parallel::Communicator
 
     readConfig(config, "outputfileIonex",                fileNameOut,     Config::MUSTSET,  "",       "");
     readConfig(config, "inputfileGriddedDataTimeSeries", fileNameIn,      Config::MUSTSET,  "",       "must contain regular grid");
-    readConfig(config, "value",                          expression,      Config::MUSTSET,  "data0",  "expression (e.g. data column)");
+    readConfig(config, "value",                          expression,      Config::MUSTSET,  "data0",  "expression (e.g. data column)", {"_dataVars"});
     readConfig(config, "timeSeries",                     timeSeries,      Config::OPTIONAL, "",       "(empty = use input file time series)");
     readConfig(config, "program",                        program,         Config::MUSTSET,  "GROOPS", "name of program (for first line)");
     readConfig(config, "institution",                    institution,     Config::MUSTSET,  "TUG (TU Graz)", "name of agency (for first line)");

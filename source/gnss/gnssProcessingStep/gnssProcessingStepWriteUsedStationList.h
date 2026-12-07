@@ -51,7 +51,7 @@ inline GnssProcessingStepWriteUsedStationList::GnssProcessingStepWriteUsedStatio
   try
   {
     readConfig(config, "selectReceivers",           selectReceivers,         Config::MUSTSET, "", "subset of used stations");
-    readConfig(config, "outputfileUsedStationList", fileNameUsedStationList, Config::MUSTSET, "", "ascii file with names of used stations");
+    readConfig(config, "outputfileUsedStationList", fileNameUsedStationList, Config::MUSTSET, "", "string list of names of used stations");
   }
   catch(std::exception &e)
   {

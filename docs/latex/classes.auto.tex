@@ -690,8 +690,9 @@ Name & Type & Annotation\\
 
 \subsection{File}
 Read filter coefficients of \eqref{digitalFilterType:arma} from a coefficient file.
-One column might define the index $n$
-of the coefficients $a_n$ and $b_n$ in the other columns.
+One column might define the index $n$ of the coefficients $a_n$ and $b_n$ in the other columns.
+The standard \reference{dataVariables}{general.parser:dataVariables}
+are available to select the data columns of \configFile{inputfileMatrix}{matrix}.
 
 
 \keepXColumns
@@ -700,9 +701,9 @@ of the coefficients $a_n$ and $b_n$ in the other columns.
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileMatrix & \hfuzz=500pt filename & \hfuzz=500pt matrix with filter coefficients\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~index & \hfuzz=500pt expression & \hfuzz=500pt index of coefficients (input columns are named data0, data1, ...)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~bn & \hfuzz=500pt expression & \hfuzz=500pt MA coefficients (moving average) (input columns are named data0, data1, ...)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~an & \hfuzz=500pt expression & \hfuzz=500pt AR coefficients (autoregressive) (input columns are named data0, data1, ...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~index & \hfuzz=500pt expression & \hfuzz=500pt index of coefficients (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~bn & \hfuzz=500pt expression & \hfuzz=500pt MA coefficients (moving average) (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~an & \hfuzz=500pt expression & \hfuzz=500pt AR coefficients (autoregressive) (variables: data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~backwardDirection & \hfuzz=500pt boolean & \hfuzz=500pt apply filter in backward direction\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inFrequencyDomain & \hfuzz=500pt boolean & \hfuzz=500pt apply filter in frequency domain\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~padType & \hfuzz=500pt choice & \hfuzz=500pt \\
@@ -1127,10 +1128,10 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~offsetX & \hfuzz=500pt double & \hfuzz=500pt [m] antenna center offset\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~offsetY & \hfuzz=500pt double & \hfuzz=500pt [m] antenna center offset\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~offsetZ & \hfuzz=500pt double & \hfuzz=500pt [m] antenna center offset\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~deltaAzimuth & \hfuzz=500pt angle & \hfuzz=500pt [degree] step size\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~deltaZenith & \hfuzz=500pt angle & \hfuzz=500pt [degree] step size\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~maxZenith & \hfuzz=500pt angle & \hfuzz=500pt [degree]\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~values & \hfuzz=500pt expression & \hfuzz=500pt [m] expression (zenith, azimuth: variables)\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~deltaAzimuth & \hfuzz=500pt angle & \hfuzz=500pt [deg] step size\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~deltaZenith & \hfuzz=500pt angle & \hfuzz=500pt [deg] step size\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~maxZenith & \hfuzz=500pt angle & \hfuzz=500pt [deg]\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~values & \hfuzz=500pt expression & \hfuzz=500pt [m] expression, variables: zenith, azimuth\\
 \hline
 \end{tabularx}
 
@@ -1186,9 +1187,9 @@ are resampled to a new resolution.
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~antenna & \hfuzz=500pt \hyperref[gnssAntennaDefintionListType]{gnssAntennaDefintionList} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~deltaAzimuth & \hfuzz=500pt angle & \hfuzz=500pt [degree] step size, empty: no change\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~deltaZenith & \hfuzz=500pt angle & \hfuzz=500pt [degree] step size, empty: no change\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~maxZenith & \hfuzz=500pt angle & \hfuzz=500pt [degree], empty: no change\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~deltaAzimuth & \hfuzz=500pt angle & \hfuzz=500pt [deg] step size, empty: no change\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~deltaZenith & \hfuzz=500pt angle & \hfuzz=500pt [deg] step size, empty: no change\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~maxZenith & \hfuzz=500pt angle & \hfuzz=500pt [deg], empty: no change\\
 \hline
 \end{tabularx}
 
@@ -1214,10 +1215,10 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~offsetX & \hfuzz=500pt double & \hfuzz=500pt [m] antenna center offset\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~offsetY & \hfuzz=500pt double & \hfuzz=500pt [m] antenna center offset\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~offsetZ & \hfuzz=500pt double & \hfuzz=500pt [m] antenna center offset\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~deltaAzimuth & \hfuzz=500pt angle & \hfuzz=500pt [degree] step size\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~deltaZenith & \hfuzz=500pt angle & \hfuzz=500pt [degree] step size\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~maxZenith & \hfuzz=500pt angle & \hfuzz=500pt [degree]\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~values & \hfuzz=500pt expression & \hfuzz=500pt [m] expression (zenith, azimuth: variables)\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~deltaAzimuth & \hfuzz=500pt angle & \hfuzz=500pt [deg] step size\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~deltaZenith & \hfuzz=500pt angle & \hfuzz=500pt [deg] step size\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~maxZenith & \hfuzz=500pt angle & \hfuzz=500pt [deg]\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~values & \hfuzz=500pt expression & \hfuzz=500pt [m] expression, variables: zenith, azimuth\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~addExistingPatterns & \hfuzz=500pt boolean & \hfuzz=500pt add existing patterns that don't match completely any of the above\\
 \hline
 \end{tabularx}
@@ -1278,9 +1279,9 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~patternTypes & \hfuzz=500pt \hyperref[gnssType]{gnssType} & \hfuzz=500pt only matching patterns, default: all\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~removeMean & \hfuzz=500pt boolean & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~removeOffset & \hfuzz=500pt boolean & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~deltaAzimuth & \hfuzz=500pt angle & \hfuzz=500pt [degree] sampling of pattern to estimate center/constant\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~deltaZenith & \hfuzz=500pt angle & \hfuzz=500pt [degree] sampling of pattern to estimate center/constant\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~maxZenith & \hfuzz=500pt angle & \hfuzz=500pt [degree] sampling of pattern to estimate center/constant\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~deltaAzimuth & \hfuzz=500pt angle & \hfuzz=500pt [deg] sampling of pattern to estimate center/constant\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~deltaZenith & \hfuzz=500pt angle & \hfuzz=500pt [deg] sampling of pattern to estimate center/constant\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~maxZenith & \hfuzz=500pt angle & \hfuzz=500pt [deg] sampling of pattern to estimate center/constant\\
 \hline
 \end{tabularx}
 
@@ -1367,7 +1368,7 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~applyBendingCorrection & \hfuzz=500pt boolean & \hfuzz=500pt apply ionospheric correction\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~magnetosphere & \hfuzz=500pt \hyperref[magnetosphereType]{magnetosphere} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~nameConstraint & \hfuzz=500pt string & \hfuzz=500pt used for parameter selection\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~sigmaSTEC & \hfuzz=500pt expression & \hfuzz=500pt expr. for sigma [TECU] for STEC constraint, variable E (elevation) available\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~sigmaSTEC & \hfuzz=500pt expression & \hfuzz=500pt expr. for sigma [TECU] for STEC constraint, variable: E (elevation)\\
 \hline
 \end{tabularx}
 
@@ -1410,7 +1411,7 @@ Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~name & \hfuzz=500pt string & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectReceivers & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileVTEC & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available, columns: MJD, VTEC, north gradient, east gradient\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileVTEC & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}, columns: MJD, VTEC, north gradient, east gradient\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~mapR & \hfuzz=500pt double & \hfuzz=500pt constant of MSLM mapping function\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~mapH & \hfuzz=500pt double & \hfuzz=500pt constant of MSLM mapping function\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~mapAlpha & \hfuzz=500pt double & \hfuzz=500pt constant of MSLM mapping function\\
@@ -1497,8 +1498,8 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~name & \hfuzz=500pt string & \hfuzz=500pt used for parameter selection\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~selectTransmitters & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~selectReceivers & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileClockTransmitter & \hfuzz=500pt filename & \hfuzz=500pt variable \{prn\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileClockReceiver & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileClockTransmitter & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{prn\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileClockReceiver & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~nameConstraint & \hfuzz=500pt string & \hfuzz=500pt used for parameter selection\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~selectTransmittersZeroMean & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~selectReceiversZeroMean & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
@@ -1550,8 +1551,8 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~name & \hfuzz=500pt string & \hfuzz=500pt used for parameter selection\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~selectTransmitters & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~selectReceivers & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileClockTransmitter & \hfuzz=500pt filename & \hfuzz=500pt variable \{prn\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileClockReceiver & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileClockTransmitter & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{prn\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileClockReceiver & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~huber & \hfuzz=500pt double & \hfuzz=500pt clock jumps \$>\$ huber*sigma0 are downweighted\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~huberPower & \hfuzz=500pt double & \hfuzz=500pt clock jumps \$>\$ huber: sigma=(e/huber)\textasciicircum{}huberPower*sigma0\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~nameConstraint & \hfuzz=500pt string & \hfuzz=500pt used for parameter selection\\
@@ -1596,10 +1597,10 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~name & \hfuzz=500pt string & \hfuzz=500pt used for parameter selection\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~selectTransmitters & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~selectReceivers & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileSignalBiasTransmitter & \hfuzz=500pt filename & \hfuzz=500pt variable \{prn\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileSignalBiasReceiver & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileSignalBiasTransmitter & \hfuzz=500pt filename & \hfuzz=500pt variable \{prn\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileSignalBiasReceiver & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileSignalBiasTransmitter & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{prn\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileSignalBiasReceiver & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileSignalBiasTransmitter & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{prn\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileSignalBiasReceiver & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}\\
 \hline
 \end{tabularx}
 
@@ -1779,8 +1780,8 @@ Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~name & \hfuzz=500pt string & \hfuzz=500pt used for parameter selection\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectTransmitters & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileBiasTimeSeries & \hfuzz=500pt filename & \hfuzz=500pt variable \{prn\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileBiasTimeSeries & \hfuzz=500pt filename & \hfuzz=500pt variable \{prn\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileBiasTimeSeries & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{prn\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileBiasTimeSeries & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{prn\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~type & \hfuzz=500pt \hyperref[gnssType]{gnssType} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~parametrizationTemporal & \hfuzz=500pt \hyperref[parametrizationTemporalType]{parametrizationTemporal} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~nameConstraint & \hfuzz=500pt string & \hfuzz=500pt used for parameter selection\\
@@ -1826,10 +1827,10 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~name & \hfuzz=500pt string & \hfuzz=500pt used for parameter selection\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectReceivers & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileGriddedPosition & \hfuzz=500pt filename & \hfuzz=500pt delta north east up for all stations\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfilePosition & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available, full estimated coordinates (in TRF)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfilePosition & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}, full estimated coordinates (in TRF)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~nameConstraint & \hfuzz=500pt string & \hfuzz=500pt used for parameter selection\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~selectNoNetReceivers & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileNoNetPositions & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available, precise coordinates used for no-net constraints (in TRF)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileNoNetPositions & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}, precise coordinates used for no-net constraints (in TRF)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~noNetTranslationSigma & \hfuzz=500pt double & \hfuzz=500pt (0 = unconstrained) sigma [m] for no-net translation constraint on station coordinates\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~noNetRotationSigma & \hfuzz=500pt double & \hfuzz=500pt (0 = unconstrained) sigma [m] at Earth's surface for no-net rotation constraint on station coordinates\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~noNetScaleSigma & \hfuzz=500pt double & \hfuzz=500pt (0 = unconstrained) sigma [m] for no-net scale constraint on station coordinates\\
@@ -1862,8 +1863,8 @@ Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~name & \hfuzz=500pt string & \hfuzz=500pt used for parameter selection\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectReceivers & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfilePositions & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available, estimated kinematic positions/orbit\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileCovarianceEpoch & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available, 3x3 epoch covariances\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfilePositions & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}, estimated kinematic positions/orbit\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileCovarianceEpoch & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}, 3x3 epoch covariances\\
 \hline
 \end{tabularx}
 
@@ -1903,9 +1904,9 @@ Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~name & \hfuzz=500pt string & \hfuzz=500pt used for parameter selection\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectReceivers & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileOrbit & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileParameters & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileVariational & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileOrbit & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileParameters & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileVariational & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~stochasticPulse & \hfuzz=500pt \hyperref[timeSeriesType]{timeSeries} & \hfuzz=500pt [mu/s] parametrization of stochastic pulses\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~parametrizationAcceleration & \hfuzz=500pt \hyperref[parametrizationAccelerationType]{parametrizationAcceleration} & \hfuzz=500pt orbit force parameters\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~ephemerides & \hfuzz=500pt \hyperref[ephemeridesType]{ephemerides} & \hfuzz=500pt \\
@@ -1929,9 +1930,9 @@ Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~name & \hfuzz=500pt string & \hfuzz=500pt used for parameter selection\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectTransmitters & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileOrbit & \hfuzz=500pt filename & \hfuzz=500pt variable \{prn\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileParameters & \hfuzz=500pt filename & \hfuzz=500pt variable \{prn\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileVariational & \hfuzz=500pt filename & \hfuzz=500pt variable \{prn\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileOrbit & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{prn\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileParameters & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{prn\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileVariational & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{prn\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~stochasticPulse & \hfuzz=500pt \hyperref[timeSeriesType]{timeSeries} & \hfuzz=500pt [mu/s] parametrization of stochastic pulses\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~parametrizationAcceleration & \hfuzz=500pt \hyperref[parametrizationAccelerationType]{parametrizationAcceleration} & \hfuzz=500pt orbit force parameters\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~ephemerides & \hfuzz=500pt \hyperref[ephemeridesType]{ephemerides} & \hfuzz=500pt \\
@@ -1966,10 +1967,10 @@ Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~name & \hfuzz=500pt string & \hfuzz=500pt used for parameter selection\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectReceivers & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileTroposphere & \hfuzz=500pt filename & \hfuzz=500pt columns: MJD, ZHD, ZWD, dry north gradient, wet north gradient, dry east gradient, wet east gradient, ...\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileTroposphere & \hfuzz=500pt filename & \hfuzz=500pt loop variable \{station\}, columns: MJD, ZHD, ZWD, dry north gradient, wet north gradient, dry east gradient, wet east gradient, ...\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~troposphere & \hfuzz=500pt \hyperref[troposphereType]{troposphere} & \hfuzz=500pt a priori troposphere model\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~troposphereWetEstimation & \hfuzz=500pt \hyperref[parametrizationTemporalType]{parametrizationTemporal} & \hfuzz=500pt [m] parametrization of zenith wet delays\\
-\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~troposphereGradientEstimation & \hfuzz=500pt \hyperref[parametrizationTemporalType]{parametrizationTemporal} & \hfuzz=500pt [degree] parametrization of north and east gradients\\
+\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~troposphereGradientEstimation & \hfuzz=500pt \hyperref[parametrizationTemporalType]{parametrizationTemporal} & \hfuzz=500pt [deg] parametrization of north and east gradients\\
 \hline
 \end{tabularx}
 
@@ -2384,7 +2385,7 @@ The 3 values (residuals, redundancy, $\sigma$) are coded with the same type.
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectReceivers & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt subset of used stations\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileResiduals & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileResiduals & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}\\
 \hline
 \end{tabularx}
 
@@ -2400,7 +2401,7 @@ selected by \configClass{selectReceivers}{platformSelectorType}.
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectReceivers & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt subset of used stations\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileUsedStationList & \hfuzz=500pt filename & \hfuzz=500pt ascii file with names of used stations\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileUsedStationList & \hfuzz=500pt filename & \hfuzz=500pt string list of names of used stations\\
 \hline
 \end{tabularx}
 
@@ -2416,7 +2417,7 @@ selected by \configClass{selectTransmitters}{platformSelectorType}.
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectTransmitters & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt subset of used transmitters\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileUsedTransmitterList & \hfuzz=500pt filename & \hfuzz=500pt ascii file with PRNs\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileUsedTransmitterList & \hfuzz=500pt filename & \hfuzz=500pt string list of names of used PRNs\\
 \hline
 \end{tabularx}
 
@@ -2682,20 +2683,20 @@ Tidal deformations typically include:
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileStationList & \hfuzz=500pt filename & \hfuzz=500pt ascii file with station names\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileStationList & \hfuzz=500pt filename & \hfuzz=500pt string table of station names, defines loop variable \{station\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~maxStationCount & \hfuzz=500pt uint & \hfuzz=500pt maximum number of stations to be used\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileStationInfo & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available. station metadata (antennas, receivers, ...)\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileAntennaDefinition & \hfuzz=500pt filename & \hfuzz=500pt antenna center offsets and variations\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileStationInfo & \hfuzz=500pt filename & \hfuzz=500pt platform file, loop variable: \{station\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileAntennaDefinition & \hfuzz=500pt filename & \hfuzz=500pt antenna center offsets and variations (ANTEX like)\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~noAntennaPatternFound & \hfuzz=500pt choice & \hfuzz=500pt what should happen if no antenna pattern is found for an observation\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~ignoreObservation & \hfuzz=500pt  & \hfuzz=500pt ignore observation if no matching pattern is found\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~useNearestFrequency & \hfuzz=500pt  & \hfuzz=500pt use pattern of nearest frequency if no matching pattern is found\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~throwException & \hfuzz=500pt  & \hfuzz=500pt throw exception if no matching pattern is found\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileReceiverDefinition & \hfuzz=500pt filename & \hfuzz=500pt observed signal types\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileAccuracyDefinition & \hfuzz=500pt filename & \hfuzz=500pt elevation and azimuth dependent accuracy\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileStationPosition & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available.\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileStationPosition & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}.\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~disableStationWithoutPosition & \hfuzz=500pt boolean & \hfuzz=500pt drop stations without apriori position\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileClock & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileObservations & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileClock & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileObservations & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~loadingDisplacement & \hfuzz=500pt \hyperref[gravityfieldType]{gravityfield} & \hfuzz=500pt loading deformation\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~tidalDisplacement & \hfuzz=500pt \hyperref[tidesType]{tides} & \hfuzz=500pt tidal deformation\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~ephemerides & \hfuzz=500pt \hyperref[ephemeridesType]{ephemerides} & \hfuzz=500pt for tidal deformation\\
@@ -2703,8 +2704,8 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfilePotentialLoadLoveNumber & \hfuzz=500pt filename & \hfuzz=500pt if full potential is given and not only loading potential\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~useType & \hfuzz=500pt \hyperref[gnssType]{gnssType} & \hfuzz=500pt only use observations that match any of these patterns\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~ignoreType & \hfuzz=500pt \hyperref[gnssType]{gnssType} & \hfuzz=500pt ignore observations that match any of these patterns\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~elevationCutOff & \hfuzz=500pt angle & \hfuzz=500pt [degree] ignore observations below cutoff\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~elevationTrackMinimum & \hfuzz=500pt angle & \hfuzz=500pt [degree] ignore tracks that never exceed minimum elevation\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~elevationCutOff & \hfuzz=500pt angle & \hfuzz=500pt [deg] ignore observations below cutoff\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~elevationTrackMinimum & \hfuzz=500pt angle & \hfuzz=500pt [deg] ignore tracks that never exceed minimum elevation\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~minObsCountPerTrack & \hfuzz=500pt uint & \hfuzz=500pt tracks with less number of epochs with observations are dropped\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~minEstimableEpochsRatio & \hfuzz=500pt double & \hfuzz=500pt [0,1] drop stations with lower ratio of estimable epochs to total epochs\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~preprocessing & \hfuzz=500pt sequence & \hfuzz=500pt settings for preprocessing of observations/stations\\
@@ -2715,8 +2716,8 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~denoisingLambda & \hfuzz=500pt double & \hfuzz=500pt regularization parameter for total variation denoising used in cylce slip detection\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~tecWindowSize & \hfuzz=500pt uint & \hfuzz=500pt (0 = disabled) window size for TEC smoothness evaluation used in cycle slip detection\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~tecSigmaFactor & \hfuzz=500pt double & \hfuzz=500pt factor applied to moving standard deviation used as threshold in TEC smoothness evaluation during cycle slip detection\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileTrackBefore & \hfuzz=500pt filename & \hfuzz=500pt variables \{station\}, \{prn\}, \{trackTimeStart\}, \{trackTimeEnd\}, \{types\}, TEC and MW-like combinations in cycles for each track before cycle slip detection\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileTrackAfter & \hfuzz=500pt filename & \hfuzz=500pt variables \{station\}, \{prn\}, \{trackTimeStart\}, \{trackTimeEnd\}, \{types\}, TEC and MW-like combinations in cycles for each track after cycle slip detection\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileTrackBefore & \hfuzz=500pt filename & \hfuzz=500pt variables: \{station\}, \{prn\}, \{trackTimeStart\}, \{trackTimeEnd\}, \{types\}, TEC and MW-like combinations in cycles for each track before cycle slip detection\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileTrackAfter & \hfuzz=500pt filename & \hfuzz=500pt variables: \{station\}, \{prn\}, \{trackTimeStart\}, \{trackTimeEnd\}, \{types\}, TEC and MW-like combinations in cycles for each track after cycle slip detection\\
 \hline
 \end{tabularx}
 
@@ -2735,7 +2736,7 @@ the star camera data can be simulated by using \program{SimulateStarCamera}.
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileStationInfo & \hfuzz=500pt filename & \hfuzz=500pt satellite metadata (antenna, receiver, ...)\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileAntennaDefinition & \hfuzz=500pt filename & \hfuzz=500pt antenna center offsets and variations\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileAntennaDefinition & \hfuzz=500pt filename & \hfuzz=500pt antenna center offsets and variations (ANTEX like)\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~noAntennaPatternFound & \hfuzz=500pt choice & \hfuzz=500pt what should happen if no antenna pattern is found for an observation\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~ignoreObservation & \hfuzz=500pt  & \hfuzz=500pt ignore observation if no matching pattern is found\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~useNearestFrequency & \hfuzz=500pt  & \hfuzz=500pt use pattern of nearest frequency if no matching pattern is found\\
@@ -2745,13 +2746,13 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileObservations & \hfuzz=500pt filename & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileOrbit & \hfuzz=500pt filename & \hfuzz=500pt approximate positions\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileStarCamera & \hfuzz=500pt filename & \hfuzz=500pt satellite attitude\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~sigmaFactorPhase & \hfuzz=500pt expression & \hfuzz=500pt PHASE: factor = f(FREQ, ELE, SNR, ROTI, dTEc, IONOINDEX)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~sigmaFactorCode & \hfuzz=500pt expression & \hfuzz=500pt CODE: factor = f(FREQ, ELE, SNR, ROTI, dTEc, IONOINDEX)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~sigmaFactorPhase & \hfuzz=500pt expression & \hfuzz=500pt PHASE: factor = f(FREQ, SNR, ROTI)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~sigmaFactorCode & \hfuzz=500pt expression & \hfuzz=500pt CODE: factor = f(FREQ, SNR, ROTI)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~supportsIntegerAmbiguities & \hfuzz=500pt boolean & \hfuzz=500pt receiver tracks full cycle integer ambiguities\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~wavelengthFactor & \hfuzz=500pt double & \hfuzz=500pt factor to account for half-wavelength observations (collected by codeless squaring techniques)\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~useType & \hfuzz=500pt \hyperref[gnssType]{gnssType} & \hfuzz=500pt only use observations that match any of these patterns\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~ignoreType & \hfuzz=500pt \hyperref[gnssType]{gnssType} & \hfuzz=500pt ignore observations that match any of these patterns\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~elevationCutOff & \hfuzz=500pt angle & \hfuzz=500pt [degree] ignore observations below cutoff\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~elevationCutOff & \hfuzz=500pt angle & \hfuzz=500pt [deg] ignore observations below cutoff\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~minObsCountPerTrack & \hfuzz=500pt uint & \hfuzz=500pt tracks with less number of epochs with observations are dropped\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~preprocessing & \hfuzz=500pt sequence & \hfuzz=500pt settings for preprocessing of observations/stations\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~printStatistics & \hfuzz=500pt boolean & \hfuzz=500pt print preprocesssing statistics for all receivers\\
@@ -2761,8 +2762,8 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~denoisingLambda & \hfuzz=500pt double & \hfuzz=500pt regularization parameter for total variation denoising used in cylce slip detection\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~tecWindowSize & \hfuzz=500pt uint & \hfuzz=500pt (0 = disabled) window size for TEC smoothness evaluation used in cycle slip detection\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~tecSigmaFactor & \hfuzz=500pt double & \hfuzz=500pt factor applied to moving standard deviation used as threshold in TEC smoothness evaluation during cycle slip detection\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileTrackBefore & \hfuzz=500pt filename & \hfuzz=500pt variables \{station\}, \{prn\}, \{trackTimeStart\}, \{trackTimeEnd\}, \{types\}, TEC and MW-like combinations in cycles for each track before cycle slip detection\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileTrackAfter & \hfuzz=500pt filename & \hfuzz=500pt variables \{station\}, \{prn\}, \{trackTimeStart\}, \{trackTimeEnd\}, \{types\}, TEC and MW-like combinations in cycles for each track after cycle slip detection\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileTrackBefore & \hfuzz=500pt filename & \hfuzz=500pt variables: \{station\}, \{prn\}, \{trackTimeStart\}, \{trackTimeEnd\}, \{types\}, TEC and MW-like combinations in cycles for each track before cycle slip detection\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileTrackAfter & \hfuzz=500pt filename & \hfuzz=500pt variables: \{station\}, \{prn\}, \{trackTimeStart\}, \{trackTimeEnd\}, \{types\}, TEC and MW-like combinations in cycles for each track after cycle slip detection\\
 \hline
 \end{tabularx}
 
@@ -2814,18 +2815,18 @@ Metadata input files (marked with \textbf{*} below) are provided in GROOPS file 
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~inputfileTransmitterList & \hfuzz=500pt filename & \hfuzz=500pt ascii file with transmitter PRNs, used to loop variable \{prn\}\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileTransmitterInfo & \hfuzz=500pt filename & \hfuzz=500pt variable \{prn\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~inputfileTransmitterList & \hfuzz=500pt filename & \hfuzz=500pt string list of PRNs, defines loop variable \{prn\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileTransmitterInfo & \hfuzz=500pt filename & \hfuzz=500pt platform file, loop variable \{prn\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileAntennaDefinition & \hfuzz=500pt filename & \hfuzz=500pt phase centers and variations (ANTEX like)\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~noAntennaPatternFound & \hfuzz=500pt choice & \hfuzz=500pt what should happen is no antenna pattern is found for an observation\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~ignoreObservation & \hfuzz=500pt  & \hfuzz=500pt ignore observation if no matching pattern is found\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~useNearestFrequency & \hfuzz=500pt  & \hfuzz=500pt use pattern of nearest frequency if no matching pattern is found\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~throwException & \hfuzz=500pt  & \hfuzz=500pt throw exception if no matching pattern is found\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileSignalDefinition & \hfuzz=500pt filename & \hfuzz=500pt transmitted signal types\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileClockFrequencyScale & \hfuzz=500pt filename & \hfuzz=500pt variable \{prn\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileOrbit & \hfuzz=500pt filename & \hfuzz=500pt variable \{prn\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileAttitude & \hfuzz=500pt filename & \hfuzz=500pt variable \{prn\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileClock & \hfuzz=500pt filename & \hfuzz=500pt variable \{prn\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileClockFrequencyScale & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{prn\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileOrbit & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{prn\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileAttitude & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{prn\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileClock & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{prn\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~interpolateClock & \hfuzz=500pt boolean & \hfuzz=500pt linear interpolation of missing epochs\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~interpolationDegree & \hfuzz=500pt uint & \hfuzz=500pt for orbit interpolation and velocity calculation\\
 \hline
@@ -3107,9 +3108,9 @@ point can be excluded with \config{distanceMin}.
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileGridRectangular & \hfuzz=500pt filename & \hfuzz=500pt Digital Terrain Model\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~density & \hfuzz=500pt expression & \hfuzz=500pt expression [kg/m**3]\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~radialUpperBound & \hfuzz=500pt expression & \hfuzz=500pt expression (variables 'height', 'data', 'L', 'B' and, 'area' are taken from the gridded data\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~radialLowerBound & \hfuzz=500pt expression & \hfuzz=500pt expression (variables 'height', 'data', 'L', 'B' and, 'area' are taken from the gridded data\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~density & \hfuzz=500pt expression & \hfuzz=500pt expression [kg/m**3] (variables: gridded data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~radialUpperBound & \hfuzz=500pt expression & \hfuzz=500pt expression (variables: gridded data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~radialLowerBound & \hfuzz=500pt expression & \hfuzz=500pt expression (variables: gridded data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~distanceMin & \hfuzz=500pt double & \hfuzz=500pt [km] min. influence distance (ignore near zone)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~distancePrism & \hfuzz=500pt double & \hfuzz=500pt [km] max. distance for prism formular\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~distanceLine & \hfuzz=500pt double & \hfuzz=500pt [km] max. distance for radial integration\\
@@ -4071,7 +4072,7 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~transpose & \hfuzz=500pt boolean & \hfuzz=500pt effectively loop over columns\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~startRow & \hfuzz=500pt expression & \hfuzz=500pt start at this row (variable: rows)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~countRows & \hfuzz=500pt expression & \hfuzz=500pt use this many rows (variable: rows)\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~variableLoop & \hfuzz=500pt expression & \hfuzz=500pt define a variable by name = expression (input columns are named data0, data1, ...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~variableLoop & \hfuzz=500pt expression & \hfuzz=500pt define a variable by name = expression (variables: data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopIndex & \hfuzz=500pt string & \hfuzz=500pt variable with index of current iteration (starts with zero)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopCount & \hfuzz=500pt string & \hfuzz=500pt variable with total number of iterations\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~condition & \hfuzz=500pt \hyperref[conditionType]{condition} & \hfuzz=500pt check before each loop step\\
@@ -4365,7 +4366,7 @@ see~\reference{dataVariables}{general.parser:dataVariables}.
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~matrix & \hfuzz=500pt \hyperref[matrixGeneratorType]{matrixGenerator} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~element & \hfuzz=500pt expression & \hfuzz=500pt for each element of matrix (variables: data, row, column, rows, columns, rowsBefore, columnsBefore)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~element & \hfuzz=500pt expression & \hfuzz=500pt for each element of matrix (variables: data, data..., row, column, rows, columns, rowsBefore, columnsBefore)\\
 \hline
 \end{tabularx}
 
@@ -4453,7 +4454,7 @@ Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~matrix & \hfuzz=500pt \hyperref[matrixGeneratorType]{matrixGenerator} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~rows & \hfuzz=500pt expression & \hfuzz=500pt 0: auto-determine rows, (variables: rowsBefore, columnsBefore)\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~columns & \hfuzz=500pt expression & \hfuzz=500pt 0: auto-determine columns (variables: rowsBefore, columnsBefore)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~columns & \hfuzz=500pt expression & \hfuzz=500pt 0: auto-determine columns (variables: rowsBefore, columnsBefore\\
 \hline
 \end{tabularx}
 
@@ -5676,8 +5677,8 @@ A \configClass{referencefield}{gravityfieldType} can be reduced beforehand.
 
 The observations at given positions are calculated from
 \configFile{inputfileGriddedData}{griddedData}.
-The input columns are enumerated by \verb|data0|,~\verb|data1|,~\ldots,
-see~\reference{dataVariables}{general.parser:dataVariables}.
+The standard \reference{dataVariables}{general.parser:dataVariables} for gridded data
+are available to select the data columns.
 
 The observations can be divided into small blocks for parallelization.
 With \config{blockingSize} set the maximum count of observations in each block.
@@ -5693,8 +5694,8 @@ Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~rightHandSide & \hfuzz=500pt sequence & \hfuzz=500pt input for observation vectors\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileGriddedData & \hfuzz=500pt filename & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~observation & \hfuzz=500pt expression & \hfuzz=500pt [SI units]\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~sigma & \hfuzz=500pt expression & \hfuzz=500pt accuracy, 1/sigma used as weighting\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~observation & \hfuzz=500pt expression & \hfuzz=500pt [SI units] (variables: gridded data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~sigma & \hfuzz=500pt expression & \hfuzz=500pt accuracy, 1/sigma used as weighting (variables: gridded data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-unbounded.pdf}~referencefield & \hfuzz=500pt \hyperref[gravityfieldType]{gravityfield} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~kernel & \hfuzz=500pt \hyperref[kernelType]{kernel} & \hfuzz=500pt type of observations\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~parametrizationGravity & \hfuzz=500pt \hyperref[parametrizationGravityType]{parametrizationGravity} & \hfuzz=500pt \\
@@ -5710,10 +5711,9 @@ is estimated from deflections of the vertical measurements.
 A \configClass{referencefield}{gravityfieldType} can be reduced beforehand.
 
 The observations $\xi$ in north direction and $\eta$ in east direction
-at given positions are calculated from
-\configFile{inputfileGriddedData}{griddedData}.
-The input columns are enumerated by \verb|data0|,~\verb|data1|,~\ldots,
-see~\reference{dataVariables}{general.parser:dataVariables}.
+at given positions are calculated from \configFile{inputfileGriddedData}{griddedData}.
+The standard \reference{dataVariables}{general.parser:dataVariables} for gridded data
+are available to select the data columns.
 
 The ellipsoid parameters \config{R} and \config{inverseFlattening} are used
 to define the local normal direction.
@@ -5732,10 +5732,10 @@ Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~rightHandSide & \hfuzz=500pt sequence & \hfuzz=500pt input for observation vectors\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileGriddedData & \hfuzz=500pt filename & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~observationXi & \hfuzz=500pt expression & \hfuzz=500pt North-South Deflections of the Vertical [rad]\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~observationEta & \hfuzz=500pt expression & \hfuzz=500pt East-West Deflections of the Vertical  [rad]\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~sigmaXi & \hfuzz=500pt expression & \hfuzz=500pt accuracy, 1/sigma used as weighting\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~sigmaEta & \hfuzz=500pt expression & \hfuzz=500pt accuracy, 1/sigma used as weighting\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~observationXi & \hfuzz=500pt expression & \hfuzz=500pt North-South Deflections of the Vertical [rad] (variables: gridded data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~observationEta & \hfuzz=500pt expression & \hfuzz=500pt East-West Deflections of the Vertical  [rad] (variables: gridded data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~sigmaXi & \hfuzz=500pt expression & \hfuzz=500pt accuracy, 1/sigma used as weighting (variables: gridded data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~sigmaEta & \hfuzz=500pt expression & \hfuzz=500pt accuracy, 1/sigma used as weighting (variables: gridded data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-unbounded.pdf}~referencefield & \hfuzz=500pt \hyperref[gravityfieldType]{gravityfield} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~parametrizationGravity & \hfuzz=500pt \hyperref[parametrizationGravityType]{parametrizationGravity} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~time & \hfuzz=500pt time & \hfuzz=500pt for reference field and parametrization\\
@@ -5767,8 +5767,8 @@ of the station coordinates (\config{estimateTranslation},
 
 The observations at stations coordinates are calculated from
 \configFile{inputfileGriddedData}{griddedData}.
-The input columns are enumerated by \verb|data0|,~\verb|data1|,~\ldots,
-see~\reference{dataVariables}{general.parser:dataVariables}.
+The standard \reference{dataVariables}{general.parser:dataVariables} for gridded data
+are available to select the data columns.
 
 The ellipsoid parameters \config{R} and \config{inverseFlattening} are used
 to define the local frame (north, east, up).
@@ -5800,12 +5800,12 @@ Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~rightHandSide & \hfuzz=500pt sequence & \hfuzz=500pt input for observation vectors\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileGriddedData & \hfuzz=500pt filename & \hfuzz=500pt station positions with displacement data\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~observationNorth & \hfuzz=500pt expression & \hfuzz=500pt displacement [m]\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~observationEast & \hfuzz=500pt expression & \hfuzz=500pt displacement [m]\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~observationUp & \hfuzz=500pt expression & \hfuzz=500pt displacement [m]\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~sigmaNorth & \hfuzz=500pt expression & \hfuzz=500pt accuracy, 1/sigma used as weighting\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~sigmaEast & \hfuzz=500pt expression & \hfuzz=500pt accuracy, 1/sigma used as weighting\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~sigmaUp & \hfuzz=500pt expression & \hfuzz=500pt accuracy, 1/sigma used as weighting\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~observationNorth & \hfuzz=500pt expression & \hfuzz=500pt displacement [m] (variables: gridded data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~observationEast & \hfuzz=500pt expression & \hfuzz=500pt displacement [m] (variables: gridded data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~observationUp & \hfuzz=500pt expression & \hfuzz=500pt displacement [m] (variables: gridded data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~sigmaNorth & \hfuzz=500pt expression & \hfuzz=500pt accuracy, 1/sigma used as weighting (variables: gridded data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~sigmaEast & \hfuzz=500pt expression & \hfuzz=500pt accuracy, 1/sigma used as weighting (variables: gridded data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~sigmaUp & \hfuzz=500pt expression & \hfuzz=500pt accuracy, 1/sigma used as weighting (variables: gridded data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~inGlobalFrame & \hfuzz=500pt boolean & \hfuzz=500pt obs/sigmas given in global x,y,z frame instead of north,east,up\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-unbounded.pdf}~referencefield & \hfuzz=500pt \hyperref[gravityfieldType]{gravityfield} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~time & \hfuzz=500pt time & \hfuzz=500pt for reference field and parametrization\\
@@ -6182,8 +6182,8 @@ Parameter index vector from range.
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~start & \hfuzz=500pt expression & \hfuzz=500pt start at this index (variables: length)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~count & \hfuzz=500pt expression & \hfuzz=500pt count of parameters, default: all parameters to the end (variables: length)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~start & \hfuzz=500pt expression & \hfuzz=500pt start at this index (variable: length)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~count & \hfuzz=500pt expression & \hfuzz=500pt count of parameters, default: all parameters to the end (variable: length)\\
 \hline
 \end{tabularx}
 
@@ -6198,9 +6198,9 @@ Parameter index vector from matrix.
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileMatrix & \hfuzz=500pt filename & \hfuzz=500pt index in old parameter list or -1 for new parameter\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~column & \hfuzz=500pt expression & \hfuzz=500pt use this column (counting from 0, variables: columns)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~startRow & \hfuzz=500pt expression & \hfuzz=500pt start at this row (counting from 0, variables: rows)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~countRows & \hfuzz=500pt expression & \hfuzz=500pt use these many rows (default: use all, variables: rows)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~column & \hfuzz=500pt expression & \hfuzz=500pt use this column (counting from 0), variables: rows, columns)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~startRow & \hfuzz=500pt expression & \hfuzz=500pt start at this row (counting from 0), variables: rows, columns)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~countRows & \hfuzz=500pt expression & \hfuzz=500pt use these many rows (default: use all) variables: rows, columns)\\
 \hline
 \end{tabularx}
 
@@ -6214,7 +6214,7 @@ Expand parameter index vector by adding zero parameters.
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~count & \hfuzz=500pt expression & \hfuzz=500pt count of zero parameters (variables: length)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~count & \hfuzz=500pt expression & \hfuzz=500pt count of zero parameters (variable: length)\\
 \hline
 \end{tabularx}
 
@@ -7249,11 +7249,11 @@ Axis with string labels. The coordinate system is based on the label indices (e.
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~labels & \hfuzz=500pt string & \hfuzz=500pt tick labels (ticks are placed at their index. e.g. 0, 1, ..., 5)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~min & \hfuzz=500pt expression & \hfuzz=500pt minimum value of the axis\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~max & \hfuzz=500pt expression & \hfuzz=500pt maximum values of the axis\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~majorTickSpacing & \hfuzz=500pt expression & \hfuzz=500pt The boundary annotation.\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~minorTickSpacing & \hfuzz=500pt expression & \hfuzz=500pt The spacing of the frame tick intervals.\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~gridLineSpacing & \hfuzz=500pt expression & \hfuzz=500pt The spacing of the grid line intervals\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~min & \hfuzz=500pt expression & \hfuzz=500pt minimum value of the axis, variable labelCount\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~max & \hfuzz=500pt expression & \hfuzz=500pt maximum values of the axis, variable labelCount\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~majorTickSpacing & \hfuzz=500pt expression & \hfuzz=500pt The boundary annotation, variable labelCount\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~minorTickSpacing & \hfuzz=500pt expression & \hfuzz=500pt The spacing of the frame tick intervals, variable labelCount\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~gridLineSpacing & \hfuzz=500pt expression & \hfuzz=500pt The spacing of the grid line intervals, variable labelCount\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~gridLine & \hfuzz=500pt \hyperref[plotLineType]{plotLine} & \hfuzz=500pt The style of the grid lines.\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~color & \hfuzz=500pt \hyperref[plotColorType]{plotColor} & \hfuzz=500pt set the color of the axis and labels\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~orthogonalLabels & \hfuzz=500pt boolean & \hfuzz=500pt labels are oriented orthogonal to axis\\
@@ -7359,11 +7359,11 @@ See \program{Gravityfield2AreaMeanTimeSeries} for an example plot.
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileMatrix & \hfuzz=500pt filename & \hfuzz=500pt each line contains x,y\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueX & \hfuzz=500pt expression & \hfuzz=500pt expression for x-values (input columns are named data0, data1, ...)\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~valueY & \hfuzz=500pt expression & \hfuzz=500pt expression for y-values (input columns are named data0, data1, ...)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueZ & \hfuzz=500pt expression & \hfuzz=500pt expression for the colorbar\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueErrorBar & \hfuzz=500pt expression & \hfuzz=500pt expression for error bars (input columns are named data0, data1, ...)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~description & \hfuzz=500pt string & \hfuzz=500pt text of the legend\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueX & \hfuzz=500pt expression & \hfuzz=500pt expression for x-values (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~valueY & \hfuzz=500pt expression & \hfuzz=500pt expression for y-values (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueZ & \hfuzz=500pt expression & \hfuzz=500pt expression for the colorbar (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueErrorBar & \hfuzz=500pt expression & \hfuzz=500pt expression for error bars (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~description & \hfuzz=500pt string & \hfuzz=500pt text of the legend (variables: data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~line & \hfuzz=500pt \hyperref[plotLineType]{plotLine} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~symbol & \hfuzz=500pt \hyperref[plotSymbolType]{plotSymbol} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~plotOnSecondAxis & \hfuzz=500pt boolean & \hfuzz=500pt draw dataset on a second Y-axis (if available).\\
@@ -7386,10 +7386,10 @@ The data line itself is not plotted but must be added as extra
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileMatrix & \hfuzz=500pt filename & \hfuzz=500pt each line contains x,y\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueX & \hfuzz=500pt expression & \hfuzz=500pt expression for x-values (input columns are named data0, data1, ...)\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~valueY & \hfuzz=500pt expression & \hfuzz=500pt expression for y-values (input columns are named data0, data1, ...)\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~valueErrors & \hfuzz=500pt expression & \hfuzz=500pt expression for error values\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~description & \hfuzz=500pt string & \hfuzz=500pt text of the legend\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueX & \hfuzz=500pt expression & \hfuzz=500pt expression for x-values (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~valueY & \hfuzz=500pt expression & \hfuzz=500pt expression for y-values (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~valueErrors & \hfuzz=500pt expression & \hfuzz=500pt expression for error values (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~description & \hfuzz=500pt string & \hfuzz=500pt text of the legend (variables: data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~fillColor & \hfuzz=500pt \hyperref[plotColorType]{plotColor} & \hfuzz=500pt fill color of the envelope\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~edgeLine & \hfuzz=500pt \hyperref[plotLineType]{plotLine} & \hfuzz=500pt edge line style of the envelope\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~plotOnSecondAxis & \hfuzz=500pt boolean & \hfuzz=500pt draw dataset on a second Y-axis (if available).\\
@@ -7414,13 +7414,13 @@ See \program{Instrument2Histogram} for an example plot.
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileMatrix & \hfuzz=500pt filename & \hfuzz=500pt each line contains x,y\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueX & \hfuzz=500pt expression & \hfuzz=500pt expression for x-values (input columns are named data0, data1, ...)\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~valueY & \hfuzz=500pt expression & \hfuzz=500pt expression for y-values (input columns are named data0, data1, ...)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueZ & \hfuzz=500pt expression & \hfuzz=500pt expression for the colorbar\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueBase & \hfuzz=500pt expression & \hfuzz=500pt base value of bars (default: minimum y-value)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~width & \hfuzz=500pt expression & \hfuzz=500pt width of bars (default: minimum x-gap)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueX & \hfuzz=500pt expression & \hfuzz=500pt expression for x-values (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~valueY & \hfuzz=500pt expression & \hfuzz=500pt expression for y-values (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueZ & \hfuzz=500pt expression & \hfuzz=500pt expression for the colorbar (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueBase & \hfuzz=500pt expression & \hfuzz=500pt base value of bars (default: minimum y-value) (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~width & \hfuzz=500pt expression & \hfuzz=500pt width of bars (default: minimum x-gap) (variables: data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~horizontal & \hfuzz=500pt boolean & \hfuzz=500pt draw horizontal bars instead of vertical\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~description & \hfuzz=500pt string & \hfuzz=500pt text of the legend\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~description & \hfuzz=500pt string & \hfuzz=500pt text of the legend (variables: data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~color & \hfuzz=500pt \hyperref[plotColorType]{plotColor} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~edgeLine & \hfuzz=500pt \hyperref[plotLineType]{plotLine} & \hfuzz=500pt line\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~plotOnSecondAxis & \hfuzz=500pt boolean & \hfuzz=500pt draw dataset on a second Y-axis (if available).\\
@@ -7443,9 +7443,9 @@ See \program{Orbit2ArgumentOfLatitude} for an example plot.
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileMatrix & \hfuzz=500pt filename & \hfuzz=500pt each line contains x,y,z\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueX & \hfuzz=500pt expression & \hfuzz=500pt expression for x-values (input columns are named data0, data1, ...)\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~valueY & \hfuzz=500pt expression & \hfuzz=500pt expression for y-values (input columns are named data0, data1, ...)\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~valueZ & \hfuzz=500pt expression & \hfuzz=500pt expression for the colorbar\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueX & \hfuzz=500pt expression & \hfuzz=500pt expression for x-values (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~valueY & \hfuzz=500pt expression & \hfuzz=500pt expression for y-values (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~valueZ & \hfuzz=500pt expression & \hfuzz=500pt expression for the colorbar (variables: data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~incrementX & \hfuzz=500pt double & \hfuzz=500pt the grid spacing\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~incrementY & \hfuzz=500pt double & \hfuzz=500pt the grid spacing\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~plotOnSecondAxis & \hfuzz=500pt boolean & \hfuzz=500pt draw dataset on a second Y-axis (if available).\\
@@ -7512,10 +7512,10 @@ the data columns of \configFile{inputfileMatrix}{matrix}. It plots a solid line 
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileMatrix & \hfuzz=500pt filename & \hfuzz=500pt degree amplitudes\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueDegree & \hfuzz=500pt expression & \hfuzz=500pt expression for x-values (degrees) (input columns are named data0, data1, ...)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueSignal & \hfuzz=500pt expression & \hfuzz=500pt expression for y-values (signal) (input columns are named data0, data1, ...)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueErrors & \hfuzz=500pt expression & \hfuzz=500pt expression for y-values (formal errors)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~description & \hfuzz=500pt string & \hfuzz=500pt text of the legend\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueDegree & \hfuzz=500pt expression & \hfuzz=500pt expression for x-values (degrees) (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueSignal & \hfuzz=500pt expression & \hfuzz=500pt expression for y-values (signal) (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~valueErrors & \hfuzz=500pt expression & \hfuzz=500pt expression for y-values (formal errors) (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~description & \hfuzz=500pt string & \hfuzz=500pt text of the legend (variables: data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~lineSignal & \hfuzz=500pt \hyperref[plotLineType]{plotLine} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~lineErrors & \hfuzz=500pt \hyperref[plotLineType]{plotLine} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~plotOnSecondAxis & \hfuzz=500pt boolean & \hfuzz=500pt draw dataset on a second Y-axis (if available).\\
@@ -7675,8 +7675,8 @@ This assumption can be changed with \config{gridlineRegistered} (e.g. if the dat
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileGriddedData & \hfuzz=500pt filename & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~value & \hfuzz=500pt expression & \hfuzz=500pt expression to compute values (input columns are named data0, data1, ...)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~increment & \hfuzz=500pt angle & \hfuzz=500pt the grid spacing [degrees]\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~value & \hfuzz=500pt expression & \hfuzz=500pt expression (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~increment & \hfuzz=500pt angle & \hfuzz=500pt the grid spacing [deg]\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~illuminate & \hfuzz=500pt boolean & \hfuzz=500pt illuminate grid\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~resample & \hfuzz=500pt sequence & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~intermediateDpi & \hfuzz=500pt double & \hfuzz=500pt oversample grid for a smoother visual effect\\
@@ -7705,7 +7705,7 @@ are available to select the data column of \configFile{inputfileGriddedData}{gri
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileGriddedData & \hfuzz=500pt filename & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~value & \hfuzz=500pt expression & \hfuzz=500pt expression to compute color (input columns are named data0, data1, ...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~value & \hfuzz=500pt expression & \hfuzz=500pt expression to compute color (variables: data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~symbol & \hfuzz=500pt \hyperref[plotSymbolType]{plotSymbol} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~line & \hfuzz=500pt \hyperref[plotLineType]{plotLine} & \hfuzz=500pt style of connecting lines\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~drawLineAsGreatCircle & \hfuzz=500pt boolean & \hfuzz=500pt draw connecting lines as great circles (otherwise, a straight line is drawn instead)\\
@@ -7730,9 +7730,9 @@ With \config{scaleArrow} a reference arrow as legend can be plotted inside or ou
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileGriddedData & \hfuzz=500pt filename & \hfuzz=500pt grid file with north and east values for arrows\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~valueNorth & \hfuzz=500pt expression & \hfuzz=500pt expression to compute north values (input columns are named data0, data1, ...)\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~valueEast & \hfuzz=500pt expression & \hfuzz=500pt expression to compute east values (input columns are named data0, data1, ...)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~value & \hfuzz=500pt expression & \hfuzz=500pt expression to compute arrow color (input columns are named data0, data1, ...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~valueNorth & \hfuzz=500pt expression & \hfuzz=500pt expression to compute north values (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~valueEast & \hfuzz=500pt expression & \hfuzz=500pt expression to compute east values (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~value & \hfuzz=500pt expression & \hfuzz=500pt expression to compute arrow color (variables: data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~scale & \hfuzz=500pt double & \hfuzz=500pt [cm per input unit] length scale factor\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~penSize & \hfuzz=500pt double & \hfuzz=500pt [pt] width of arrow shaft\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~headSize & \hfuzz=500pt double & \hfuzz=500pt [pt] size of arrow head, 0: no head, negative: reverse head\\
@@ -7905,7 +7905,7 @@ It uses lookup tables rather than analytic expressions to make the world map loo
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~centralMeridian & \hfuzz=500pt angle & \hfuzz=500pt central meridian [degree]\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~centralMeridian & \hfuzz=500pt angle & \hfuzz=500pt central meridian [deg]\\
 \hline
 \end{tabularx}
 
@@ -7920,8 +7920,8 @@ It is therefore often used to give the appearance of a globe viewed from space.
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~lambdaCenter & \hfuzz=500pt angle & \hfuzz=500pt central point [degree]\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~phiCenter & \hfuzz=500pt angle & \hfuzz=500pt central point [degree]\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~lambdaCenter & \hfuzz=500pt angle & \hfuzz=500pt central point [deg]\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~phiCenter & \hfuzz=500pt angle & \hfuzz=500pt central point [deg]\\
 \hline
 \end{tabularx}
 
@@ -7939,11 +7939,11 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~lambdaCenter & \hfuzz=500pt angle & \hfuzz=500pt longitude of central point in degrees\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~phiCenter & \hfuzz=500pt angle & \hfuzz=500pt latitude of central point in degrees\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~altitude & \hfuzz=500pt double & \hfuzz=500pt [km]\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~azimuth & \hfuzz=500pt angle & \hfuzz=500pt to the east of north of view [degrees]\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~tilt & \hfuzz=500pt angle & \hfuzz=500pt upward tilt of the plane of projection, if negative, then the view is centered on the horizon [degrees]\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~viewpointTwist & \hfuzz=500pt angle & \hfuzz=500pt clockwise twist of the viewpoint [degrees]\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~viewpointWidth & \hfuzz=500pt angle & \hfuzz=500pt width of the viewpoint [degrees]\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~viewpointHeight & \hfuzz=500pt angle & \hfuzz=500pt height of the viewpoint [degrees]\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~azimuth & \hfuzz=500pt angle & \hfuzz=500pt to the east of north of view [deg]\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~tilt & \hfuzz=500pt angle & \hfuzz=500pt upward tilt of the plane of projection, if negative, then the view is centered on the horizon [deg]\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~viewpointTwist & \hfuzz=500pt angle & \hfuzz=500pt clockwise twist of the viewpoint [deg]\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~viewpointWidth & \hfuzz=500pt angle & \hfuzz=500pt width of the viewpoint [deg]\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~viewpointHeight & \hfuzz=500pt angle & \hfuzz=500pt height of the viewpoint [deg]\\
 \hline
 \end{tabularx}
 
@@ -8017,7 +8017,7 @@ The projection is used mainly for global maps showing data distributions.
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~centralMeridian & \hfuzz=500pt angle & \hfuzz=500pt central meridian [degree]\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~centralMeridian & \hfuzz=500pt angle & \hfuzz=500pt central meridian [deg]\\
 \hline
 \end{tabularx}
 
@@ -8172,7 +8172,7 @@ Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~name & \hfuzz=500pt string & \hfuzz=500pt used for parameter selection\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectStations & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileTroposphere & \hfuzz=500pt filename & \hfuzz=500pt columns: MJD, ZHD, ZWD, dry north gradient, wet north gradient, dry east gradient, wet east gradient\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileTroposphere & \hfuzz=500pt filename & \hfuzz=500pt columns: MJD, ZHD, ZWD, dry north gradient, wet north gradient, dry east gradient, wet east gradient, loop variable \{station\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~troposphere & \hfuzz=500pt \hyperref[troposphereType]{troposphere} & \hfuzz=500pt a priori troposphere model\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~troposphereEstimation & \hfuzz=500pt \hyperref[parametrizationTemporalType]{parametrizationTemporal} & \hfuzz=500pt [m] parametrization of zenith delays\\
 \hline
@@ -8213,9 +8213,9 @@ Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~name & \hfuzz=500pt string & \hfuzz=500pt used for parameter selection\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectSatellites & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileOrbit & \hfuzz=500pt filename & \hfuzz=500pt variable \{satellite\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileParameters & \hfuzz=500pt filename & \hfuzz=500pt variable \{satellite\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileVariational & \hfuzz=500pt filename & \hfuzz=500pt variable \{satellite\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileOrbit & \hfuzz=500pt filename & \hfuzz=500pt loop variable \{satellite\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileParameters & \hfuzz=500pt filename & \hfuzz=500pt loop variable \{satellite\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileVariational & \hfuzz=500pt filename & \hfuzz=500pt loop variable \{satellite\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~stochasticPulse & \hfuzz=500pt \hyperref[timeSeriesType]{timeSeries} & \hfuzz=500pt [mu/s] parametrization of stochastic pulses\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~parametrizationAcceleration & \hfuzz=500pt \hyperref[parametrizationAccelerationType]{parametrizationAcceleration} & \hfuzz=500pt orbit force parameters\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~ephemerides & \hfuzz=500pt \hyperref[ephemeridesType]{ephemerides} & \hfuzz=500pt \\
@@ -8282,10 +8282,10 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~name & \hfuzz=500pt string & \hfuzz=500pt used for parameter selection\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectStations & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileGriddedPosition & \hfuzz=500pt filename & \hfuzz=500pt delta north east up for all stations\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfilePosition & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available, full estimated coordinates (in TRF)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfilePosition & \hfuzz=500pt filename & \hfuzz=500pt full estimated coordinates (TRF), loop variable \{station\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~nameConstraint & \hfuzz=500pt string & \hfuzz=500pt used for parameter selection\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~selectNoNetStations & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileNoNetPositions & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available, precise coordinates used for no-net constraints (in TRF)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileNoNetPositions & \hfuzz=500pt filename & \hfuzz=500pt precise coordinates used for no-net constraints (TRF), loop variable \{station\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~noNetTranslationSigma & \hfuzz=500pt double & \hfuzz=500pt (0 = unconstrained) sigma [m] for no-net translation constraint on station coordinates\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~noNetRotationSigma & \hfuzz=500pt double & \hfuzz=500pt (0 = unconstrained) sigma [m] at Earth's surface for no-net rotation constraint on station coordinates\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~noNetScaleSigma & \hfuzz=500pt double & \hfuzz=500pt (0 = unconstrained) sigma [m] for no-net scale constraint on station coordinates\\
@@ -8347,7 +8347,7 @@ Use \program{SlrSinexDataHandling2Files} to convert the range biases from
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectStations & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileRangeBias & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileRangeBias & \hfuzz=500pt filename & \hfuzz=500pt loop variable \{station\}\\
 \hline
 \end{tabularx}
 
@@ -8366,7 +8366,7 @@ Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~name & \hfuzz=500pt string & \hfuzz=500pt used for parameter selection\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectStations & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileRangeBias & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileRangeBias & \hfuzz=500pt filename & \hfuzz=500pt loop variable \{station\}\\
 \hline
 \end{tabularx}
 
@@ -8381,7 +8381,7 @@ A priori satellite range bias value for \configClass{selectSatellites}{platformS
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectSatellites & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileRangeBias & \hfuzz=500pt filename & \hfuzz=500pt variable \{satellite\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileRangeBias & \hfuzz=500pt filename & \hfuzz=500pt loop variable \{satellite\}\\
 \hline
 \end{tabularx}
 
@@ -8400,7 +8400,7 @@ Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~name & \hfuzz=500pt string & \hfuzz=500pt used for parameter selection\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectSatellites & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileRangeBias & \hfuzz=500pt filename & \hfuzz=500pt variable \{satellite\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileRangeBias & \hfuzz=500pt filename & \hfuzz=500pt loop variable \{satellite\}\\
 \hline
 \end{tabularx}
 
@@ -8421,7 +8421,7 @@ Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectStations & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectSatellites & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileRangeBias & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} and \{satellite\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileRangeBias & \hfuzz=500pt filename & \hfuzz=500pt loop variables \{station\}, \{satellite\}\\
 \hline
 \end{tabularx}
 
@@ -8442,7 +8442,7 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~name & \hfuzz=500pt string & \hfuzz=500pt used for parameter selection\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectStations & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectSatellites & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileRangeBias & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} and \{satellite\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileRangeBias & \hfuzz=500pt filename & \hfuzz=500pt loop variables \{station\}, \{satellite\}\\
 \hline
 \end{tabularx}
 
@@ -8462,7 +8462,7 @@ Use \program{SlrSinexDataHandling2Files} to convert the time biases from
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectStations & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileTimeBias & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileTimeBias & \hfuzz=500pt filename & \hfuzz=500pt loop variable \{station\}\\
 \hline
 \end{tabularx}
 
@@ -8676,7 +8676,7 @@ Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectStations & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt subset of used stations\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectSatellites & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt subset of used satellites\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileResiduals & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileResiduals & \hfuzz=500pt filename & \hfuzz=500pt loop variables \{station\}, \{satellite\}\\
 \hline
 \end{tabularx}
 
@@ -8692,7 +8692,7 @@ selected by \configClass{selectStations}{platformSelectorType}.
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectStations & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt subset of used stations\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileUsedStationList & \hfuzz=500pt filename & \hfuzz=500pt ascii file with names of used stations\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileUsedStationList & \hfuzz=500pt filename & \hfuzz=500pt string list of used stations\\
 \hline
 \end{tabularx}
 
@@ -8708,7 +8708,7 @@ selected by \configClass{selectSatellites}{platformSelectorType}.
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~selectSatellites & \hfuzz=500pt \hyperref[platformSelectorType]{platformSelector} & \hfuzz=500pt subset of used satellites\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileUsedSatelliteList & \hfuzz=500pt filename & \hfuzz=500pt ascii file with names\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileUsedSatelliteList & \hfuzz=500pt filename & \hfuzz=500pt string list of used satellites\\
 \hline
 \end{tabularx}
 
@@ -8837,10 +8837,10 @@ If \configFile{inputfileAttitude}{instrument} ist not provided an orbit referenc
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~inputfileSatelliteList & \hfuzz=500pt filename & \hfuzz=500pt ascii file with satellite names, used to loop variable \{satellite\}\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileSatelliteInfo & \hfuzz=500pt filename & \hfuzz=500pt variable \{satellite\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileOrbit & \hfuzz=500pt filename & \hfuzz=500pt variable \{satellite\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileAttitude & \hfuzz=500pt filename & \hfuzz=500pt variable \{satellite\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~inputfileSatelliteList & \hfuzz=500pt filename & \hfuzz=500pt string list with satellite names, used to loop variable \{satellite\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileSatelliteInfo & \hfuzz=500pt filename & \hfuzz=500pt loop variable \{satellite\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileOrbit & \hfuzz=500pt filename & \hfuzz=500pt loop variable \{satellite\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileAttitude & \hfuzz=500pt filename & \hfuzz=500pt loop variable \{satellite\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~interpolationDegree & \hfuzz=500pt uint & \hfuzz=500pt for orbit interpolation and velocity calculation\\
 \hline
 \end{tabularx}
@@ -8893,18 +8893,18 @@ Tidal deformations typically include:
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileStationList & \hfuzz=500pt filename & \hfuzz=500pt ascii file with station names\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileStationInfo & \hfuzz=500pt filename & \hfuzz=500pt station metadata\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileStationPosition & \hfuzz=500pt filename & \hfuzz=500pt station position\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileStationList & \hfuzz=500pt filename & \hfuzz=500pt string list of station names, used to loop variable \{station\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileStationInfo & \hfuzz=500pt filename & \hfuzz=500pt platform file, loop variable \{station\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileStationPosition & \hfuzz=500pt filename & \hfuzz=500pt station position, loop variable \{station\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~disableStationWithoutPosition & \hfuzz=500pt boolean & \hfuzz=500pt drop stations without apriori position\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileObservations & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} \{satellite\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileObservations & \hfuzz=500pt filename & \hfuzz=500pt loop variables \{station\} \{satellite\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~accuracy & \hfuzz=500pt expression & \hfuzz=500pt [m] used for weighting, variables: \{residual\}, \{accuracy\}, \{redundancy\}, \{laserWavelength\}, \{azimut\}, \{elevation\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~loadingDisplacement & \hfuzz=500pt \hyperref[gravityfieldType]{gravityfield} & \hfuzz=500pt loading deformation\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~tidalDisplacement & \hfuzz=500pt \hyperref[tidesType]{tides} & \hfuzz=500pt tidal deformation\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~ephemerides & \hfuzz=500pt \hyperref[ephemeridesType]{ephemerides} & \hfuzz=500pt for tidal deformation\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileDeformationLoadLoveNumber & \hfuzz=500pt filename & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfilePotentialLoadLoveNumber & \hfuzz=500pt filename & \hfuzz=500pt if full potential is given and not only loading potential\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~elevationCutOff & \hfuzz=500pt angle & \hfuzz=500pt [degree] ignore observations below cutoff\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~elevationCutOff & \hfuzz=500pt angle & \hfuzz=500pt [deg] ignore observations below cutoff\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~interpolationDegree & \hfuzz=500pt uint & \hfuzz=500pt for position interpolation\\
 \hline
 \end{tabularx}
@@ -9646,7 +9646,7 @@ programs \program{Crd2NormalPoints}, \program{Cstg2NormalPoints}, \program{Merit
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileStationMeteorology & \hfuzz=500pt filename & \hfuzz=500pt \\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileStationMeteorology & \hfuzz=500pt filename & \hfuzz=500pt loop variable \{station\}\\
 \hline
 \end{tabularx}
 

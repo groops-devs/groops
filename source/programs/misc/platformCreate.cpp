@@ -58,9 +58,9 @@ static PlatformEquipmentPtr createEquipmentGnssAntenna(Config &config)
     readConfig(config, "positionX", var->position.x(), Config::MUSTSET,  "0", "[m] ARP in north, east, up or vehicle system");
     readConfig(config, "positionY", var->position.y(), Config::MUSTSET,  "0", "[m] ARP in north, east, up or vehicle system");
     readConfig(config, "positionZ", var->position.z(), Config::MUSTSET,  "0", "[m] ARP in north, east, up or vehicle system");
-    readConfig(config, "rotationX", angleX,            Config::DEFAULT,  "0", "[degree] from local/vehicle to left-handed antenna system");
-    readConfig(config, "rotationY", angleY,            Config::DEFAULT,  "0", "[degree] from local/vehicle to left-handed antenna system");
-    readConfig(config, "rotationZ", angleZ,            Config::DEFAULT,  "0", "[degree] from local/vehicle to left-handed antenna system");
+    readConfig(config, "rotationX", angleX,            Config::DEFAULT,  "0", "[deg] from local/vehicle to left-handed antenna system");
+    readConfig(config, "rotationY", angleY,            Config::DEFAULT,  "0", "[deg] from local/vehicle to left-handed antenna system");
+    readConfig(config, "rotationZ", angleZ,            Config::DEFAULT,  "0", "[deg] from local/vehicle to left-handed antenna system");
     readConfig(config, "flipX",     flipx,             Config::DEFAULT,  "0", "flip x-axis (after rotation)");
     readConfig(config, "flipY",     flipy,             Config::DEFAULT,  "0", "flip y-axis (after rotation)");
     readConfig(config, "flipZ",     flipz,             Config::DEFAULT,  "0", "flip z-axis (after rotation)");
@@ -128,15 +128,15 @@ static PlatformEquipmentPtr createEquipmentLaserRetroReflector(Config &config)
     readConfig(config, "positionX",            var->position.x(), Config::MUSTSET,  "0",  "[m] optial reference point RP in satellite system");
     readConfig(config, "positionY",            var->position.y(), Config::MUSTSET,  "0",  "[m] optial reference point RP in satellite system");
     readConfig(config, "positionZ",            var->position.z(), Config::MUSTSET,  "0",  "[m] optial reference point RP in satellite system");
-    readConfig(config, "rotationX",            angleX,            Config::DEFAULT,  "0",  "[degree] from local/vehicle to LRR system");
-    readConfig(config, "rotationY",            angleY,            Config::DEFAULT,  "0",  "[degree] from local/vehicle to LRR system");
-    readConfig(config, "rotationZ",            angleZ,            Config::DEFAULT,  "0",  "[degree] from local/vehicle to LRR system");
+    readConfig(config, "rotationX",            angleX,            Config::DEFAULT,  "0",  "[deg] from local/vehicle to LRR system");
+    readConfig(config, "rotationY",            angleY,            Config::DEFAULT,  "0",  "[deg] from local/vehicle to LRR system");
+    readConfig(config, "rotationZ",            angleZ,            Config::DEFAULT,  "0",  "[deg] from local/vehicle to LRR system");
     readConfig(config, "flipX",                flipx,             Config::DEFAULT,  "0",  "flip x-axis (after rotation)");
     readConfig(config, "flipY",                flipy,             Config::DEFAULT,  "0",  "flip y-axis (after rotation)");
     readConfig(config, "flipZ",                flipz,             Config::DEFAULT,  "0",  "flip z-axis (after rotation)");
     readConfig(config, "range",                range,             Config::DEFAULT,  "0",  "[m] range bias (only without range matrix)");
     readConfig(config, "inputfileRangeMatrix", fileNameMatrix,    Config::OPTIONAL, "",   "[m] (azimuth(0..360) x zenith(0..dZenit*rows)");
-    readConfig(config, "dZenit",               var->dZenit,       Config::DEFAULT,  "10", "[degree] increment of range matrix");
+    readConfig(config, "dZenit",               var->dZenit,       Config::DEFAULT,  "10", "[deg] increment of range matrix");
     if(isCreateSchema(config))
       return PlatformEquipmentPtr(var);
 

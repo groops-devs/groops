@@ -14,6 +14,12 @@
 static const char *docstring = R"(
 Estimate potential coefficients from digital terrain models.
 Coefficients for interior $(1/r)^{n+1}$ and exterior ($r^n$) are computed.
+For each grid point in \configFile{inputfileGriddedData}{griddedData} a tesseroid with
+\config{density} is assumed. The horizontal extension is computed from the grid spacing
+and the vertical extension is given by \config{radialLowerBound}
+and \config{radialUpperBound} above ellipsoid. All values are expressions and computed
+for each point with given data in the grid file. The standard variables for grids
+are available, see~\reference{dataVariables}{general.parser:dataVariables}.
 )";
 
 /***********************************************/
@@ -53,9 +59,9 @@ void GriddedTopography2PotentialCoefficients::run(Config &config, Parallel::Comm
     readConfig(config, "outputfilePotentialCoefficients",         fileNameOutExterior, Config::OPTIONAL, "", "");
     readConfig(config, "outputfilePotentialCoefficientsInterior", fileNameOutInterior, Config::OPTIONAL, "", "");
     readConfig(config, "inputfileGriddedData", fileNameInGrid,  Config::MUSTSET, "",      "Digital Terrain Model");
-    readConfig(config, "density",              expressionRho,   Config::DEFAULT, "2670",  "expression [kg/m^3]");
-    readConfig(config, "radialUpperBound",     expressionUpper, Config::DEFAULT, "data0", "expression (variables 'L', 'B', 'height', 'data', and 'area' are taken from the gridded data");
-    readConfig(config, "radialLowerBound",     expressionLower, Config::DEFAULT, "0",     "expression (variables 'L', 'B', 'height', 'data', and 'area' are taken from the gridded data");
+    readConfig(config, "density",              expressionRho,   Config::DEFAULT, "2670",  "expression [kg/m^3] (variables: gridded data...)", {"_gridVars"});
+    readConfig(config, "radialUpperBound",     expressionUpper, Config::DEFAULT, "data0", "expression (variables: gridded data...)", {"_gridVars"});
+    readConfig(config, "radialLowerBound",     expressionLower, Config::DEFAULT, "0",     "expression (variables: gridded data...)", {"_gridVars"});
     readConfig(config, "factor",               factor,          Config::DEFAULT, "1.0",   "the result is multiplied by this factor");
     readConfig(config, "minDegree",            minDegree,       Config::DEFAULT, "0",     "");
     readConfig(config, "maxDegree",            maxDegree,       Config::MUSTSET, "",      "");

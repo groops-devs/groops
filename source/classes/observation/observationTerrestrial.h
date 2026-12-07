@@ -27,8 +27,8 @@ A \configClass{referencefield}{gravityfieldType} can be reduced beforehand.
 
 The observations at given positions are calculated from
 \configFile{inputfileGriddedData}{griddedData}.
-The input columns are enumerated by \verb|data0|,~\verb|data1|,~\ldots,
-see~\reference{dataVariables}{general.parser:dataVariables}.
+The standard \reference{dataVariables}{general.parser:dataVariables} for gridded data
+are available to select the data columns.
 
 The observations can be divided into small blocks for parallelization.
 With \config{blockingSize} set the maximum count of observations in each block.

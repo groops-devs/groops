@@ -58,7 +58,7 @@ void Orbit2GraceL1b::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
     EarthRotationPtr earthRotation;
 
     readConfig(config, "outputfile",      fileNameOut,    Config::MUSTSET,  "",     "GNV1B/GNI1B");
-    readConfig(config, "inputfileHeader", fileNameHeader, Config::OPTIONAL, "",     "YAML Header, {epochmin}, {epochmax}, {epochcount} available");
+    readConfig(config, "inputfileHeader", fileNameHeader, Config::OPTIONAL, "",     "YAML Header, variables: {epoch...}");
     readConfig(config, "inputfileOrbit",  fileNameOrbit,  Config::MUSTSET,  "",     "");
     readConfig(config, "satelliteId",     satelliteId,    Config::MUSTSET,  "",     "A, B, C or D");
     readConfig(config, "earthRotation",   earthRotation,  Config::OPTIONAL, "file", "rotation into Earth fixed frame");

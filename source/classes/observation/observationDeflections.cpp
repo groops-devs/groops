@@ -35,10 +35,10 @@ ObservationDeflections::ObservationDeflections(Config &config)
     if(readConfigSequence(config, "rightHandSide", Config::MUSTSET, "", "input for observation vectors"))
     {
       readConfig(config, "inputfileGriddedData", fileNameGrid,   Config::MUSTSET,  "",                "");
-      readConfig(config, "observationXi",        exprXi,         Config::MUSTSET,  "data0",           "North-South Deflections of the Vertical [rad]");
-      readConfig(config, "observationEta",       exprEta,        Config::MUSTSET,  "data1",           "East-West Deflections of the Vertical  [rad]");
-      readConfig(config, "sigmaXi",              exprSigmaXi,    Config::OPTIONAL, "sqrt(4*PI/area)", "accuracy, 1/sigma used as weighting");
-      readConfig(config, "sigmaEta",             exprSigmaEta,   Config::OPTIONAL, "sqrt(4*PI/area)", "accuracy, 1/sigma used as weighting");
+      readConfig(config, "observationXi",        exprXi,         Config::MUSTSET,  "data0",           "North-South Deflections of the Vertical [rad] (variables: gridded data...)", {"_gridVars"});
+      readConfig(config, "observationEta",       exprEta,        Config::MUSTSET,  "data1",           "East-West Deflections of the Vertical  [rad] (variables: gridded data...)",  {"_gridVars"});
+      readConfig(config, "sigmaXi",              exprSigmaXi,    Config::OPTIONAL, "sqrt(4*PI/area)", "accuracy, 1/sigma used as weighting (variables: gridded data...)", {"_gridVars"});
+      readConfig(config, "sigmaEta",             exprSigmaEta,   Config::OPTIONAL, "sqrt(4*PI/area)", "accuracy, 1/sigma used as weighting (variables: gridded data...)", {"_gridVars"});
       readConfig(config, "referencefield",       referencefield, Config::OPTIONAL, "",                "");
       endSequence(config);
     }

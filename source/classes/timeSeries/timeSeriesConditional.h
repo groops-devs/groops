@@ -53,7 +53,7 @@ inline TimeSeriesConditional::TimeSeriesConditional(Config &config)
   try
   {
     readConfig(config, "timeSeries",       timeSeries,   Config::MUSTSET,   "",         "only times for which condition is met will be included");
-    readConfig(config, "variableLoopTime", nameTime,     Config::OPTIONAL,  "loopTime", "variable with time of each loop");
+    readConfig(config, "variableLoopTime", nameTime,     Config::OPTIONAL,  "loopTime", "variable with time of each loop", {"_defineVar"});
     readConfig(config, "condition",        conditionPtr, Config::MUSTSET,   "",         "test for each time");
     if(isCreateSchema(config)) return;
   }

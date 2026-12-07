@@ -98,11 +98,11 @@ size <strong class="groops-config-element">valueErrorBar</strong>.</p><p>See <a 
 <table class="table table-hover">
 <tr class="table-primary"><th>Name</th><th>Type</th><th>Annotation</th></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">inputfileMatrix</div></div></td><td>filename</td><td>each line contains x,y</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueX</div></div></td><td>expression</td><td>expression for x-values (input columns are named data0, data1, ...)</td></tr>
-<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">valueY</div></div></td><td>expression</td><td>expression for y-values (input columns are named data0, data1, ...)</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueZ</div></div></td><td>expression</td><td>expression for the colorbar</td></tr>
-<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueErrorBar</div></div></td><td>expression</td><td>expression for error bars (input columns are named data0, data1, ...)</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">description</div></div></td><td>string</td><td>text of the legend</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueX</div></div></td><td>expression</td><td>expression for x-values (variables: data...)</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">valueY</div></div></td><td>expression</td><td>expression for y-values (variables: data...)</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueZ</div></div></td><td>expression</td><td>expression for the colorbar (variables: data...)</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueErrorBar</div></div></td><td>expression</td><td>expression for error bars (variables: data...)</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">description</div></div></td><td>string</td><td>text of the legend (variables: data...)</td></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">line</div></div></td><td><a href="plotLineType.html">plotLine</a></td><td></td></tr>
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">symbol</div></div></td><td><a href="plotSymbolType.html">plotSymbol</a></td><td></td></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">plotOnSecondAxis</div></div></td><td>boolean</td><td>draw dataset on a second Y-axis (if available).</td></tr>
@@ -119,10 +119,10 @@ The data line itself is not plotted but must be added as extra
 <table class="table table-hover">
 <tr class="table-primary"><th>Name</th><th>Type</th><th>Annotation</th></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">inputfileMatrix</div></div></td><td>filename</td><td>each line contains x,y</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueX</div></div></td><td>expression</td><td>expression for x-values (input columns are named data0, data1, ...)</td></tr>
-<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">valueY</div></div></td><td>expression</td><td>expression for y-values (input columns are named data0, data1, ...)</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">valueErrors</div></div></td><td>expression</td><td>expression for error values</td></tr>
-<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">description</div></div></td><td>string</td><td>text of the legend</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueX</div></div></td><td>expression</td><td>expression for x-values (variables: data...)</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">valueY</div></div></td><td>expression</td><td>expression for y-values (variables: data...)</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">valueErrors</div></div></td><td>expression</td><td>expression for error values (variables: data...)</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">description</div></div></td><td>string</td><td>text of the legend (variables: data...)</td></tr>
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">fillColor</div></div></td><td><a href="plotColorType.html">plotColor</a></td><td>fill color of the envelope</td></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">edgeLine</div></div></td><td><a href="plotLineType.html">plotLine</a></td><td>edge line style of the envelope</td></tr>
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">plotOnSecondAxis</div></div></td><td>boolean</td><td>draw dataset on a second Y-axis (if available).</td></tr>
@@ -139,13 +139,13 @@ is required and the color is determined by <strong class="groops-config-element"
 <table class="table table-hover">
 <tr class="table-primary"><th>Name</th><th>Type</th><th>Annotation</th></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">inputfileMatrix</div></div></td><td>filename</td><td>each line contains x,y</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueX</div></div></td><td>expression</td><td>expression for x-values (input columns are named data0, data1, ...)</td></tr>
-<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">valueY</div></div></td><td>expression</td><td>expression for y-values (input columns are named data0, data1, ...)</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueZ</div></div></td><td>expression</td><td>expression for the colorbar</td></tr>
-<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueBase</div></div></td><td>expression</td><td>base value of bars (default: minimum y-value)</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">width</div></div></td><td>expression</td><td>width of bars (default: minimum x-gap)</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueX</div></div></td><td>expression</td><td>expression for x-values (variables: data...)</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">valueY</div></div></td><td>expression</td><td>expression for y-values (variables: data...)</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueZ</div></div></td><td>expression</td><td>expression for the colorbar (variables: data...)</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueBase</div></div></td><td>expression</td><td>base value of bars (default: minimum y-value) (variables: data...)</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">width</div></div></td><td>expression</td><td>width of bars (default: minimum x-gap) (variables: data...)</td></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">horizontal</div></div></td><td>boolean</td><td>draw horizontal bars instead of vertical</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">description</div></div></td><td>string</td><td>text of the legend</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">description</div></div></td><td>string</td><td>text of the legend (variables: data...)</td></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">color</div></div></td><td><a href="plotColorType.html">plotColor</a></td><td></td></tr>
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">edgeLine</div></div></td><td><a href="plotLineType.html">plotLine</a></td><td>line</td></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">plotOnSecondAxis</div></div></td><td>boolean</td><td>draw dataset on a second Y-axis (if available).</td></tr>
@@ -160,9 +160,9 @@ The grid spacing is determined by the median spacing of the input data or set by
 <table class="table table-hover">
 <tr class="table-primary"><th>Name</th><th>Type</th><th>Annotation</th></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">inputfileMatrix</div></div></td><td>filename</td><td>each line contains x,y,z</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueX</div></div></td><td>expression</td><td>expression for x-values (input columns are named data0, data1, ...)</td></tr>
-<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">valueY</div></div></td><td>expression</td><td>expression for y-values (input columns are named data0, data1, ...)</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">valueZ</div></div></td><td>expression</td><td>expression for the colorbar</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueX</div></div></td><td>expression</td><td>expression for x-values (variables: data...)</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">valueY</div></div></td><td>expression</td><td>expression for y-values (variables: data...)</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">valueZ</div></div></td><td>expression</td><td>expression for the colorbar (variables: data...)</td></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">incrementX</div></div></td><td>double</td><td>the grid spacing</td></tr>
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">incrementY</div></div></td><td>double</td><td>the grid spacing</td></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">plotOnSecondAxis</div></div></td><td>boolean</td><td>draw dataset on a second Y-axis (if available).</td></tr>
@@ -211,10 +211,10 @@ the data columns of <a class="groops-class" href="fileFormat_matrix.html">inputf
 <table class="table table-hover">
 <tr class="table-primary"><th>Name</th><th>Type</th><th>Annotation</th></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">inputfileMatrix</div></div></td><td>filename</td><td>degree amplitudes</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueDegree</div></div></td><td>expression</td><td>expression for x-values (degrees) (input columns are named data0, data1, ...)</td></tr>
-<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueSignal</div></div></td><td>expression</td><td>expression for y-values (signal) (input columns are named data0, data1, ...)</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueErrors</div></div></td><td>expression</td><td>expression for y-values (formal errors)</td></tr>
-<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">description</div></div></td><td>string</td><td>text of the legend</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueDegree</div></div></td><td>expression</td><td>expression for x-values (degrees) (variables: data...)</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueSignal</div></div></td><td>expression</td><td>expression for y-values (signal) (variables: data...)</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">valueErrors</div></div></td><td>expression</td><td>expression for y-values (formal errors) (variables: data...)</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">description</div></div></td><td>string</td><td>text of the legend (variables: data...)</td></tr>
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">lineSignal</div></div></td><td><a href="plotLineType.html">plotLine</a></td><td></td></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">lineErrors</div></div></td><td><a href="plotLineType.html">plotLine</a></td><td></td></tr>
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">plotOnSecondAxis</div></div></td><td>boolean</td><td>draw dataset on a second Y-axis (if available).</td></tr>

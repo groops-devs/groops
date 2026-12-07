@@ -55,7 +55,8 @@ inline MatrixGeneratorElementWiseOperation::MatrixGeneratorElementWiseOperation(
   {
     readConfig(config, "matrix1",    matrix1,    Config::MUSTSET, "",    "");
     readConfig(config, "matrix2",    matrix2,    Config::MUSTSET, "",    "");
-    readConfig(config, "expression", expression, Config::DEFAULT, "data0*data1", "for each element of matrix (variables: data0, data1, row, column, rows, columns, rowsBefore, columnsBefore)");
+    readConfig(config, "expression", expression, Config::DEFAULT, "data0*data1", "for each element of matrix (variables: data0, data1, row, column, rows, columns, rowsBefore, columnsBefore)",
+               {"data0", "data1", "row", "column", "rows", "columns", "rowsBefore", "columnsBefore"});
     if(isCreateSchema(config)) return;
   }
   catch(std::exception &e)

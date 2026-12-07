@@ -48,8 +48,8 @@ inline ParameterSelectorRange::ParameterSelectorRange(Config &config)
 {
   try
   {
-    readConfig(config, "start",   exprStart, Config::MUSTSET,  "0", "start at this index (variables: length)");
-    readConfig(config, "count",   exprCount, Config::OPTIONAL, "",  "count of parameters, default: all parameters to the end (variables: length)");
+    readConfig(config, "start",   exprStart, Config::MUSTSET,  "0", "start at this index (variable: length)", {"length"});
+    readConfig(config, "count",   exprCount, Config::OPTIONAL, "",  "count of parameters, default: all parameters to the end (variable: length)", {"length"});
     if(isCreateSchema(config)) return;
   }
   catch(std::exception &e)

@@ -58,9 +58,9 @@ static Bool readConfig(Config &config, const std::string &name, std::shared_ptr<
     readConfig(config, "positionX",   var->position.x(), Config::MUSTSET,  "0", "[m] ARP in north, east, up or vehicle system");
     readConfig(config, "positionY",   var->position.y(), Config::MUSTSET,  "0", "[m] ARP in north, east, up or vehicle system");
     readConfig(config, "positionZ",   var->position.z(), Config::MUSTSET,  "0", "[m] ARP in north, east, up or vehicle system");
-    readConfig(config, "rotationX",   angleX,            Config::DEFAULT,  "0", "[degree] from local/vehicle to left-handed antenna system");
-    readConfig(config, "rotationY",   angleY,            Config::DEFAULT,  "0", "[degree] from local/vehicle to left-handed antenna system");
-    readConfig(config, "rotationZ",   angleZ,            Config::DEFAULT,  "0", "[degree] from local/vehicle to left-handed antenna system");
+    readConfig(config, "rotationX",   angleX,            Config::DEFAULT,  "0", "[deg] from local/vehicle to left-handed antenna system");
+    readConfig(config, "rotationY",   angleY,            Config::DEFAULT,  "0", "[deg] from local/vehicle to left-handed antenna system");
+    readConfig(config, "rotationZ",   angleZ,            Config::DEFAULT,  "0", "[deg] from local/vehicle to left-handed antenna system");
     readConfig(config, "flipX",       flipx,             Config::DEFAULT,  "0", "flip x-axis (after rotation)");
     readConfig(config, "flipY",       flipy,             Config::DEFAULT,  "0", "flip y-axis (after rotation)");
     readConfig(config, "flipZ",       flipz,             Config::DEFAULT,  "0", "flip z-axis (after rotation)");

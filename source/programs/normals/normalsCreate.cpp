@@ -73,7 +73,7 @@ void NormalsCreate::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
     readConfig(config, "rightHandSide",                   generate_n,              Config::MUSTSET,  "", "");
     readConfig(config, "lPl",                             generate_lPl,            Config::DEFAULT,  "", "vector with size of rhs columns");
     readConfig(config, "inputfileNormalEquationObsCount", fileNameNormalsObsCount, Config::OPTIONAL, "", "sets the variable observationCount");
-    readConfig(config, "observationCount",                exprObsCount,            Config::MUSTSET,  "observationCount", "(variables: rows, columns (rhs), observationCount)");
+    readConfig(config, "observationCount",                exprObsCount,            Config::MUSTSET,  "observationCount", "(variables: rows, columns (rhs), observationCount)", {"rows", "columns", "observationCount"});
     if(isCreateSchema(config)) return;
 
     // create matrices

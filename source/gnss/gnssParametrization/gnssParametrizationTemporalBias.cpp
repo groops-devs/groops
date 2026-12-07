@@ -29,8 +29,8 @@ GnssParametrizationTemporalBias::GnssParametrizationTemporalBias(Config &config)
   {
     readConfig(config, "name",                     name,               Config::OPTIONAL, "parameter.temporalBias", "used for parameter selection");
     readConfig(config, "selectTransmitters",       selectTransmitters, Config::MUSTSET,  "",       "");
-    readConfig(config, "outputfileBiasTimeSeries", fileNameOut,        Config::OPTIONAL, "",       "variable {prn} available");
-    readConfig(config, "inputfileBiasTimeSeries",  fileNameIn,         Config::OPTIONAL, "",       "variable {prn} available");
+    readConfig(config, "outputfileBiasTimeSeries", fileNameOut,        Config::OPTIONAL, "",       "loop variable: {prn}", {"prn"});
+    readConfig(config, "inputfileBiasTimeSeries",  fileNameIn,         Config::OPTIONAL, "",       "loop variable: {prn}", {"prn"});
     readConfig(config, "type",                     type,               Config::MUSTSET,  "L5*G",   "");
     readConfig(config, "parametrizationTemporal",  temporal,           Config::DEFAULT,  "",       "");
     readConfig(config, "nameConstraint",           nameConstraint,     Config::OPTIONAL, "constraint.temporalBias", "used for parameter selection");

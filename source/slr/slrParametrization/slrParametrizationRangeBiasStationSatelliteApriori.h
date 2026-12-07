@@ -59,7 +59,7 @@ inline SlrParametrizationRangeBiasStationSatelliteApriori::SlrParametrizationRan
   {
     readConfig(config, "selectStations",     selectorStations,   Config::MUSTSET, R"(["all"])", "");
     readConfig(config, "selectSatellites",   selectorSatellites, Config::MUSTSET, R"(["all"])", "");
-    readConfig(config, "inputfileRangeBias", fileNameRangeBias,  Config::MUSTSET, "{groopsDataDir}/slr/rangeBiasStationSatellite/modelRodriguez/rangeBias.{station}.{satellite}.txt", "variable {station} and {satellite} available");
+    readConfig(config, "inputfileRangeBias", fileNameRangeBias,  Config::MUSTSET, "{groopsDataDir}/slr/rangeBiasStationSatellite/modelRodriguez/rangeBias.{station}.{satellite}.txt", "loop variables {station}, {satellite}", {"station", "saetllite"});
     if(isCreateSchema(config)) return;
   }
   catch(std::exception &e)

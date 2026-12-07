@@ -51,9 +51,9 @@ inline ParameterSelectorMatrix::ParameterSelectorMatrix(Config &config)
   try
   {
     readConfig(config, "inputfileMatrix", fileName,      Config::MUSTSET,  "",  "index in old parameter list or -1 for new parameter");
-    readConfig(config, "column",          exprColumn,    Config::DEFAULT,  "0", "use this column (counting from 0, variables: columns)");
-    readConfig(config, "startRow",        exprStartRow,  Config::DEFAULT,  "0", "start at this row (counting from 0, variables: rows)");
-    readConfig(config, "countRows",       exprCountRows, Config::OPTIONAL, "",  "use these many rows (default: use all, variables: rows)");
+    readConfig(config, "column",          exprColumn,    Config::DEFAULT,  "0", "use this column (counting from 0), variables: rows, columns)",     {"rows", "columns"});
+    readConfig(config, "startRow",        exprStartRow,  Config::DEFAULT,  "0", "start at this row (counting from 0), variables: rows, columns)",   {"rows", "columns"});
+    readConfig(config, "countRows",       exprCountRows, Config::OPTIONAL, "",  "use these many rows (default: use all) variables: rows, columns)", {"rows", "columns"});
     if(isCreateSchema(config)) return;
   }
   catch(std::exception &e)

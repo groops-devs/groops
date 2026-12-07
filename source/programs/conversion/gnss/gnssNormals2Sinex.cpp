@@ -59,10 +59,10 @@ template<> Bool readConfig(Config &config, const std::string &name, GnssNormals2
 {
   if(!readConfigSequence(config, name, mustSet, defaultValue, annotation))
     return FALSE;
-  readConfig(config, "inputfileTransmitterList",   var.fileNameTransmitterList, Config::MUSTSET,  "",    "transmitter PRNs used in solution");
-  readConfig(config, "inputfileTransmitterInfo",   var.fileNameTransmitterInfo, Config::MUSTSET,  "{groopsDataDir}/gnss/transmitter/transmitterInfo/igs/igs20/transmitterInfo_igs20.{prn}.xml", "transmitter info file template");
-  readConfig(config, "inputfileAntennaDefinition", var.fileNameAntennaDef,      Config::MUSTSET,  "{groopsDataDir}/gnss/transmitter/antennaDefinition/igs/igs20/antennaDefinition_igs20.dat",   "transmitter phase centers and variations (ANTEX)");
-  readConfig(config, "variablePrn",                var.variablePrn,             Config::DEFAULT,  "prn", "loop variable for PRNs from transmitter list");
+  readConfig(config, "inputfileTransmitterList",   var.fileNameTransmitterList, Config::MUSTSET,  "",    "string list of PRNs used in solution, defines loop variable <variablePrn>");
+  readConfig(config, "variablePrn",                var.variablePrn,             Config::DEFAULT,  "prn", "loop variable for PRNs from transmitter list", {"_defineSpecialVar"});
+  readConfig(config, "inputfileTransmitterInfo",   var.fileNameTransmitterInfo, Config::MUSTSET,  "{groopsDataDir}/gnss/transmitter/transmitterInfo/igs/igs20/transmitterInfo_igs20.{prn}.xml", "platform file, loop variable <variablePrn>", {"_specialVars"});
+  readConfig(config, "inputfileAntennaDefinition", var.fileNameAntennaDef,      Config::MUSTSET,  "{groopsDataDir}/gnss/transmitter/antennaDefinition/igs/igs20/antennaDefinition_igs20.dat",   "antenna centers and variations (ANTEX like)");
   endSequence(config);
   return TRUE;
 }
@@ -92,10 +92,10 @@ void GnssNormals2Sinex::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
     readConfig(config, "transmitterConstellation",   constellations,       Config::MUSTSET,  "", "transmitter constellation metadata");
     if(readConfigSequence(config, "stations", Config::MUSTSET, "", ""))
     {
-      readConfig(config, "inputfileStationList",       fileNameStationList, Config::MUSTSET,  "", "stations contained in normal equations");
-      readConfig(config, "inputfileStationInfo",       fileNameStationInfo, Config::MUSTSET,  "{groopsDataDir}/gnss/receiverStation/stationInfo/igs/stationInfo.{station}.xml", "station info file template");
-      readConfig(config, "inputfileAntennaDefinition", fileNameAntennaDef,  Config::MUSTSET,  "{groopsDataDir}/gnss/receiverStation/antennaDefinition/igs/igs20/antennaDefinition_igs20.dat", "station phase centers and variations (ANTEX)");
-      readConfig(config, "variableStationName",        variableStationName, Config::DEFAULT,  "station", "loop variable for station names from station list");
+      readConfig(config, "inputfileStationList",       fileNameStationList, Config::MUSTSET,  "", "string list of stations used in solution, defines loop variable <variableStationName>");
+      readConfig(config, "variableStationName",        variableStationName, Config::DEFAULT,  "station", "loop variable for station names from station list", {"_defineSpecialVar"});
+      readConfig(config, "inputfileStationInfo",       fileNameStationInfo, Config::MUSTSET,  "{groopsDataDir}/gnss/receiverStation/stationInfo/igs/stationInfo.{station}.xml", "platform file, loop variable <variableStationName>", {"_specialVars"});
+      readConfig(config, "inputfileAntennaDefinition", fileNameAntennaDef,  Config::MUSTSET,  "{groopsDataDir}/gnss/receiverStation/antennaDefinition/igs/igs20/antennaDefinition_igs20.dat", "antenna phase centers and variations (ANTEX like)");
       readConfig(config, "observationTimeStart",       timeStartObs,        Config::MUSTSET,  "", "start time for which solution has observations");
       readConfig(config, "observationTimeEnd",         timeEndObs,          Config::MUSTSET,  "", "end time for which solution has observations");
       endSequence(config);

@@ -75,8 +75,8 @@ void GnssSimulateReceiver::run(Config &config, Parallel::CommunicatorPtr comm)
     NoiseGeneratorPtr           noiseClock, noiseObs;
     std::vector<GnssType>       obsTypes;
 
-    readConfig(config, "outputfileGnssReceiver",  fileNameReceiver,     Config::MUSTSET,  "gnssReceiver_{loopTime:%D}.{station}.dat.gz", "variable {station} available, simulated observations");
-    readConfig(config, "outputfileClock",         fileNameClock,        Config::OPTIONAL, "clock_{loopTime:%D}.{station}.dat", "variable {station} available, simulated receiver clock errors");
+    readConfig(config, "outputfileGnssReceiver",  fileNameReceiver,     Config::MUSTSET,  "gnssReceiver_{loopTime:%D}.{station}.dat.gz", "simulated observations, loop variable {station}", {"station"});
+    readConfig(config, "outputfileClock",         fileNameClock,        Config::OPTIONAL, "clock_{loopTime:%D}.{station}.dat", "simulated receiver clock errors, loop variable {station}",  {"station"});
     readConfig(config, "timeSeries",              timeSeries,           Config::MUSTSET,  "",    "defines observation epochs");
     readConfig(config, "timeMargin",              marginSeconds,        Config::DEFAULT,  "0.1", "[seconds] margin to consider two times identical");
     readConfig(config, "transmitter",             transmitterGenerator, Config::MUSTSET,  "",    "constellation of GNSS satellites");

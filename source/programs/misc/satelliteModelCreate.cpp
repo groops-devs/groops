@@ -23,6 +23,9 @@ Concerning the satellite surfaces an external file must be imported which must c
 (reflexion, diffusion and absorption) properties in the visible and IR part. Examplarily, a description of
 the macro model for GRACE can be found under:
 \url{https://podaac-tools.jpl.nasa.gov/drive/files/allData/grace/docs/ProdSpecDoc_v4.6.pdf}
+The standard \reference{dataVariables}{general.parser:dataVariables}
+are available to select the data columns of \configFile{surfaces:inputfile}{matrix}.
+
 Additionally, it is possible to add further information like antennaThrust, solar panel, temporal mass changes and
 massInstrument using the modules option.
 )";
@@ -151,18 +154,18 @@ template<> Bool readConfig(Config &config, const std::string &name, std::vector<
     ExpressionVariablePtr specificHeatCapacityExpr;
 
     readConfig(config, "inputfile",            fileNameIn,               Config::MUSTSET, "",       "each line must contain one surface element");
-    readConfig(config, "type",                 typeExpr,                 Config::MUSTSET, "0",      "0: plate, 1: sphere, 2: cylinder");
-    readConfig(config, "area",                 areaExpr,                 Config::MUSTSET, "data0",  "[m^2]");
-    readConfig(config, "normalX",              normalXExpr,              Config::MUSTSET, "data1",  "");
-    readConfig(config, "normalY",              normalYExpr,              Config::MUSTSET, "data2",  "");
-    readConfig(config, "normalZ",              normalZExpr,              Config::MUSTSET, "data3",  "");
-    readConfig(config, "reflectionVisible",    reflexionVisibleExpr,     Config::MUSTSET, "data4",  "");
-    readConfig(config, "diffusionVisible",     diffusionVisibleExpr,     Config::MUSTSET, "data5",  "");
-    readConfig(config, "absorptionVisible",    absorptionVisibleExpr,    Config::MUSTSET, "data6",  "");
-    readConfig(config, "reflectionInfrared",   reflexionInfraredExpr,    Config::MUSTSET, "data7",  "");
-    readConfig(config, "diffusionInfrared",    diffusionInfraredExpr,    Config::MUSTSET, "data8",  "");
-    readConfig(config, "absorptionInfrared",   absorptionInfraredExpr,   Config::MUSTSET, "data9",  "");
-    readConfig(config, "specificHeatCapacity", specificHeatCapacityExpr, Config::MUSTSET, "data10", "0: no thermal radiation, -1: direct reemission [Ws/K/m^2]");
+    readConfig(config, "type",                 typeExpr,                 Config::MUSTSET, "0",      "0: plate, 1: sphere, 2: cylinder, variables: data...", {"_dataVars"});
+    readConfig(config, "area",                 areaExpr,                 Config::MUSTSET, "data0",  "[m^2] variables: data...", {"_dataVars"});
+    readConfig(config, "normalX",              normalXExpr,              Config::MUSTSET, "data1",  "variables: data...", {"_dataVars"});
+    readConfig(config, "normalY",              normalYExpr,              Config::MUSTSET, "data2",  "variables: data...", {"_dataVars"});
+    readConfig(config, "normalZ",              normalZExpr,              Config::MUSTSET, "data3",  "variables: data...", {"_dataVars"});
+    readConfig(config, "reflectionVisible",    reflexionVisibleExpr,     Config::MUSTSET, "data4",  "variables: data...", {"_dataVars"});
+    readConfig(config, "diffusionVisible",     diffusionVisibleExpr,     Config::MUSTSET, "data5",  "variables: data...", {"_dataVars"});
+    readConfig(config, "absorptionVisible",    absorptionVisibleExpr,    Config::MUSTSET, "data6",  "variables: data...", {"_dataVars"});
+    readConfig(config, "reflectionInfrared",   reflexionInfraredExpr,    Config::MUSTSET, "data7",  "variables: data...", {"_dataVars"});
+    readConfig(config, "diffusionInfrared",    diffusionInfraredExpr,    Config::MUSTSET, "data8",  "variables: data...", {"_dataVars"});
+    readConfig(config, "absorptionInfrared",   absorptionInfraredExpr,   Config::MUSTSET, "data9",  "variables: data...", {"_dataVars"});
+    readConfig(config, "specificHeatCapacity", specificHeatCapacityExpr, Config::MUSTSET, "data10", "0: no thermal radiation, -1: direct reemission [Ws/K/m^2] (variables: data...)", {"_dataVars"});
     endSequence(config);
     if(isCreateSchema(config))
       return TRUE;

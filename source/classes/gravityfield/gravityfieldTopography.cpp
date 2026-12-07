@@ -35,9 +35,9 @@ GravityfieldTopography::GravityfieldTopography(Config &config)
     cosPsiMax = 1e99;
 
     readConfig(config, "inputfileGridRectangular", gridName,        Config::MUSTSET,  "",      "Digital Terrain Model");
-    readConfig(config, "density",                  expressionRho,   Config::DEFAULT,  "2670",  "expression [kg/m**3]");
-    readConfig(config, "radialUpperBound",         expressionUpper, Config::DEFAULT,  "data0", "expression (variables 'height', 'data', 'L', 'B' and, 'area' are taken from the gridded data");
-    readConfig(config, "radialLowerBound",         expressionLower, Config::DEFAULT,  "0",     "expression (variables 'height', 'data', 'L', 'B' and, 'area' are taken from the gridded data");
+    readConfig(config, "density",                  expressionRho,   Config::DEFAULT,  "2670",  "expression [kg/m**3] (variables: gridded data...)", {"_gridVars"});
+    readConfig(config, "radialUpperBound",         expressionUpper, Config::DEFAULT,  "data0", "expression (variables: gridded data...)", {"_gridVars"});
+    readConfig(config, "radialLowerBound",         expressionLower, Config::DEFAULT,  "0",     "expression (variables: gridded data...)", {"_gridVars"});
     readConfig(config, "distanceMin",              cosPsiMin,       Config::DEFAULT,  "0",     "[km] min. influence distance (ignore near zone)");
     readConfig(config, "distancePrism",            cosPsiPrism,     Config::DEFAULT,  "15",    "[km] max. distance for prism formular");
     readConfig(config, "distanceLine",             cosPsiLine,      Config::DEFAULT,  "100",   "[km] max. distance for radial integration");

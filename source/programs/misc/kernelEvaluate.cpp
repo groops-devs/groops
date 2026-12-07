@@ -45,11 +45,11 @@ void KernelEvaluate::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
     Angle     minv, maxv, sampling;
     Double    R, H;
 
-    readConfig(config, "outputfileMatrix", fileNameOut, Config::MUSTSET,  "", "matrix with first column the angle [degree], second the kernel value");
+    readConfig(config, "outputfileMatrix", fileNameOut, Config::MUSTSET,  "", "matrix with first column the angle [deg], second the kernel value");
     readConfig(config, "kernel",           kernel,      Config::MUSTSET,  "", "");
-    readConfig(config, "minAngle",         minv,        Config::DEFAULT,  "-180", "[degree]");
-    readConfig(config, "maxAngle",         maxv,        Config::DEFAULT,  "180",  "[degree]");
-    readConfig(config, "sampling",         sampling,    Config::DEFAULT,  "1",    "[degree]");
+    readConfig(config, "minAngle",         minv,        Config::DEFAULT,  "-180", "[deg]");
+    readConfig(config, "maxAngle",         maxv,        Config::DEFAULT,  "180",  "[deg]");
+    readConfig(config, "sampling",         sampling,    Config::DEFAULT,  "1",    "[deg]");
     readConfig(config, "height",           H,           Config::DEFAULT,  "0",    "evaluate at R+height [m]");
     readConfig(config, "R",                R,           Config::DEFAULT,  STRING_DEFAULT_R,  "reference radius");
     if(isCreateSchema(config)) return;

@@ -55,8 +55,8 @@ void Instrument2Histogram::run(Config &config, Parallel::CommunicatorPtr comm)
     readConfig(config, "inputfileInstrument",  fileNameIn,  Config::MUSTSET,  "",  "");
     readConfig(config, "selectDataField",      selectData,  Config::DEFAULT,  "0", "select channel for histogram computation");
     readConfig(config, "binCount",             binCount,    Config::OPTIONAL, "",  "(default: Freedman-Diaconis' choice, maximum of all channels)");
-    readConfig(config, "lowerBound",           exprMin,     Config::DEFAULT,  "dataMin", "lower bound for bins (default: global minimum, data values outside are ignored)");
-    readConfig(config, "upperBound",           exprMax,     Config::DEFAULT,  "dataMax", "upper bound for bins (default: global maximum, data values outside are ignored)");
+    readConfig(config, "lowerBound",           exprMin,     Config::DEFAULT,  "dataMin", "lower bound for bins , data values outside are ignored), variables: dataMin, dataMax", {"dataMin", "dataMax"});
+    readConfig(config, "upperBound",           exprMax,     Config::DEFAULT,  "dataMax", "upper bound for bins , data values outside are ignored), variables: dataMin, dataMax", {"dataMin", "dataMax"});
     readConfig(config, "relative",             relative,    Config::DEFAULT,  "1", "output relative frequencies");
     readConfig(config, "cumulative",           cumulative,  Config::DEFAULT,  "0", "accumulate frequencies");
     if(isCreateSchema(config)) return;

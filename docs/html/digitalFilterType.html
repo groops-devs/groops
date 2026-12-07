@@ -276,15 +276,16 @@ Cutoff frequencies must be given as normalized frequency $w_n = f/f_{\text{nyq}}
 
 <h2>File</h2><p>
 Read filter coefficients of \eqref{digitalFilterType:arma} from a coefficient file.
-One column might define the index $n$
-of the coefficients $a_n$ and $b_n$ in the other columns.
+One column might define the index $n$ of the coefficients $a_n$ and $b_n$ in the other columns.
+The standard <a class="groops-ref" href="general.parser.html#dataVariables">dataVariables</a>
+are available to select the data columns of <a class="groops-class" href="fileFormat_matrix.html">inputfileMatrix</a>.
 </p>
 <table class="table table-hover">
 <tr class="table-primary"><th>Name</th><th>Type</th><th>Annotation</th></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">inputfileMatrix</div></div></td><td>filename</td><td>matrix with filter coefficients</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">index</div></div></td><td>expression</td><td>index of coefficients (input columns are named data0, data1, ...)</td></tr>
-<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">bn</div></div></td><td>expression</td><td>MA coefficients (moving average) (input columns are named data0, data1, ...)</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">an</div></div></td><td>expression</td><td>AR coefficients (autoregressive) (input columns are named data0, data1, ...)</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">index</div></div></td><td>expression</td><td>index of coefficients (variables: data...)</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">bn</div></div></td><td>expression</td><td>MA coefficients (moving average) (variables: data...)</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">an</div></div></td><td>expression</td><td>AR coefficients (autoregressive) (variables: data...)</td></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">backwardDirection</div></div></td><td>boolean</td><td>apply filter in backward direction</td></tr>
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">inFrequencyDomain</div></div></td><td>boolean</td><td>apply filter in frequency domain</td></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">padType</div></div></td><td>choice</td><td></td></tr>

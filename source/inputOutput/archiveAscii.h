@@ -2,7 +2,7 @@
 /**
 * @file archiveAscii.h
 *
-* @brief Write/read archives in ASCII format.
+* @brief Write/read archives in TEXT format.
 *
 * @author Torsten Mayer-Guerr
 * @date 2009-11-12
@@ -20,7 +20,7 @@
 
 /***** CLASS ***********************************/
 
-/** @brief Write archive files in ASCII format. */
+/** @brief Write archive files in TEXT format. */
 class OutArchiveAscii : public OutArchive
 {
 public:
@@ -31,7 +31,7 @@ public:
   OutArchiveAscii(const OutArchiveAscii &) = delete;
   OutArchiveAscii &operator=(const OutArchiveAscii &) = delete;
 
-  ArchiveType archiveType() const override {return ASCII;}
+  ArchiveType archiveType() const override {return TEXT;}
 
 protected:
   void endLine() override;
@@ -60,7 +60,7 @@ private:
 
 /***** CLASS ***********************************/
 
-/** @brief Read archive files in ASCII format. */
+/** @brief Read archive files in TEXT format. */
 class InArchiveAscii : public InArchive
 {
   std::istream &stream;
@@ -74,7 +74,7 @@ public:
   InArchiveAscii(std::istream &_stream);
  ~InArchiveAscii() {}
 
-  ArchiveType archiveType() const override {return ASCII;}
+  ArchiveType archiveType() const override {return TEXT;}
   std::string type()        const override {return typeStr;}
   UInt        version()     const override {return _version;}
 

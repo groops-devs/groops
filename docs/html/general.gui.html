@@ -79,21 +79,18 @@
     <main class="container px-0 pt-2 top-buffer">
         <div id="content" class="container">
             <h1 id="general.gui">Graphical User Interface (GUI)</h1><p></p><p>The graphical user interface program <code>groopsGui</code> enables the convenient creation of GROOPS config files.
-It uses the <a href="https://qt.io">Qt5 framework</a> for cross-platform support.</p><p><figure><img class="figure" style="width:100%;" src="../figures/gui_overview.png" alt="gui_overview"><figcaption class="center">Figure: Overview of the GUI (components mentioned below marked in red)</figcaption></figure></p><p><h2>Settings and first-time setup</h2><p></p><p>The GUI depends on an XSD schema file containing the complete formal (computer readable) description of a GROOPS config file.
+It uses the <a href="https://qt.io">Qt framework</a> for cross-platform support.</p><p><figure><img class="figure" style="width:100%;" src="../figures/gui_overview.png" alt="gui_overview"><figcaption class="center">Figure: Overview of the GUI (components mentioned below marked in red)</figcaption></figure></p><p><h2>Settings and first-time setup</h2><p></p><p>The GUI depends on an XSD schema file containing the complete formal (computer readable) description of a GROOPS config file.
 This schema file can be created with the command:
 <pre>
   groops --xsd &lt;groopsDir>/groops.xsd
 </pre>
-At least one schema file has to be set via
-the menu <code>Settings - Default Paths and Files</code>. Setting more than one schema files enables the <em>schema selector</em> in the toolbar.
-The selected schema will be used when (re-)opening or creating a config file.
-This feature is useful when working with different versions of GROOPS at the same time.</p><p>It is possible to set a <em>template file</em> via the menu <code>Settings - Default Paths and Files</code>. This can be any GROOPS config file.
+The schema file has to be set via the menu <code>Settings - Default Paths and Files</code>.</p><p>It is possible to set a <em>template file</em> via the menu <code>Settings - Default Paths and Files</code>. This can be any GROOPS config file.
 Whenever a new config file is created via the GUI, all global elements and programs defined in the template file are automatically created in the new config file.
-It is highly recommended to create a template file containing at least the global element <code>groopsDataDir</code> of type <code>filename</code>.
+It is highly recommended to create a template file containing at least the global element <strong class="groops-config-variable">groopsDataDir</strong> of type <code>filename</code>.
 This element is used as a <a class="groops-ref" href="general.parser.html">variable</a> in most default file paths throughout many GROOPS programs.
 Thus, setting the path to the base directory containing all GROOPS data once in the template file, for example as
-<strong class="groops-config-element">groopsDataDir</strong>=<code>/home/&lt;user>/groops/data</code>, is the most convenient way to handle default paths in GROOPS.
-The template file can also contain other often-used global elements, for example <code>tmpDir</code> or  <code>timeStart</code> and  <code>timeEnd</code>.</p><p>A <em>working directory</em> can be set via <code>Settings - Default Paths and Files</code>.
+<strong class="groops-config-variable">groopsDataDir</strong>=<code>/home/&lt;user>/groops/data</code>, is the most convenient way to handle default paths in GROOPS.
+The template file can also contain other often-used global elements, for example <strong class="groops-config-variable">tmpDir</strong> or <strong class="groops-config-variable">timeStart</strong> and <strong class="groops-config-variable">timeEnd</strong>.</p><p>A <em>working directory</em> can be set via <code>Settings - Default Paths and Files</code>.
 This directory is used as the default directory in the save dialog of new config files.</p><p>The GUI offers the option to open the GROOPS documentation for a selected program. To use this feature,
 the GROOPS documentation must be generated (if not already present) with the command:
 <pre>
@@ -122,8 +119,7 @@ Linux (GNOME), MPI with 4 processes: <code>gnome-terminal --working-directory=%w
 </p><p><h2>Basic features</h2><p></p><p>Most basic features used to manipulate a config element are accessible via the context menu,
 for example attributing <a class="groops-ref" href="general.loopsAndConditions.html">loops and conditions</a> or setting an element global.
 Global elements automatically appear in the dropdown value list of config elements of the same type.
-Selecting a global element from the dropdown list as a value links this config element to the global element.
-In case the global element is removed, all linked elements' values are replaced by the value of the deleted global element.</p><p>The sidebar features three widgets:
+Selecting a global element from the dropdown list as a value links this config element to the global element.</p><p>The sidebar features three widgets:
 <ul>
 
 	<li><code>Open Files</code>: An overview of all open config files (select to change current tree)
@@ -134,7 +130,7 @@ In case the global element is removed, all linked elements' values are replaced 
 </li></ul>
 </p><p>In case the names of programs or config elements change over time, the GUI offers a rename feature to update outdated config files.
 The changes must be documented in the schema using GROOPS' rename feature. Affected elements will be marked with an icon and
-the context menu item <code>Update name</code> will be available to change the element to the new name defined in the schema.</p><p><h2>Additional keyboard shortcuts</h2><p></p><p><ul>
+can be changed to the new name defined in the schema.</p><p><h2>Additional keyboard shortcuts</h2><p></p><p><ul>
 
 	<li>Tree navigation:
 	<ul>

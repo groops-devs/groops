@@ -63,11 +63,11 @@ inline LoopMatrix::LoopMatrix(Config &config)
 
     readConfig(config, "inputfile",          fileName,  Config::MUSTSET,  "",                 "");
     readConfig(config, "transpose",          transpose, Config::DEFAULT,  "0",                "effectively loop over columns");
-    readConfig(config, "startRow",           startRow,  Config::DEFAULT,  "0",                "start at this row (variable: rows)");
-    readConfig(config, "countRows",          countRows, Config::DEFAULT,  "rows",             "use this many rows (variable: rows)");
-    readConfig(config, "variableLoop",       variables, Config::MUSTSET,  "loopNumber=data0", "define a variable by name = expression (input columns are named data0, data1, ...)");
-    readConfig(config, "variableLoopIndex",  nameIndex, Config::OPTIONAL, "",                 "variable with index of current iteration (starts with zero)");
-    readConfig(config, "variableLoopCount",  nameCount, Config::OPTIONAL, "",                 "variable with total number of iterations");
+    readConfig(config, "startRow",           startRow,  Config::DEFAULT,  "0",                "start at this row (variable: rows)",  {"rows"});
+    readConfig(config, "countRows",          countRows, Config::DEFAULT,  "rows",             "use this many rows (variable: rows)", {"rows"});
+    readConfig(config, "variableLoop",       variables, Config::MUSTSET,  "loopNumber=data0", "define a variable by name = expression (variables: data...)", {"_defineLoopVar", "_dataVars"});
+    readConfig(config, "variableLoopIndex",  nameIndex, Config::OPTIONAL, "",                 "variable with index of current iteration (starts with zero)", {"_defineLoopVar"});
+    readConfig(config, "variableLoopCount",  nameCount, Config::OPTIONAL, "",                 "variable with total number of iterations", {"_defineLoopVar"});
     readConfigCondition(config);
     if(isCreateSchema(config)) return;
 

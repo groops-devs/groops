@@ -56,7 +56,7 @@ inline NoiseGeneratorExpressionPSD::NoiseGeneratorExpressionPSD(Config &config)
   try
   {
     readConfig(config, "noise",    noisePtr,   Config::MUSTSET, "",  "Basis noise");
-    readConfig(config, "psd",      expression, Config::MUSTSET, "1", "one sided PSD (variable: freq [Hz]) [unit^2/Hz]");
+    readConfig(config, "psd",      expression, Config::MUSTSET, "1", "one sided PSD (variable: freq [Hz]) [unit^2/Hz]", {"freq"});
     readConfig(config, "sampling", sampling,   Config::MUSTSET, "1", "to determine frequency [seconds]");
     if(isCreateSchema(config)) return;
   }

@@ -79,8 +79,8 @@ void Instrument2RmsPlotGrid::run(Config &config, Parallel::CommunicatorPtr /*com
 
     readConfig(config, "outputfileRmsPlotGrid",        fileNameOutRmsPlotGrid,    Config::OPTIONAL, "",     "columns: mjd, id, rms");
     readConfig(config, "outputfileHelmertTimeSeries",  fileNameHelmertTimeSeries, Config::OPTIONAL, "",     "columns: mjd, tx, ty, tz, scale, rx, ry, rz");
-    readConfig(config, "inputfileInstrument",          fileNameInInstrument,      Config::MUSTSET,  "",     "one file per satellite/station");
-    readConfig(config, "inputfileInstrumentReference", fileNameInInstrumentRef,   Config::MUSTSET,  "",     "one file per satellite/station, same order as above");
+    readConfig(config, "inputfileInstrument",          fileNameInInstrument,      Config::MUSTSET,  "",     "one file per satellite/station, variables: {index}, {loopTime}, {loopTimeStart}, {loopTimeEnd}", {"index", "loopTime", "loopTimeStart", "loopTimeEnd"});
+    readConfig(config, "inputfileInstrumentReference", fileNameInInstrumentRef,   Config::MUSTSET,  "",     "one file per satellite/station, same order as above, variables: {index}, {loopTime}, {loopTimeStart}, {loopTimeEnd}", {"index", "loopTime", "loopTimeStart", "loopTimeEnd"});
     readConfig(config, "timeIntervals",                timesIntervalPtr,          Config::DEFAULT,  "",     "for {loopTime} variable in inputfile");
     readConfig(config, "factor",                       factor,                    Config::DEFAULT,  "1",    "e.g. sqrt(3) for 3D RMS");
     readConfig(config, "estimateShift",                estimateShift,             Config::DEFAULT,  "1",    "coordinate center every epoch");

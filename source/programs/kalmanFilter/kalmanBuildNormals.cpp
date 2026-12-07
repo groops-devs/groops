@@ -98,7 +98,7 @@ void KalmanBuildNormals::run(Config &config, Parallel::CommunicatorPtr comm)
     renameDeprecatedConfig(config, "inputfileNormalequation", "inputfileNormalEquation", date2time(2020, 6, 3));
     renameDeprecatedConfig(config, "arcList",                 "inputfileArcList",        date2time(2020, 7, 7));
 
-    readConfig(config, "outputfileNormalEquation",      fileNameNormals,     Config::MUSTSET,  "normals/normals_{loopTime:%D}.dat", "outputfile for normal equations");
+    readConfig(config, "outputfileNormalEquation",      fileNameNormals,     Config::MUSTSET,  "normals/normals_{loopTime:%D}.dat", "loop variables: {index}, {loopTime}, {loopTimeStart}, {loopTimeEnd}", {"index", "loopTime", "loopTimeStart", "loopTimeEnd"});
     readConfig(config, "observation",                   observation,         Config::MUSTSET,  "", "");
     readConfig(config, "inputfileArcList",              fileNameArcList,     Config::MUSTSET,  "",  "list to correspond points of time to arc numbers");
     readConfig(config, "eliminateNonGravityParameters", eliminatePararmeter, Config::DEFAULT,  "1", "eliminate additional parameters from normals, 0: all parameter are saved");

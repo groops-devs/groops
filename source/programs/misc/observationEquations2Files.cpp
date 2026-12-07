@@ -49,10 +49,10 @@ void ObservationEquations2Files::run(Config &config, Parallel::CommunicatorPtr c
     std::string    nameArc;
     ObservationPtr observation;
 
-    readConfig(config, "outputfileObservationVector", fileNameL,    Config::OPTIONAL, "l_{arc:%03i}.dat",   "one file for each arc");
-    readConfig(config, "outputfileDesignMatrix",      fileNameA,    Config::OPTIONAL, "A_{arc:%03i}.dat",   "one file for each arc, without arc related parameters");
-    readConfig(config, "outputfileDesignMatrixArc",   fileNameB,    Config::OPTIONAL, "",                   "one file for each arc, arc related parameters");
-    readConfig(config, "variableArc",                 nameArc,      Config::OPTIONAL, "arc",                "variable with arc number");
+    readConfig(config, "outputfileObservationVector", fileNameL,    Config::OPTIONAL, "l_{arc:%03i}.dat",   "one file for each arc, variable <variableArc>", {"_specialVars"});
+    readConfig(config, "outputfileDesignMatrix",      fileNameA,    Config::OPTIONAL, "A_{arc:%03i}.dat",   "one file for each arc (without arc related parameters), variable <variableArc>", {"_specialVars"});
+    readConfig(config, "outputfileDesignMatrixArc",   fileNameB,    Config::OPTIONAL, "",                   "one file for each arc (arc related parameters), variable <variableArc>", {"_specialVars"});
+    readConfig(config, "variableArc",                 nameArc,      Config::OPTIONAL, "arc",                "variable with arc number", {"_defineSpecialVar"});
     readConfig(config, "outputfileParameterNames",    fileNamePara, Config::OPTIONAL, "parameterNames.txt", "without arc related parameters");
     readConfig(config, "observation",                 observation,  Config::MUSTSET,  "", "");
     if(isCreateSchema(config)) return;

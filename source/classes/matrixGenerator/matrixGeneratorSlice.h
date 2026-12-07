@@ -51,10 +51,10 @@ inline MatrixGeneratorSlice::MatrixGeneratorSlice(Config &config)
   try
   {
     readConfig(config, "matrix",      matrix,   Config::MUSTSET,  "",  "");
-    readConfig(config, "startRow",    exprRow,  Config::DEFAULT,  "0", "start row of matrix (variables: rowsBefore, columnsBefore, rows, columns)");
-    readConfig(config, "startColumn", exprCol,  Config::DEFAULT,  "0", "start column of matrix (variables: rowsBefore, columnsBefore, rows, columns)");
-    readConfig(config, "rows",        exprRows, Config::DEFAULT,  "0", "0: until end (variables: rowsBefore, columnsBefore, rows, columns)");
-    readConfig(config, "columns",     exprCols, Config::DEFAULT,  "0", "0: until end (variables: rowsBefore, columnsBefore, rows, columns)");
+    readConfig(config, "startRow",    exprRow,  Config::DEFAULT,  "0", "start row of matrix (variables: rowsBefore, columnsBefore, rows, columns)",    {"rows", "columns", "rowsBefore", "columnsBefore"});
+    readConfig(config, "startColumn", exprCol,  Config::DEFAULT,  "0", "start column of matrix (variables: rowsBefore, columnsBefore, rows, columns)", {"rows", "columns", "rowsBefore", "columnsBefore"});
+    readConfig(config, "rows",        exprRows, Config::DEFAULT,  "0", "0: until end (variables: rowsBefore, columnsBefore, rows, columns)",           {"rows", "columns", "rowsBefore", "columnsBefore"});
+    readConfig(config, "columns",     exprCols, Config::DEFAULT,  "0", "0: until end (variables: rowsBefore, columnsBefore, rows, columns)",           {"rows", "columns", "rowsBefore", "columnsBefore"});
     if(isCreateSchema(config)) return;
   }
   catch(std::exception &e)

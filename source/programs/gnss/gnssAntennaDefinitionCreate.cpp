@@ -60,10 +60,10 @@ static Bool readConfig(Config &config, const std::string &name, GnssAntennaPatte
     readConfig(config, "offsetX",      var.offset.x(), Config::DEFAULT,  "0",  "[m] antenna center offset");
     readConfig(config, "offsetY",      var.offset.y(), Config::DEFAULT,  "0",  "[m] antenna center offset");
     readConfig(config, "offsetZ",      var.offset.z(), Config::DEFAULT,  "0",  "[m] antenna center offset");
-    readConfig(config, "deltaAzimuth", dAzimuth,       Config::MUSTSET,  "5",  "[degree] step size");
-    readConfig(config, "deltaZenith",  var.dZenit,     Config::MUSTSET,  "5",  "[degree] step size");
-    readConfig(config, "maxZenith",    maxZenith,      Config::DEFAULT,  "90", "[degree]");
-    readConfig(config, "values",       valueExpr,      Config::OPTIONAL, "0",  "[m] expression (zenith, azimuth: variables)");
+    readConfig(config, "deltaAzimuth", dAzimuth,       Config::MUSTSET,  "5",  "[deg] step size");
+    readConfig(config, "deltaZenith",  var.dZenit,     Config::MUSTSET,  "5",  "[deg] step size");
+    readConfig(config, "maxZenith",    maxZenith,      Config::DEFAULT,  "90", "[deg]");
+    readConfig(config, "values",       valueExpr,      Config::OPTIONAL, "0",  "[m] expression, variables: zenith, azimuth", {"zenith", "azimuth"});
     endSequence(config);
     if(isCreateSchema(config))
       return TRUE;
@@ -285,9 +285,9 @@ public:
       Angle maxZenith(NAN_EXPR);
 
       readConfig(config, "antenna",      antennaLists, Config::MUSTSET,   "", "");
-      readConfig(config, "deltaAzimuth", dAzimuth,     Config::OPTIONAL, "", "[degree] step size, empty: no change");
-      readConfig(config, "deltaZenith",  dZenith,      Config::OPTIONAL, "", "[degree] step size, empty: no change");
-      readConfig(config, "maxZenith",    maxZenith,    Config::OPTIONAL, "", "[degree], empty: no change");
+      readConfig(config, "deltaAzimuth", dAzimuth,     Config::OPTIONAL, "", "[deg] step size, empty: no change");
+      readConfig(config, "deltaZenith",  dZenith,      Config::OPTIONAL, "", "[deg] step size, empty: no change");
+      readConfig(config, "maxZenith",    maxZenith,    Config::OPTIONAL, "", "[deg], empty: no change");
       if(isCreateSchema(config)) return;
 
       for(auto &antennaList : antennaLists)
@@ -524,9 +524,9 @@ public:
       readConfig(config, "patternTypes", types,        Config::OPTIONAL, "",  "only matching patterns, default: all");
       readConfig(config, "removeMean",   removeMean,   Config::MUSTSET, "1",  "");
       readConfig(config, "removeOffset", removeOffset, Config::MUSTSET, "1",  "");
-      readConfig(config, "deltaAzimuth", dAzimuth,     Config::DEFAULT, "1",  "[degree] sampling of pattern to estimate center/constant");
-      readConfig(config, "deltaZenith",  dZenith,      Config::DEFAULT, "1",  "[degree] sampling of pattern to estimate center/constant");
-      readConfig(config, "maxZenith",    maxZenith,    Config::DEFAULT, "90", "[degree] sampling of pattern to estimate center/constant");
+      readConfig(config, "deltaAzimuth", dAzimuth,     Config::DEFAULT, "1",  "[deg] sampling of pattern to estimate center/constant");
+      readConfig(config, "deltaZenith",  dZenith,      Config::DEFAULT, "1",  "[deg] sampling of pattern to estimate center/constant");
+      readConfig(config, "maxZenith",    maxZenith,    Config::DEFAULT, "90", "[deg] sampling of pattern to estimate center/constant");
       if(isCreateSchema(config)) return;
 
       const UInt rows = static_cast<UInt>(std::round(2*PI/dAzimuth));

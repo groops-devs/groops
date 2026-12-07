@@ -279,7 +279,7 @@ potentialCoefficients before.
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfilePotentialCoefficients & \hfuzz=500pt filename & \hfuzz=500pt \\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfilePotentialCoefficients & \hfuzz=500pt filename & \hfuzz=500pt loop variables: \$<\$nameName\$>\$, \$<\$nameDoodson\$>\$, \$<\$nameCosSin\$>\$, \$<\$nameIndex\$>\$, \$<\$nameCount\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopName & \hfuzz=500pt string & \hfuzz=500pt variable with darwins's name of each constituent\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopDoodson & \hfuzz=500pt string & \hfuzz=500pt variable with doodson code of each constituent\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopCosSin & \hfuzz=500pt string & \hfuzz=500pt variable with 'cos' or 'sin' of each constituent\\
@@ -574,9 +574,9 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~antennaName & \hfuzz=500pt string & \hfuzz=500pt apply constraints to all machting antennas\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~antennaSerial & \hfuzz=500pt string & \hfuzz=500pt apply constraints to all machting antennas\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~antennaRadome & \hfuzz=500pt string & \hfuzz=500pt apply constraints to all machting antennas\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~deltaAzimuth & \hfuzz=500pt angle & \hfuzz=500pt [degree] sampling of pattern to estimate center/constant\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~deltaZenith & \hfuzz=500pt angle & \hfuzz=500pt [degree] sampling of pattern to estimate center/constant\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~maxZenith & \hfuzz=500pt angle & \hfuzz=500pt [degree] sampling of pattern to estimate center/constant\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~deltaAzimuth & \hfuzz=500pt angle & \hfuzz=500pt [deg] sampling of pattern to estimate center/constant\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~deltaZenith & \hfuzz=500pt angle & \hfuzz=500pt [deg] sampling of pattern to estimate center/constant\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~maxZenith & \hfuzz=500pt angle & \hfuzz=500pt [deg] sampling of pattern to estimate center/constant\\
 \hline
 \end{tabularx}
 
@@ -809,7 +809,7 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileClock & \hfuzz=500pt filename & \hfuzz=500pt clock instrument file\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileReferenceClock & \hfuzz=500pt filename & \hfuzz=500pt reference clock instrument file\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~inputfileSignalBias & \hfuzz=500pt filename & \hfuzz=500pt (GLONASS only) signal bias file\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileTransmitterInfo & \hfuzz=500pt filename & \hfuzz=500pt transmitter platform file\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileTransmitterInfo & \hfuzz=500pt filename & \hfuzz=500pt platform file\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~receiver & \hfuzz=500pt sequence & \hfuzz=500pt one element per station\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~outputfileSignalBias & \hfuzz=500pt filename & \hfuzz=500pt aligned signal bias file\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileSignalBias & \hfuzz=500pt filename & \hfuzz=500pt signal bias file\\
@@ -858,8 +858,8 @@ See also \program{GnssAntex2AntennaDefinition}.
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileTransmitterInfo & \hfuzz=500pt filename & \hfuzz=500pt templated for PRN list (variableNamePrn)\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileTransmitterInfo & \hfuzz=500pt filename & \hfuzz=500pt templated for PRN list (variableNamePrn)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileTransmitterInfo & \hfuzz=500pt filename & \hfuzz=500pt loop variable \$<\$variableNamePrn\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileTransmitterInfo & \hfuzz=500pt filename & \hfuzz=500pt loop variable \$<\$variableNamePrn\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfilePrn2FrequencyNumber & \hfuzz=500pt filename & \hfuzz=500pt matrix with columns: GLONASS PRN, SVN, mjdStart, mjdEnd, frequencyNumber\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~prn & \hfuzz=500pt string & \hfuzz=500pt PRN (e.g. R01) for transmitter info files\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableNamePrn & \hfuzz=500pt string & \hfuzz=500pt variable name for PRN in transmitter info files\\
@@ -1068,7 +1068,7 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileAntennaMean & \hfuzz=500pt filename & \hfuzz=500pt weighted mean of the residuals\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileAntennaRedundancy & \hfuzz=500pt filename & \hfuzz=500pt redundancy of adjustment\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileAccuracyDefinition & \hfuzz=500pt filename & \hfuzz=500pt apriori accuracies\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileTransmitterInfo & \hfuzz=500pt filename & \hfuzz=500pt variable \{prn\} available, to assign residuals to antennas\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileTransmitterInfo & \hfuzz=500pt filename & \hfuzz=500pt platform file to assign residuals to antennas, variable: \{prn\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~minRedundancy & \hfuzz=500pt double & \hfuzz=500pt min. redundancy of residuals to estimate sigma\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~huber & \hfuzz=500pt double & \hfuzz=500pt residuals \$>\$ huber*sigma0 have been downweighted\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~huberPower & \hfuzz=500pt double & \hfuzz=500pt residuals \$>\$ huber: sigma=(e/huber)\textasciicircum{}huberPower*sigma0\\
@@ -1090,7 +1090,7 @@ The resulting \configFile{outputfileMatrix}{matrix} contains a vector with an en
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileMatrix & \hfuzz=500pt filename & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileTypes & \hfuzz=500pt filename & \hfuzz=500pt ASCII list of types\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileTypes & \hfuzz=500pt filename & \hfuzz=500pt string list of types\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileSignalBias & \hfuzz=500pt filename & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~types & \hfuzz=500pt \hyperref[gnssType]{gnssType} & \hfuzz=500pt if not set, all types in the file are used\\
 \hline
@@ -1125,8 +1125,8 @@ If the program is run on multiple processes the \configClass{receiver}{gnssRecei
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileGnssReceiver & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available, simulated observations\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileClock & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available, simulated receiver clock errors\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileGnssReceiver & \hfuzz=500pt filename & \hfuzz=500pt simulated observations, loop variable \{station\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileClock & \hfuzz=500pt filename & \hfuzz=500pt simulated receiver clock errors, loop variable \{station\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~timeSeries & \hfuzz=500pt \hyperref[timeSeriesType]{timeSeries} & \hfuzz=500pt defines observation epochs\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~timeMargin & \hfuzz=500pt double & \hfuzz=500pt [seconds] margin to consider two times identical\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~transmitter & \hfuzz=500pt \hyperref[gnssTransmitterGeneratorType]{gnssTransmitterGenerator} & \hfuzz=500pt constellation of GNSS satellites\\
@@ -2422,7 +2422,7 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileGriddedData & \hfuzz=500pt filename & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~R & \hfuzz=500pt double & \hfuzz=500pt reference radius for ellipsoidal coordinates on output\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inverseFlattening & \hfuzz=500pt double & \hfuzz=500pt reference flattening for ellipsoidal coordinates on output, 0: spherical coordinates\\
-\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~outColumn & \hfuzz=500pt expression & \hfuzz=500pt expression (variables: longitude, latitude, height, area, data0, data1, ...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~outColumn & \hfuzz=500pt expression & \hfuzz=500pt expression (variables: gridded data...)\\
 \hline
 \end{tabularx}
 
@@ -2462,8 +2462,8 @@ Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~outputfilePotentialCoefficients & \hfuzz=500pt filename & \hfuzz=500pt one file for each value expression\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileGriddedData & \hfuzz=500pt filename & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~value & \hfuzz=500pt expression & \hfuzz=500pt expression to compute values (input columns are named data0, data1, ...)\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~weight & \hfuzz=500pt expression & \hfuzz=500pt expression to compute values (input columns are named data0, data1, ...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~value & \hfuzz=500pt expression & \hfuzz=500pt expression (variables: gridded data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~weight & \hfuzz=500pt expression & \hfuzz=500pt expression (variables: gridded data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~kernel & \hfuzz=500pt \hyperref[kernelType]{kernel} & \hfuzz=500pt data type of input values\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~minDegree & \hfuzz=500pt uint & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~maxDegree & \hfuzz=500pt uint & \hfuzz=500pt \\
@@ -2574,19 +2574,19 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~inputfileGriddedData & \hfuzz=500pt filename & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~constant & \hfuzz=500pt expression & \hfuzz=500pt define a constant by name=value\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~parameter & \hfuzz=500pt expression & \hfuzz=500pt define a parameter by name[=value]\\
-\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~leastSquares & \hfuzz=500pt expression & \hfuzz=500pt try to minimize the expression by adjustment of the parameters\\
-\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~removalCriteria & \hfuzz=500pt expression & \hfuzz=500pt points are removed if one criterion evaluates true. data0 is the first data field.\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~longitude & \hfuzz=500pt expression & \hfuzz=500pt expression\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~latitude & \hfuzz=500pt expression & \hfuzz=500pt expression\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~height & \hfuzz=500pt expression & \hfuzz=500pt expression\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~area & \hfuzz=500pt expression & \hfuzz=500pt expression: e.g. deltaL * 2.0 * sin(deltaB/2.0) * cos(latitude/rho)\\
-\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~value & \hfuzz=500pt expression & \hfuzz=500pt expression to compute values (input columns are named data0, data1, ...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~leastSquares & \hfuzz=500pt expression & \hfuzz=500pt try to minimize the expression by adjustment of the parameters (variables: gridded data..., \$<\$constant\$>\$, \$<\$parameter\$>\$)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~removalCriteria & \hfuzz=500pt expression & \hfuzz=500pt points are removed if one criterion evaluates true (variables: gridded data..., \$<\$constant\$>\$, \$<\$parameter\$>\$)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~longitude & \hfuzz=500pt expression & \hfuzz=500pt expression (variables: gridded data..., \$<\$constant\$>\$, \$<\$parameter\$>\$)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~latitude & \hfuzz=500pt expression & \hfuzz=500pt expression (variables: gridded data..., \$<\$constant\$>\$, \$<\$parameter\$>\$)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~height & \hfuzz=500pt expression & \hfuzz=500pt expression (variables: gridded data..., \$<\$constant\$>\$, \$<\$parameter\$>\$)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~area & \hfuzz=500pt expression & \hfuzz=500pt expression: e.g. deltaL * 2.0 * sin(deltaB/2.0) * cos(latitude/rho) (variables: gridded data..., \$<\$constant\$>\$, \$<\$parameter\$>\$)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~value & \hfuzz=500pt expression & \hfuzz=500pt expression (variables: gridded data..., \$<\$constant\$>\$, \$<\$parameter\$>\$)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~computeArea & \hfuzz=500pt boolean & \hfuzz=500pt automatically area computation of rectangular grids (overwrite area)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~R & \hfuzz=500pt double & \hfuzz=500pt reference radius for ellipsoidal coordinates\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inverseFlattening & \hfuzz=500pt double & \hfuzz=500pt reference flattening for ellipsoidal coordinates\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~statistics & \hfuzz=500pt sequence & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~outputfile & \hfuzz=500pt filename & \hfuzz=500pt matrix with one row, columns are user defined\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset-unbounded.pdf}~outColumn & \hfuzz=500pt expression & \hfuzz=500pt expression to compute statistics columns, data* are the outputColumns\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset-unbounded.pdf}~outColumn & \hfuzz=500pt expression & \hfuzz=500pt expression to compute statistics columns (variables: gridded data... of outputColumns, \$<\$constant\$>\$, \$<\$parameter\$>\$)\\
 \hline
 \end{tabularx}
 
@@ -2638,7 +2638,7 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~grid & \hfuzz=500pt \hyperref[gridType]{grid} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~R & \hfuzz=500pt double & \hfuzz=500pt reference radius for ellipsoidal coordinates on output\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inverseFlattening & \hfuzz=500pt double & \hfuzz=500pt reference flattening for ellipsoidal coordinates on output, 0: spherical coordinates\\
-\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~value & \hfuzz=500pt expression & \hfuzz=500pt expression (variables as 'longitude', 'height', 'area' are taken from the gridded data)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~value & \hfuzz=500pt expression & \hfuzz=500pt expression (variables: gridded data...)\\
 \hline
 \end{tabularx}
 
@@ -2720,7 +2720,7 @@ See also \program{GriddedData2GriddedDataTimeSeries}.
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfilesGriddedData & \hfuzz=500pt filename & \hfuzz=500pt for each epoch\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfilesGriddedData & \hfuzz=500pt filename & \hfuzz=500pt for each epoch, variables: \$<\$variableLoopTime\$>\$, \$<\$variableLoopIndex\$>\$, \$<\$variableLoopCount\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopTime & \hfuzz=500pt string & \hfuzz=500pt variable with time of each epoch\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopIndex & \hfuzz=500pt string & \hfuzz=500pt variable with index of current epoch (starts with zero)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopCount & \hfuzz=500pt string & \hfuzz=500pt variable with total number of epochs\\
@@ -2751,14 +2751,14 @@ See also \program{GriddedData2PotentialCoefficients}.
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~outputfilesPotentialCoefficients & \hfuzz=500pt filename & \hfuzz=500pt for each epoch\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~outputfilesPotentialCoefficients & \hfuzz=500pt filename & \hfuzz=500pt for each epoch, variables: \$<\$variableLoopTime\$>\$, \$<\$variableLoopIndex\$>\$, \$<\$variableLoopCount\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopTime & \hfuzz=500pt string & \hfuzz=500pt variable with time of each epoch\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopIndex & \hfuzz=500pt string & \hfuzz=500pt variable with index of current epoch (starts with zero)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopCount & \hfuzz=500pt string & \hfuzz=500pt variable with total number of epochs\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileGriddedDataTimeSeries & \hfuzz=500pt filename & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~timeSeries & \hfuzz=500pt \hyperref[timeSeriesType]{timeSeries} & \hfuzz=500pt otherwise times from inputfile are used\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~value & \hfuzz=500pt expression & \hfuzz=500pt expression (variables: longitude, latitude, height, area, data0, data1, ...)\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~weight & \hfuzz=500pt expression & \hfuzz=500pt expression to compute values (input columns are named data0, data1, ...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~value & \hfuzz=500pt expression & \hfuzz=500pt expression  (variables: gridded data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~weight & \hfuzz=500pt expression & \hfuzz=500pt expression  (variables: gridded data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~kernel & \hfuzz=500pt \hyperref[kernelType]{kernel} & \hfuzz=500pt kernel in which the grid values are given\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~minDegree & \hfuzz=500pt uint & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~maxDegree & \hfuzz=500pt uint & \hfuzz=500pt \\
@@ -2776,13 +2776,14 @@ Estimate interior and exterior potential coefficients for atmosphere above digit
 Coefficients for interior $(1/r)^{n+1}$ and exterior ($r^n$) are computed.
 The density of the atmosphere is assumed to be (Sjöberg, 1998)
 \begin{equation}
-\rho_0\left(\frac{R}{R+h}\right)^\nu,
+  \rho_0\left(\frac{R}{R+h}\right)^\nu,
 \end{equation}
 where $R$ is the radial distance of the ellipsoid at each point, $h$ the radial height above the ellipsoid,
 $\rho_0$ is \config{densitySeaLevel} and \config{nu} $\nu$ is a constant factor. The density is integrated
 from \config{radialLowerBound} and \config{upperAtmosphericBoundary} above the ellipsoid.
 The \config{radialLowerBound} is typically the topography and can be computed as expression at every point
-from \configFile{inputfileGriddedData}{griddedData}.
+from \configFile{inputfileGriddedData}{griddedData}. The standard variables for grids
+are available, see~\reference{dataVariables}{general.parser:dataVariables}.
 
 
 \keepXColumns
@@ -2795,7 +2796,7 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileGriddedData & \hfuzz=500pt filename & \hfuzz=500pt Digital Terrain Model\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~densitySeaLevel & \hfuzz=500pt double & \hfuzz=500pt [kg/m**3]\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~ny & \hfuzz=500pt double & \hfuzz=500pt Constant for Atmosphere\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~radialLowerBound & \hfuzz=500pt expression & \hfuzz=500pt expression (variables 'L', 'B', 'height', 'data', and 'area' are taken from the gridded data\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~radialLowerBound & \hfuzz=500pt expression & \hfuzz=500pt expression (variables: gridded data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~upperAtmosphericBoundary & \hfuzz=500pt double & \hfuzz=500pt constant upper bound [m]\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~factor & \hfuzz=500pt double & \hfuzz=500pt the result is multiplied by this factor, set -1 to subtract the field\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~minDegree & \hfuzz=500pt uint & \hfuzz=500pt \\
@@ -2811,6 +2812,12 @@ This program is \reference{parallelized}{general.parallelization}.
 \subsection{GriddedTopography2PotentialCoefficients}\label{GriddedTopography2PotentialCoefficients}
 Estimate potential coefficients from digital terrain models.
 Coefficients for interior $(1/r)^{n+1}$ and exterior ($r^n$) are computed.
+For each grid point in \configFile{inputfileGriddedData}{griddedData} a tesseroid with
+\config{density} is assumed. The horizontal extension is computed from the grid spacing
+and the vertical extension is given by \config{radialLowerBound}
+and \config{radialUpperBound} above ellipsoid. All values are expressions and computed
+for each point with given data in the grid file. The standard variables for grids
+are available, see~\reference{dataVariables}{general.parser:dataVariables}.
 
 
 \keepXColumns
@@ -2821,9 +2828,9 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfilePotentialCoefficients & \hfuzz=500pt filename & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfilePotentialCoefficientsInterior & \hfuzz=500pt filename & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileGriddedData & \hfuzz=500pt filename & \hfuzz=500pt Digital Terrain Model\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~density & \hfuzz=500pt expression & \hfuzz=500pt expression [kg/m\textasciicircum{}3]\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~radialUpperBound & \hfuzz=500pt expression & \hfuzz=500pt expression (variables 'L', 'B', 'height', 'data', and 'area' are taken from the gridded data\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~radialLowerBound & \hfuzz=500pt expression & \hfuzz=500pt expression (variables 'L', 'B', 'height', 'data', and 'area' are taken from the gridded data\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~density & \hfuzz=500pt expression & \hfuzz=500pt expression [kg/m\textasciicircum{}3] (variables: gridded data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~radialUpperBound & \hfuzz=500pt expression & \hfuzz=500pt expression (variables: gridded data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~radialLowerBound & \hfuzz=500pt expression & \hfuzz=500pt expression (variables: gridded data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~factor & \hfuzz=500pt double & \hfuzz=500pt the result is multiplied by this factor\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~minDegree & \hfuzz=500pt uint & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~maxDegree & \hfuzz=500pt uint & \hfuzz=500pt \\
@@ -2867,15 +2874,15 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileMatrix & \hfuzz=500pt filename & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~points & \hfuzz=500pt choice & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~ellipsoidal & \hfuzz=500pt sequence & \hfuzz=500pt \\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~longitude & \hfuzz=500pt expression & \hfuzz=500pt expression\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~latitude & \hfuzz=500pt expression & \hfuzz=500pt expression\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~height & \hfuzz=500pt expression & \hfuzz=500pt expression\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~longitude & \hfuzz=500pt expression & \hfuzz=500pt [deg] expression (variables: data...)\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~latitude & \hfuzz=500pt expression & \hfuzz=500pt [deg] expression (variables: data...)\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~height & \hfuzz=500pt expression & \hfuzz=500pt [deg] expression (variables: data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~cartesian & \hfuzz=500pt sequence & \hfuzz=500pt \\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~x & \hfuzz=500pt expression & \hfuzz=500pt expression\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~y & \hfuzz=500pt expression & \hfuzz=500pt expression\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~z & \hfuzz=500pt expression & \hfuzz=500pt expression\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~area & \hfuzz=500pt expression & \hfuzz=500pt expression (e.g. deltaL*2*sin(deltaB/2)*cos(data1/RHO))\\
-\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~value & \hfuzz=500pt expression & \hfuzz=500pt expression\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~x & \hfuzz=500pt expression & \hfuzz=500pt [m] expression (variables: data...)\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~y & \hfuzz=500pt expression & \hfuzz=500pt [m] expression (variables: data...)\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~z & \hfuzz=500pt expression & \hfuzz=500pt [m] expression (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~area & \hfuzz=500pt expression & \hfuzz=500pt expression (e.g. deltaL*2*sin(deltaB/2)*cos(data1/RHO)) (variables: data...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~value & \hfuzz=500pt expression & \hfuzz=500pt expression (variables: data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~sortPoints & \hfuzz=500pt boolean & \hfuzz=500pt sort from north/west to south east\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~computeArea & \hfuzz=500pt boolean & \hfuzz=500pt the area can be computed automatically for rectangular grids\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~R & \hfuzz=500pt double & \hfuzz=500pt reference radius for ellipsoidal coordinates\\
@@ -2930,7 +2937,7 @@ See also \program{GriddedData2TimeSeries}.
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfilesGriddedData & \hfuzz=500pt filename & \hfuzz=500pt for each epoch\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfilesGriddedData & \hfuzz=500pt filename & \hfuzz=500pt for each epoch, variables: \$<\$variableLoopTime\$>\$, \$<\$variableLoopIndex\$>\$, \$<\$variableLoopCount\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopTime & \hfuzz=500pt string & \hfuzz=500pt variable with time of each epoch\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopIndex & \hfuzz=500pt string & \hfuzz=500pt variable with index of current epoch (starts with zero)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopCount & \hfuzz=500pt string & \hfuzz=500pt variable with total number of epochs\\
@@ -3051,8 +3058,8 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileInstrument & \hfuzz=500pt filename & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~selectDataField & \hfuzz=500pt uint & \hfuzz=500pt select channel for histogram computation\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~binCount & \hfuzz=500pt uint & \hfuzz=500pt (default: Freedman-Diaconis' choice, maximum of all channels)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~lowerBound & \hfuzz=500pt expression & \hfuzz=500pt lower bound for bins (default: global minimum, data values outside are ignored)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~upperBound & \hfuzz=500pt expression & \hfuzz=500pt upper bound for bins (default: global maximum, data values outside are ignored)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~lowerBound & \hfuzz=500pt expression & \hfuzz=500pt lower bound for bins , data values outside are ignored), variables: dataMin, dataMax\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~upperBound & \hfuzz=500pt expression & \hfuzz=500pt upper bound for bins , data values outside are ignored), variables: dataMin, dataMax\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~relative & \hfuzz=500pt boolean & \hfuzz=500pt output relative frequencies\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~cumulative & \hfuzz=500pt boolean & \hfuzz=500pt accumulate frequencies\\
 \hline
@@ -3139,8 +3146,8 @@ Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileRmsPlotGrid & \hfuzz=500pt filename & \hfuzz=500pt columns: mjd, id, rms\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileHelmertTimeSeries & \hfuzz=500pt filename & \hfuzz=500pt columns: mjd, tx, ty, tz, scale, rx, ry, rz\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~inputfileInstrument & \hfuzz=500pt filename & \hfuzz=500pt one file per satellite/station\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~inputfileInstrumentReference & \hfuzz=500pt filename & \hfuzz=500pt one file per satellite/station, same order as above\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~inputfileInstrument & \hfuzz=500pt filename & \hfuzz=500pt one file per satellite/station, variables: \{index\}, \{loopTime\}, \{loopTimeStart\}, \{loopTimeEnd\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~inputfileInstrumentReference & \hfuzz=500pt filename & \hfuzz=500pt one file per satellite/station, same order as above, variables: \{index\}, \{loopTime\}, \{loopTimeStart\}, \{loopTimeEnd\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~timeIntervals & \hfuzz=500pt \hyperref[timeSeriesType]{timeSeries} & \hfuzz=500pt for \{loopTime\} variable in inputfile\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~factor & \hfuzz=500pt double & \hfuzz=500pt e.g. sqrt(3) for 3D RMS\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~estimateShift & \hfuzz=500pt boolean & \hfuzz=500pt coordinate center every epoch\\
@@ -3455,13 +3462,13 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~inputfileInstrument & \hfuzz=500pt filename & \hfuzz=500pt data columns are appended to the right\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~constant & \hfuzz=500pt expression & \hfuzz=500pt define a constant by name=value\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~parameter & \hfuzz=500pt expression & \hfuzz=500pt define a parameter by name[=value]\\
-\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~leastSquares & \hfuzz=500pt expression & \hfuzz=500pt try to minimize the expression by adjustment of the parameters\\
-\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~removalCriteria & \hfuzz=500pt expression & \hfuzz=500pt row is removed if one criterion evaluates true.\\
+\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~leastSquares & \hfuzz=500pt expression & \hfuzz=500pt try to minimize the expression by adjustment of the parameters (variables: epoch..., data..., \$<\$constant\$>\$, \$<\$parameter\$>\$)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~removalCriteria & \hfuzz=500pt expression & \hfuzz=500pt row is removed if one criterion evaluates true (variables: epoch..., data..., \$<\$constant\$>\$, \$<\$parameter\$>\$)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outType & \hfuzz=500pt \hyperref[instrumentTypeType]{instrumentType} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~outColumn & \hfuzz=500pt expression & \hfuzz=500pt expression of output columns, extra 'epoch' variable\\
+\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~outColumn & \hfuzz=500pt expression & \hfuzz=500pt expression of output columns (variables: epoch..., data..., \$<\$constant\$>\$, \$<\$parameter\$>\$)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~statistics & \hfuzz=500pt sequence & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~outputfileInstrument & \hfuzz=500pt filename & \hfuzz=500pt instrument file with mid epoch per arc, data columns are user defined\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset-unbounded.pdf}~outColumn & \hfuzz=500pt expression & \hfuzz=500pt expression to compute statistics columns, data* are from outColumn\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset-unbounded.pdf}~outColumn & \hfuzz=500pt expression & \hfuzz=500pt expression to compute statistics columns (variables: data.. from outColumn, \$<\$constant\$>\$, \$<\$parameter\$>\$)\\
 \hline
 \end{tabularx}
 
@@ -3813,6 +3820,8 @@ This program removes epochs from \configFile{inputfileInstrument}{instrument}
 by evaluating a set of \config{removalCriteria} expressions. For the data
 columns the standard data variables are available,
 see~\reference{dataVariables}{general.parser:dataVariables}.
+For the time column (MJD) a variable \verb|epoch| (together with \verb|epochmean|, \verb|epochmin|, \ldots)
+is defined additionally.
 
 The instrument data can be reduced by data from \configFile{inputfileInstrumentReference}{instrument}
 prior to evaluation of the expressions.
@@ -3835,7 +3844,7 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileInstrumentRemovedEpochs & \hfuzz=500pt filename & \hfuzz=500pt all data is stored in one arc\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileInstrument & \hfuzz=500pt filename & \hfuzz=500pt arcs are concatenated for processing\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileInstrumentReference & \hfuzz=500pt filename & \hfuzz=500pt if given, the reference data is reduced prior to the expressions being evaluated\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~removalCriteria & \hfuzz=500pt expression & \hfuzz=500pt epochs are removed if one criterion evaluates true. data0 is the first data field.\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~removalCriteria & \hfuzz=500pt expression & \hfuzz=500pt epochs are removed if one criterion evaluates true (variables: epoch..., data..)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~margin & \hfuzz=500pt double & \hfuzz=500pt remove data around identified epochs (on both sides) [seconds]\\
 \hline
 \end{tabularx}
@@ -4224,7 +4233,7 @@ This program computes the input normals for \program{KalmanFilter} and \program{
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileNormalEquation & \hfuzz=500pt filename & \hfuzz=500pt outputfile for normal equations\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileNormalEquation & \hfuzz=500pt filename & \hfuzz=500pt loop variables: \{index\}, \{loopTime\}, \{loopTimeStart\}, \{loopTimeEnd\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~observation & \hfuzz=500pt \hyperref[observationType]{observation} & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileArcList & \hfuzz=500pt filename & \hfuzz=500pt list to correspond points of time to arc numbers\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~eliminateNonGravityParameters & \hfuzz=500pt boolean & \hfuzz=500pt eliminate additional parameters from normals, 0: all parameter are saved\\
@@ -4511,9 +4520,10 @@ The resulting linear operator can be written as
 \mathbf{W} = \mathbf{K} \mathbf{A} \mathbf{\Omega} \mathbf{S} \mathbf{K}^{-1}.
 \end{equation}
 Here, $\mathbf{K}$ is a diagonal matrix with the \configClass{kernel}{kernelType} coefficients on the main diagonal,
-$\mathbf{S}$ is the spherical harmonic synthesis matrix, $\mathbf{\Omega}$ is defined by the values in
-\file{inputfileGriddedData}{griddedData} and the
-expression \config{value}, $\mathbf{A}$ is the spherical harmonic analysis matrix.
+$\mathbf{S}$ is the spherical harmonic synthesis matrix and $\mathbf{A}$ is the spherical harmonic analysis matrix.
+The $\mathbf{\Omega}$ is defined by the expression \config{value}.
+The standard \reference{dataVariables}{general.parser:dataVariables} for grids
+are available to select the data column of \configFile{inputfileGriddedData}{griddedData}.
 The resulting window matrix is written to a \file{matrix}{matrix} file.
 
 The spherical harmonic degree range, and coefficient numbering are defined by
@@ -4530,7 +4540,7 @@ Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileWindowMatrix & \hfuzz=500pt filename & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileGriddedData & \hfuzz=500pt filename & \hfuzz=500pt gridded data which defines the window function in space domain\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~value & \hfuzz=500pt expression & \hfuzz=500pt expression to compute the window function (input columns are named data0, data1, ...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~value & \hfuzz=500pt expression & \hfuzz=500pt expression to compute the window function (variables: gridded data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~kernel & \hfuzz=500pt \hyperref[kernelType]{kernel} & \hfuzz=500pt kernel for windowing\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~minDegree & \hfuzz=500pt uint & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~maxDegree & \hfuzz=500pt uint & \hfuzz=500pt \\
@@ -4603,12 +4613,12 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~inputfile & \hfuzz=500pt filename & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~constant & \hfuzz=500pt expression & \hfuzz=500pt define a constant by name=value\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~parameter & \hfuzz=500pt expression & \hfuzz=500pt define a parameter by name[=value]\\
-\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~leastSquares & \hfuzz=500pt expression & \hfuzz=500pt try to minimize the expression by adjustment of the parameters\\
-\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~removalCriteria & \hfuzz=500pt expression & \hfuzz=500pt row is removed if one criterion evaluates true.\\
-\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~outColumn & \hfuzz=500pt expression & \hfuzz=500pt expression to compute output columns (input columns are named data0, data1, ...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~leastSquares & \hfuzz=500pt expression & \hfuzz=500pt try to minimize the expression by adjustment of the parameters (variables: data..., \$<\$constant\$>\$, \$<\$parameter\$>\$)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~removalCriteria & \hfuzz=500pt expression & \hfuzz=500pt row is removed if one criterion evaluates true (variables: data..., \$<\$constant\$>\$, \$<\$parameter\$>\$)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~outColumn & \hfuzz=500pt expression & \hfuzz=500pt expression to compute output columns (variables: data..., \$<\$constant\$>\$, \$<\$parameter\$>\$)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~statistics & \hfuzz=500pt sequence & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~outputfile & \hfuzz=500pt filename & \hfuzz=500pt matrix with one row, columns are user defined\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset-unbounded.pdf}~outColumn & \hfuzz=500pt expression & \hfuzz=500pt expression to compute statistics columns, data* are the outputColumns\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset-unbounded.pdf}~outColumn & \hfuzz=500pt expression & \hfuzz=500pt expression to compute statistics columns (variables: data.. of outputColumns, \$<\$constant\$>\$, \$<\$parameter\$>\$)\\
 \hline
 \end{tabularx}
 
@@ -4724,11 +4734,11 @@ The main purpose is for visualization with \program{PlotGraph}.
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileMatrix & \hfuzz=500pt filename & \hfuzz=500pt matrix with first column the angle [degree], second the kernel value\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileMatrix & \hfuzz=500pt filename & \hfuzz=500pt matrix with first column the angle [deg], second the kernel value\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~kernel & \hfuzz=500pt \hyperref[kernelType]{kernel} & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~minAngle & \hfuzz=500pt angle & \hfuzz=500pt [degree]\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~maxAngle & \hfuzz=500pt angle & \hfuzz=500pt [degree]\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~sampling & \hfuzz=500pt angle & \hfuzz=500pt [degree]\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~minAngle & \hfuzz=500pt angle & \hfuzz=500pt [deg]\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~maxAngle & \hfuzz=500pt angle & \hfuzz=500pt [deg]\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~sampling & \hfuzz=500pt angle & \hfuzz=500pt [deg]\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~height & \hfuzz=500pt double & \hfuzz=500pt evaluate at R+height [m]\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~R & \hfuzz=500pt double & \hfuzz=500pt reference radius\\
 \hline
@@ -4789,9 +4799,9 @@ using class \configClass{observation}{observationType} and writes $\M A_i$, $\M 
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileObservationVector & \hfuzz=500pt filename & \hfuzz=500pt one file for each arc\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileDesignMatrix & \hfuzz=500pt filename & \hfuzz=500pt one file for each arc, without arc related parameters\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileDesignMatrixArc & \hfuzz=500pt filename & \hfuzz=500pt one file for each arc, arc related parameters\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileObservationVector & \hfuzz=500pt filename & \hfuzz=500pt one file for each arc, variable \$<\$variableArc\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileDesignMatrix & \hfuzz=500pt filename & \hfuzz=500pt one file for each arc (without arc related parameters), variable \$<\$variableArc\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileDesignMatrixArc & \hfuzz=500pt filename & \hfuzz=500pt one file for each arc (arc related parameters), variable \$<\$variableArc\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableArc & \hfuzz=500pt string & \hfuzz=500pt variable with arc number\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileParameterNames & \hfuzz=500pt filename & \hfuzz=500pt without arc related parameters\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~observation & \hfuzz=500pt \hyperref[observationType]{observation} & \hfuzz=500pt \\
@@ -4834,9 +4844,9 @@ Name & Type & Annotation\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~positionX & \hfuzz=500pt double & \hfuzz=500pt [m] ARP in north, east, up or vehicle system\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~positionY & \hfuzz=500pt double & \hfuzz=500pt [m] ARP in north, east, up or vehicle system\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~positionZ & \hfuzz=500pt double & \hfuzz=500pt [m] ARP in north, east, up or vehicle system\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~rotationX & \hfuzz=500pt angle & \hfuzz=500pt [degree] from local/vehicle to left-handed antenna system\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~rotationY & \hfuzz=500pt angle & \hfuzz=500pt [degree] from local/vehicle to left-handed antenna system\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~rotationZ & \hfuzz=500pt angle & \hfuzz=500pt [degree] from local/vehicle to left-handed antenna system\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~rotationX & \hfuzz=500pt angle & \hfuzz=500pt [deg] from local/vehicle to left-handed antenna system\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~rotationY & \hfuzz=500pt angle & \hfuzz=500pt [deg] from local/vehicle to left-handed antenna system\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~rotationZ & \hfuzz=500pt angle & \hfuzz=500pt [deg] from local/vehicle to left-handed antenna system\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~flipX & \hfuzz=500pt boolean & \hfuzz=500pt flip x-axis (after rotation)\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~flipY & \hfuzz=500pt boolean & \hfuzz=500pt flip y-axis (after rotation)\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~flipZ & \hfuzz=500pt boolean & \hfuzz=500pt flip z-axis (after rotation)\\
@@ -4856,15 +4866,15 @@ Name & Type & Annotation\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~positionX & \hfuzz=500pt double & \hfuzz=500pt [m] optial reference point RP in satellite system\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~positionY & \hfuzz=500pt double & \hfuzz=500pt [m] optial reference point RP in satellite system\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~positionZ & \hfuzz=500pt double & \hfuzz=500pt [m] optial reference point RP in satellite system\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~rotationX & \hfuzz=500pt angle & \hfuzz=500pt [degree] from local/vehicle to LRR system\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~rotationY & \hfuzz=500pt angle & \hfuzz=500pt [degree] from local/vehicle to LRR system\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~rotationZ & \hfuzz=500pt angle & \hfuzz=500pt [degree] from local/vehicle to LRR system\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~rotationX & \hfuzz=500pt angle & \hfuzz=500pt [deg] from local/vehicle to LRR system\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~rotationY & \hfuzz=500pt angle & \hfuzz=500pt [deg] from local/vehicle to LRR system\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~rotationZ & \hfuzz=500pt angle & \hfuzz=500pt [deg] from local/vehicle to LRR system\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~flipX & \hfuzz=500pt boolean & \hfuzz=500pt flip x-axis (after rotation)\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~flipY & \hfuzz=500pt boolean & \hfuzz=500pt flip y-axis (after rotation)\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~flipZ & \hfuzz=500pt boolean & \hfuzz=500pt flip z-axis (after rotation)\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~range & \hfuzz=500pt double & \hfuzz=500pt [m] range bias (only without range matrix)\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~inputfileRangeMatrix & \hfuzz=500pt filename & \hfuzz=500pt [m] (azimuth(0..360) x zenith(0..dZenit*rows)\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~dZenit & \hfuzz=500pt angle & \hfuzz=500pt [degree] increment of range matrix\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~dZenit & \hfuzz=500pt angle & \hfuzz=500pt [deg] increment of range matrix\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~geodeticSatellite & \hfuzz=500pt sequence & \hfuzz=500pt e.g. LAGEOS\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~name & \hfuzz=500pt string & \hfuzz=500pt \\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~serial & \hfuzz=500pt string & \hfuzz=500pt \\
@@ -5048,6 +5058,9 @@ Concerning the satellite surfaces an external file must be imported which must c
 (reflexion, diffusion and absorption) properties in the visible and IR part. Examplarily, a description of
 the macro model for GRACE can be found under:
 \url{https://podaac-tools.jpl.nasa.gov/drive/files/allData/grace/docs/ProdSpecDoc_v4.6.pdf}
+The standard \reference{dataVariables}{general.parser:dataVariables}
+are available to select the data columns of \configFile{surfaces:inputfile}{matrix}.
+
 Additionally, it is possible to add further information like antennaThrust, solar panel, temporal mass changes and
 massInstrument using the modules option.
 
@@ -5064,18 +5077,18 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~coefficientDrag & \hfuzz=500pt double & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~surfaces & \hfuzz=500pt sequence & \hfuzz=500pt \\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfile & \hfuzz=500pt filename & \hfuzz=500pt each line must contain one surface element\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~type & \hfuzz=500pt expression & \hfuzz=500pt 0: plate, 1: sphere, 2: cylinder\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~area & \hfuzz=500pt expression & \hfuzz=500pt [m\textasciicircum{}2]\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~normalX & \hfuzz=500pt expression & \hfuzz=500pt \\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~normalY & \hfuzz=500pt expression & \hfuzz=500pt \\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~normalZ & \hfuzz=500pt expression & \hfuzz=500pt \\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~reflectionVisible & \hfuzz=500pt expression & \hfuzz=500pt \\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~diffusionVisible & \hfuzz=500pt expression & \hfuzz=500pt \\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~absorptionVisible & \hfuzz=500pt expression & \hfuzz=500pt \\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~reflectionInfrared & \hfuzz=500pt expression & \hfuzz=500pt \\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~diffusionInfrared & \hfuzz=500pt expression & \hfuzz=500pt \\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~absorptionInfrared & \hfuzz=500pt expression & \hfuzz=500pt \\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~specificHeatCapacity & \hfuzz=500pt expression & \hfuzz=500pt 0: no thermal radiation, -1: direct reemission [Ws/K/m\textasciicircum{}2]\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~type & \hfuzz=500pt expression & \hfuzz=500pt 0: plate, 1: sphere, 2: cylinder, variables: data...\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~area & \hfuzz=500pt expression & \hfuzz=500pt [m\textasciicircum{}2] variables: data...\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~normalX & \hfuzz=500pt expression & \hfuzz=500pt variables: data...\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~normalY & \hfuzz=500pt expression & \hfuzz=500pt variables: data...\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~normalZ & \hfuzz=500pt expression & \hfuzz=500pt variables: data...\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~reflectionVisible & \hfuzz=500pt expression & \hfuzz=500pt variables: data...\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~diffusionVisible & \hfuzz=500pt expression & \hfuzz=500pt variables: data...\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~absorptionVisible & \hfuzz=500pt expression & \hfuzz=500pt variables: data...\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~reflectionInfrared & \hfuzz=500pt expression & \hfuzz=500pt variables: data...\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~diffusionInfrared & \hfuzz=500pt expression & \hfuzz=500pt variables: data...\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~absorptionInfrared & \hfuzz=500pt expression & \hfuzz=500pt variables: data...\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~specificHeatCapacity & \hfuzz=500pt expression & \hfuzz=500pt 0: no thermal radiation, -1: direct reemission [Ws/K/m\textasciicircum{}2] (variables: data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-unbounded.pdf}~module & \hfuzz=500pt choice & \hfuzz=500pt \\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~antennaThrust & \hfuzz=500pt sequence & \hfuzz=500pt \\
 \hfuzz=500pt\quad\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~thrustX & \hfuzz=500pt double & \hfuzz=500pt \\
@@ -5212,11 +5225,11 @@ See also \program{Gravityfield2PotentialCoefficientsTimeSeries}.
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfilesPotentialCoefficients & \hfuzz=500pt filename & \hfuzz=500pt for each epoch\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfilesPotentialCoefficients & \hfuzz=500pt filename & \hfuzz=500pt for each epoch, variables: \$<\$variableLoopTime\$>\$, \$<\$variableLoopIndex\$>\$, \$<\$variableLoopCount\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopTime & \hfuzz=500pt string & \hfuzz=500pt variable with time of each epoch\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopIndex & \hfuzz=500pt string & \hfuzz=500pt variable with index of current epoch (starts with zero)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopCount & \hfuzz=500pt string & \hfuzz=500pt variable with total number of epochs\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileTimeSeries & \hfuzz=500pt filename & \hfuzz=500pt each epoch: multiple data for points (MISCVALUES)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileTimeSeries & \hfuzz=500pt filename & \hfuzz=500pt each epoch: potential coefficients (MISCVALUES)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~startDataFields & \hfuzz=500pt uint & \hfuzz=500pt first data column\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~minDegree & \hfuzz=500pt uint & \hfuzz=500pt minimal degree\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~maxDegree & \hfuzz=500pt uint & \hfuzz=500pt maximal degree\\
@@ -5231,6 +5244,9 @@ Name & Type & Annotation\\
 \subsection{TimeSeriesCreate}\label{TimeSeriesCreate}
 This program generates an \file{instrument file}{instrument},
 containing a time series.
+Extra \config{data} columns can be appended using expressions.
+A variable \verb|epoch| (MJD) (together with \verb|epochmean|, \verb|epochmin|, \ldots)
+can be used, see~\reference{dataVariables}{general.parser:dataVariables}.
 
 
 \keepXColumns
@@ -5240,7 +5256,7 @@ Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileTimeSeries & \hfuzz=500pt filename & \hfuzz=500pt instrument file\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~timeSeries & \hfuzz=500pt \hyperref[timeSeriesType]{timeSeries} & \hfuzz=500pt time series to be created\\
-\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~data & \hfuzz=500pt expression & \hfuzz=500pt expression of output columns, extra 'epoch' variable\\
+\hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~data & \hfuzz=500pt expression & \hfuzz=500pt expression (variable: epoch...)\\
 \hline
 \end{tabularx}
 
@@ -5901,12 +5917,12 @@ The \configFile{inputfileOrbit}{instrument} must contain positions and velocitie
 The \config{outputfileKepler} is an \file{instrument file}{instrument} (MISCVALUES)
 with the Keplerian elements at each epoch in the following order
 \begin{itemize}
-\item Ascending Node $\Omega$ [degree]
-\item Inclination $i$ [degree]
-\item Argument of perigee $\omega$ [degree]
+\item Ascending Node $\Omega$ [deg]
+\item Inclination $i$ [deg]
+\item Argument of perigee $\omega$ [deg]
 \item major axis $a$ [m]
 \item eccentricity $e$
-\item mean anomaly $M$ [degree]
+\item mean anomaly $M$ [deg]
 \item transit time of perigee $\tau$ [mjd]
 \end{itemize}
 The data of \configFile{inputfileInstrument}{instrument} are appended as values to each epoch.
@@ -5917,7 +5933,7 @@ The data of \configFile{inputfileInstrument}{instrument} are appended as values 
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileKepler & \hfuzz=500pt filename & \hfuzz=500pt instrument file (MISCVALUES: Omega, i, omega [degree], a [m], e, M [degree], tau [mjd], ...)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileKepler & \hfuzz=500pt filename & \hfuzz=500pt instrument file (MISCVALUES: Omega, i, omega [deg], a [m], e, M [deg], tau [mjd], ...)\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileOrbit & \hfuzz=500pt filename & \hfuzz=500pt position and velocity at each epoch define the kepler orbit\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~inputfileInstrument & \hfuzz=500pt filename & \hfuzz=500pt data is appended\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~GM & \hfuzz=500pt double & \hfuzz=500pt Geocentric gravitational constant\\
@@ -6300,33 +6316,33 @@ The covariance matrix of the reduced observations is given by
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileSolution & \hfuzz=500pt filename & \hfuzz=500pt estimated parameter vector (static part only)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileSigmax & \hfuzz=500pt filename & \hfuzz=500pt standard deviations of the parameters (sqrt of the diagonal of the inverse normal equation)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileParameterName & \hfuzz=500pt filename & \hfuzz=500pt estimated signal parameters (index is appended)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileSolution & \hfuzz=500pt filename & \hfuzz=500pt estimated parameter vector (static part only), variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileSigmax & \hfuzz=500pt filename & \hfuzz=500pt standard deviations of the parameters (sqrt of the diagonal of the inverse normal equation), variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileParameterName & \hfuzz=500pt filename & \hfuzz=500pt estimated signal parameters (index is appended), variable: \$<\$variableNameIterations\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~estimateArcSigmas & \hfuzz=500pt sequence & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerArcSst1 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each arc (SST1)\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerArcSst2 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each arc (SST2)\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerArcAcc & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each arc (ACC)\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerArcPod1 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each arc (POD1)\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerArcPod2 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each arc (POD2)\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerArcSst1 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each arc (SST1), variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerArcSst2 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each arc (SST2), variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerArcAcc & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each arc (ACC),  variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerArcPod1 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each arc (POD1), variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerArcPod2 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each arc (POD2), variable: \$<\$variableNameIterations\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~estimateEpochSigmas & \hfuzz=500pt sequence & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerEpochSst1 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each epoch (SST1)\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerEpochSst2 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each epoch (SST2)\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerEpochAcc & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each epoch (ACC)\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerEpochPod1 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each epoch (POD1)\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerEpochPod2 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each epoch (POD2)\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerEpochSst1 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each epoch (SST1), variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerEpochSst2 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each epoch (SST2), variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerEpochAcc & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each epoch (ACC), variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerEpochPod1 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each epoch (POD1), variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerEpochPod2 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each epoch (POD2), variable: \$<\$variableNameIterations\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~estimateCovarianceFunctions & \hfuzz=500pt sequence & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileCovarianceFunctionSst1 & \hfuzz=500pt filename & \hfuzz=500pt covariance function\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileCovarianceFunctionSst2 & \hfuzz=500pt filename & \hfuzz=500pt covariance function\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileCovarianceFunctionAcc & \hfuzz=500pt filename & \hfuzz=500pt covariance function\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileCovarianceFunctionPod1 & \hfuzz=500pt filename & \hfuzz=500pt covariance functions for along, cross, radial direction\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileCovarianceFunctionPod2 & \hfuzz=500pt filename & \hfuzz=500pt covariance functions for along, cross, radial direction\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileCovarianceFunctionSst1 & \hfuzz=500pt filename & \hfuzz=500pt covariance function, variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileCovarianceFunctionSst2 & \hfuzz=500pt filename & \hfuzz=500pt covariance function, variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileCovarianceFunctionAcc & \hfuzz=500pt filename & \hfuzz=500pt covariance function, variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileCovarianceFunctionPod1 & \hfuzz=500pt filename & \hfuzz=500pt covariance functions for along, cross, radial direction, variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileCovarianceFunctionPod2 & \hfuzz=500pt filename & \hfuzz=500pt covariance functions for along, cross, radial direction, variable: \$<\$variableNameIterations\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~computeResiduals & \hfuzz=500pt sequence & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSst1Residuals & \hfuzz=500pt filename & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSst2Residuals & \hfuzz=500pt filename & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileAccResiduals & \hfuzz=500pt filename & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfilePod1Residuals & \hfuzz=500pt filename & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfilePod2Residuals & \hfuzz=500pt filename & \hfuzz=500pt \\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSst1Residuals & \hfuzz=500pt filename & \hfuzz=500pt variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSst2Residuals & \hfuzz=500pt filename & \hfuzz=500pt variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileAccResiduals & \hfuzz=500pt filename & \hfuzz=500pt variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfilePod1Residuals & \hfuzz=500pt filename & \hfuzz=500pt variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfilePod2Residuals & \hfuzz=500pt filename & \hfuzz=500pt variable: \$<\$variableNameIterations\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~observation & \hfuzz=500pt choice & \hfuzz=500pt obervation equations (Sst)\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~dualSstVariational & \hfuzz=500pt sequence & \hfuzz=500pt two SST observations\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~rightHandSide & \hfuzz=500pt sequence & \hfuzz=500pt input for observation vectors\\
@@ -6552,27 +6568,27 @@ J Geod 93, 2543–2552 (2019). \url{https://doi.org/10.1007/s00190-019-01314-1}.
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileSolution & \hfuzz=500pt filename & \hfuzz=500pt estimated parameter vector (static part only)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileSigmax & \hfuzz=500pt filename & \hfuzz=500pt standard deviations of the parameters (sqrt of the diagonal of the inverse normal equation)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileParameterName & \hfuzz=500pt filename & \hfuzz=500pt estimated signal parameters (index is appended)\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileSolution & \hfuzz=500pt filename & \hfuzz=500pt estimated parameter vector (static part only), variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileSigmax & \hfuzz=500pt filename & \hfuzz=500pt standard deviations of the parameters (sqrt of the diagonal of the inverse normal equation), variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileParameterName & \hfuzz=500pt filename & \hfuzz=500pt estimated signal parameters (index is appended), variable: \$<\$variableNameIterations\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~estimateArcSigmas & \hfuzz=500pt sequence & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerArcSst & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each arc (SST)\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerArcPod1 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each arc (POD1)\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerArcPod2 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each arc (POD2)\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerArcSst & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each arc (SST), variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerArcPod1 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each arc (POD1), variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerArcPod2 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each arc (POD2), variable: \$<\$variableNameIterations\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~estimateEpochSigmas & \hfuzz=500pt sequence & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerEpochSst & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each epoch (SST)\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerEpochPod1 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each epoch (POD1)\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerEpochPod2 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each epoch (POD2)\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerEpochSst & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each epoch (SST), variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerEpochPod1 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each epoch (POD1), variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasPerEpochPod2 & \hfuzz=500pt filename & \hfuzz=500pt accuracies of each epoch (POD2), variable: \$<\$variableNameIterations\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~estimateCovarianceFunctions & \hfuzz=500pt sequence & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileCovarianceFunctionSst & \hfuzz=500pt filename & \hfuzz=500pt covariance function\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileCovarianceFunctionPod1 & \hfuzz=500pt filename & \hfuzz=500pt covariance functions for along, cross, radial direction\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileCovarianceFunctionPod2 & \hfuzz=500pt filename & \hfuzz=500pt covariance functions for along, cross, radial direction\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileCovarianceFunctionSst & \hfuzz=500pt filename & \hfuzz=500pt covariance function, variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileCovarianceFunctionPod1 & \hfuzz=500pt filename & \hfuzz=500pt covariance functions for along, cross, radial direction, variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileCovarianceFunctionPod2 & \hfuzz=500pt filename & \hfuzz=500pt covariance functions for along, cross, radial direction, variable: \$<\$variableNameIterations\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~estimateSstArcCovarianceSigmas & \hfuzz=500pt sequence & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasCovarianceMatrixArc & \hfuzz=500pt filename & \hfuzz=500pt one variance factor per matrix\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSigmasCovarianceMatrixArc & \hfuzz=500pt filename & \hfuzz=500pt one variance factor per matrix, variable: \$<\$variableNameIterations\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~computeResiduals & \hfuzz=500pt sequence & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSstResiduals & \hfuzz=500pt filename & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfilePod1Residuals & \hfuzz=500pt filename & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfilePod2Residuals & \hfuzz=500pt filename & \hfuzz=500pt \\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfileSstResiduals & \hfuzz=500pt filename & \hfuzz=500pt variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfilePod1Residuals & \hfuzz=500pt filename & \hfuzz=500pt variable: \$<\$variableNameIterations\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~outputfilePod2Residuals & \hfuzz=500pt filename & \hfuzz=500pt variable: \$<\$variableNameIterations\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~observation & \hfuzz=500pt choice & \hfuzz=500pt obervation equations (Sst)\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~sstIntegral & \hfuzz=500pt sequence & \hfuzz=500pt integral approach\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~inputfileSatelliteModel1 & \hfuzz=500pt filename & \hfuzz=500pt satellite macro model\\
@@ -7085,10 +7101,10 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~kepler & \hfuzz=500pt sequence & \hfuzz=500pt \\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~majorAxis & \hfuzz=500pt double & \hfuzz=500pt [m]\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~eccentricity & \hfuzz=500pt double & \hfuzz=500pt [-]\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inclination & \hfuzz=500pt angle & \hfuzz=500pt [degree]\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~ascendingNode & \hfuzz=500pt angle & \hfuzz=500pt [degree]\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~argumentOfPerigee & \hfuzz=500pt angle & \hfuzz=500pt [degree]\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~meanAnomaly & \hfuzz=500pt angle & \hfuzz=500pt [degree]\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inclination & \hfuzz=500pt angle & \hfuzz=500pt [deg]\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~ascendingNode & \hfuzz=500pt angle & \hfuzz=500pt [deg]\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~argumentOfPerigee & \hfuzz=500pt angle & \hfuzz=500pt [deg]\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~meanAnomaly & \hfuzz=500pt angle & \hfuzz=500pt [deg]\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~time & \hfuzz=500pt time & \hfuzz=500pt integration constants are valid at this epoch\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~positionAndVelocity & \hfuzz=500pt sequence & \hfuzz=500pt \\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~position0x & \hfuzz=500pt double & \hfuzz=500pt [m] in CRF\\
@@ -7128,10 +7144,10 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~kepler & \hfuzz=500pt sequence & \hfuzz=500pt \\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~majorAxis & \hfuzz=500pt double & \hfuzz=500pt [m]\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~eccentricity & \hfuzz=500pt double & \hfuzz=500pt [-]\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inclination & \hfuzz=500pt angle & \hfuzz=500pt [degree]\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~ascendingNode & \hfuzz=500pt angle & \hfuzz=500pt [degree]\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~argumentOfPerigee & \hfuzz=500pt angle & \hfuzz=500pt [degree]\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~meanAnomaly & \hfuzz=500pt angle & \hfuzz=500pt [degree]\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inclination & \hfuzz=500pt angle & \hfuzz=500pt [deg]\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~ascendingNode & \hfuzz=500pt angle & \hfuzz=500pt [deg]\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~argumentOfPerigee & \hfuzz=500pt angle & \hfuzz=500pt [deg]\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~meanAnomaly & \hfuzz=500pt angle & \hfuzz=500pt [deg]\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~GM & \hfuzz=500pt double & \hfuzz=500pt Geocentric gravitational constant\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~positionAndVelocity & \hfuzz=500pt sequence & \hfuzz=500pt \\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~position0x & \hfuzz=500pt double & \hfuzz=500pt [m] in CRF\\
@@ -7420,7 +7436,7 @@ Name & Type & Annotation\\
 %==================================
 \section{Programs: System}
 \subsection{FileConvert}\label{FileConvert}
-Converts GROOPS file between different file formats (ASCII, XML, JSON, binary),
+Converts GROOPS file between different file formats (TEXT, XML, JSON, binary),
 see \reference{file formats}{general.fileFormat} for details.
 With an additional extension of '.gz' files are directly compressed and uncompressed.
 It prints also some information about the content.
@@ -7624,7 +7640,7 @@ See also \program{GraceL1b2Accelerometer}.
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfile & \hfuzz=500pt filename & \hfuzz=500pt ACT1B\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileHeader & \hfuzz=500pt filename & \hfuzz=500pt YAML Header, \{epochmin\}, \{epochmax\}, \{epochcount\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileHeader & \hfuzz=500pt filename & \hfuzz=500pt YAML Header, variables: \{epoch...\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileAccelerometer & \hfuzz=500pt filename & \hfuzz=500pt ACCELEROMETER\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileAngularAccelerometer & \hfuzz=500pt filename & \hfuzz=500pt ACCELEROMETER\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileFlags & \hfuzz=500pt filename & \hfuzz=500pt MISCVALUES(qualflg, acl\_res.x, acl\_res.y, acl\_res.z)\\
@@ -7746,8 +7762,8 @@ including normal point data like range, accuracy, redundancy, wavelength and win
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileNormalPoints & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileMeteorological & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileNormalPoints & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileMeteorological & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileSlrData & \hfuzz=500pt filename & \hfuzz=500pt SLR CRD files\\
 \hline
 \end{tabularx}
@@ -7766,8 +7782,8 @@ including normal point data like range, accuracy, redundancy, wavelength and win
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileNormalPoints & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileMeteorological & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileNormalPoints & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileMeteorological & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileSlrData & \hfuzz=500pt filename & \hfuzz=500pt SLR CSTG file\\
 \hline
 \end{tabularx}
@@ -7966,6 +7982,8 @@ Name & Type & Annotation\\
 \subsection{GnssGriddedDataTimeSeries2Ionex}\label{GnssGriddedDataTimeSeries2Ionex}
 Converts TEC maps from GROOPS \file{gridded data time series}{griddedDataTimeSeries} format
 to IGS \href{https://files.igs.org/pub/data/format/ionex1.pdf}{IONEX file format}.
+The standard \reference{dataVariables}{general.parser:dataVariables} are available to select
+the data column of \configFile{inputfileGriddedDataTimeSeries}{griddedDataTimeSeries}.
 
 Currently only supports 2D TEC maps.
 
@@ -8041,15 +8059,15 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileAprioriSigma & \hfuzz=500pt filename & \hfuzz=500pt constraint sigmas for apriori parameter vector\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileAprioriMatrix & \hfuzz=500pt filename & \hfuzz=500pt normal equation matrix of applied constraints\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~transmitterConstellation & \hfuzz=500pt sequence & \hfuzz=500pt transmitter constellation metadata\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileTransmitterList & \hfuzz=500pt filename & \hfuzz=500pt transmitter PRNs used in solution\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileTransmitterInfo & \hfuzz=500pt filename & \hfuzz=500pt transmitter info file template\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileAntennaDefinition & \hfuzz=500pt filename & \hfuzz=500pt transmitter phase centers and variations (ANTEX)\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileTransmitterList & \hfuzz=500pt filename & \hfuzz=500pt string list of PRNs used in solution, defines loop variable \$<\$variablePrn\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~variablePrn & \hfuzz=500pt string & \hfuzz=500pt loop variable for PRNs from transmitter list\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileTransmitterInfo & \hfuzz=500pt filename & \hfuzz=500pt platform file, loop variable \$<\$variablePrn\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileAntennaDefinition & \hfuzz=500pt filename & \hfuzz=500pt antenna centers and variations (ANTEX like)\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~stations & \hfuzz=500pt sequence & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileStationList & \hfuzz=500pt filename & \hfuzz=500pt stations contained in normal equations\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileStationInfo & \hfuzz=500pt filename & \hfuzz=500pt station info file template\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileAntennaDefinition & \hfuzz=500pt filename & \hfuzz=500pt station phase centers and variations (ANTEX)\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileStationList & \hfuzz=500pt filename & \hfuzz=500pt string list of stations used in solution, defines loop variable \$<\$variableStationName\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~variableStationName & \hfuzz=500pt string & \hfuzz=500pt loop variable for station names from station list\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileStationInfo & \hfuzz=500pt filename & \hfuzz=500pt platform file, loop variable \$<\$variableStationName\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileAntennaDefinition & \hfuzz=500pt filename & \hfuzz=500pt antenna phase centers and variations (ANTEX like)\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~observationTimeStart & \hfuzz=500pt time & \hfuzz=500pt start time for which solution has observations\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~observationTimeEnd & \hfuzz=500pt time & \hfuzz=500pt end time for which solution has observations\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~time & \hfuzz=500pt time & \hfuzz=500pt reference time for parameters\\
@@ -8181,7 +8199,7 @@ See also \program{GnssSinexBias2SignalBias} and \program{GnssBiasClockAlignment}
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileSinexBias & \hfuzz=500pt filename & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~inputfileTransmitterInfo & \hfuzz=500pt filename & \hfuzz=500pt one file per satellite\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~inputfileTransmitterInfo & \hfuzz=500pt filename & \hfuzz=500pt one platform file per satellite\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~transmitterBiases & \hfuzz=500pt sequence & \hfuzz=500pt one element per satellite\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileSignalBias & \hfuzz=500pt filename & \hfuzz=500pt signal bias file\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-unbounded.pdf}~timeVariableBias & \hfuzz=500pt sequence & \hfuzz=500pt one entry per time variable bias type\\
@@ -8250,8 +8268,8 @@ Converts \href{https://files.igs.org/pub/station/general/blank.log}{IGS station 
 \href{https://files.igs.org/pub/station/general/blank_v2.0.log}{IGS station log format v2.0} to \configFile{outputfileStationPlatform}{platform}.
 
 If \configFile{inputfileAntennaDefinition}{gnssAntennaDefinition} is provided, station log data is cross-checked with the given antenna definitions.
-Cross-checking station log data with a \href{https://www.iers.org/IERS/EN/Organization/AnalysisCoordinator/SinexFormat/sinex.html}{SINEX file} is
-possible with \program{CheckStationsPlatformsWithSinex}.
+% Cross-checking station log data with a \href{https://www.iers.org/IERS/EN/Organization/AnalysisCoordinator/SinexFormat/sinex.html}{SINEX file} is
+% possible with \program{CheckStationsPlatformsWithSinex}.
 
 
 \keepXColumns
@@ -8299,7 +8317,7 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~inputfileTroposphereData & \hfuzz=500pt filename & \hfuzz=500pt Troposphere data estimates (columns: mjd, trodry, trowet, tgndry, tgnwet, tgedry, tgewet)\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~inputfileTroposphereSigmas & \hfuzz=500pt filename & \hfuzz=500pt Troposphere data sigmas (columns: mjd, sigma\_trowet, sigma\_tgnwet, sigma\_tgewet)\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~inputfilePosition & \hfuzz=500pt filename & \hfuzz=500pt Precise station position (columns: mjd, x, y, z [m in TRF])\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileAntennaDefinition & \hfuzz=500pt filename & \hfuzz=500pt station phase centers and variations\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileAntennaDefinition & \hfuzz=500pt filename & \hfuzz=500pt station phase centers and variations (ANTEX like)\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileGriddedGeoidHeight & \hfuzz=500pt filename & \hfuzz=500pt value closest to the station's position is used in each case\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~dataSamplingInterval & \hfuzz=500pt double & \hfuzz=500pt [sec] GNSS data sampling rate\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~tropoSamplingInterval & \hfuzz=500pt double & \hfuzz=500pt [sec] Tropospheric parameter sampling interval\\
@@ -9014,7 +9032,7 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileGriddedData & \hfuzz=500pt filename & \hfuzz=500pt input grid sequence\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset-unbounded.pdf}~dataVariable & \hfuzz=500pt sequence & \hfuzz=500pt metadata for data variables\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~name & \hfuzz=500pt string & \hfuzz=500pt netCDF variable name\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~value & \hfuzz=500pt expression & \hfuzz=500pt expression (variables 'height', 'data', 'longitude', 'latitude' and, 'area' are taken from the gridded data\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~value & \hfuzz=500pt expression & \hfuzz=500pt expression (variables: gridded data...)\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~dataType & \hfuzz=500pt choice & \hfuzz=500pt \\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~double & \hfuzz=500pt  & \hfuzz=500pt \\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~float & \hfuzz=500pt  & \hfuzz=500pt \\
@@ -9355,8 +9373,8 @@ including full rate data like range, accuracy, wavelength, azimuth and elevation
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileNormalPoints & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileMeteorological & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileNormalPoints & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileMeteorological & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileSlrData & \hfuzz=500pt filename & \hfuzz=500pt SLR MERIT II file\\
 \hline
 \end{tabularx}
@@ -9375,8 +9393,8 @@ including normal point data like range, accuracy, redundancy, wavelength, window
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileNormalPoints & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileMeteorological & \hfuzz=500pt filename & \hfuzz=500pt variable \{station\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileNormalPoints & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileMeteorological & \hfuzz=500pt filename & \hfuzz=500pt loop variable: \{station\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileSlrData & \hfuzz=500pt filename & \hfuzz=500pt SLR MERIT II file\\
 \hline
 \end{tabularx}
@@ -9561,7 +9579,7 @@ See also \program{GraceL1b2Orbit}.
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfile & \hfuzz=500pt filename & \hfuzz=500pt GNV1B/GNI1B\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileHeader & \hfuzz=500pt filename & \hfuzz=500pt YAML Header, \{epochmin\}, \{epochmax\}, \{epochcount\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileHeader & \hfuzz=500pt filename & \hfuzz=500pt YAML Header, variables: \{epoch...\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileOrbit & \hfuzz=500pt filename & \hfuzz=500pt \\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~satelliteId & \hfuzz=500pt string & \hfuzz=500pt A, B, C or D\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~earthRotation & \hfuzz=500pt \hyperref[earthRotationType]{earthRotation} & \hfuzz=500pt rotation into Earth fixed frame\\
@@ -9782,7 +9800,7 @@ See also \program{GraceL1b2SatelliteTracking}.
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfile & \hfuzz=500pt filename & \hfuzz=500pt KBR1B or LRI1B\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileHeader & \hfuzz=500pt filename & \hfuzz=500pt YAML Header, \{epochmin\}, \{epochmax\}, \{epochcount\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileHeader & \hfuzz=500pt filename & \hfuzz=500pt YAML Header, variables: \{epoch...\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileSatelliteTracking & \hfuzz=500pt filename & \hfuzz=500pt SATELLITETRACKING\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileIonoCorr & \hfuzz=500pt filename & \hfuzz=500pt MISCVALUE\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileLighttime & \hfuzz=500pt filename & \hfuzz=500pt SATELLITETRACKING\\
@@ -9864,7 +9882,7 @@ See also \program{Sinex2StationPosition} and \program{Sinex2StationPostSeismicDe
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileInstrument & \hfuzz=500pt filename & \hfuzz=500pt loop variable is replaced with station name (e.g. wtzz)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileInstrument & \hfuzz=500pt filename & \hfuzz=500pt time series of discontinuities (MISCVALUE), loop variable \$<\$variableLoopStation\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileDiscontinuities & \hfuzz=500pt filename & \hfuzz=500pt SINEX (e.g. ITRF20) station discontinuities\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopStation & \hfuzz=500pt string & \hfuzz=500pt variable name for station loop\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~stationName & \hfuzz=500pt string & \hfuzz=500pt only export these stations\\
@@ -9895,7 +9913,7 @@ Stations can be limited via \config{stationName}, otherwise all stations in \con
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileInstrument & \hfuzz=500pt filename & \hfuzz=500pt loop variable is replaced with station name (e.g. wtzz)\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileInstrument & \hfuzz=500pt filename & \hfuzz=500pt time series of positions (VECTOR3D) for each station, loop variable \$<\$variableLoopStation\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopStation & \hfuzz=500pt string & \hfuzz=500pt variable name for station loop\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileSinexSolution & \hfuzz=500pt filename & \hfuzz=500pt SINEX file\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileSinexDiscontinuities & \hfuzz=500pt filename & \hfuzz=500pt SINEX file\\
@@ -9921,7 +9939,7 @@ from \href{https://ilrs.gsfc.nasa.gov/network/site_procedures/eccentricity.html}
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileStationInfo & \hfuzz=500pt filename & \hfuzz=500pt loop variable is replaced with station name\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileStationInfo & \hfuzz=500pt filename & \hfuzz=500pt platform files, loop variable: \$<\$variableLoopStation\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopStation & \hfuzz=500pt string & \hfuzz=500pt variable name for station loop\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileSinex & \hfuzz=500pt filename & \hfuzz=500pt SINEX file (.snx or .ssc)\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~stationName & \hfuzz=500pt string & \hfuzz=500pt convert only these stations\\
@@ -9994,10 +10012,10 @@ Frame. Journal of Geodesy, 2019. doi: 10.1007/s00190-019-01315-0
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileRangeBias & \hfuzz=500pt filename & \hfuzz=500pt MISCVALUE, variable \{station\} available\\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileSatelliteInfo & \hfuzz=500pt filename & \hfuzz=500pt \\
-\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfile & \hfuzz=500pt filename & \hfuzz=500pt from Rodriguez model\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfileRangeBias & \hfuzz=500pt filename & \hfuzz=500pt MISCVALUE, loop variable: \$<\$variableLoopStation\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopStation & \hfuzz=500pt string & \hfuzz=500pt variable name for station loop\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileSatelliteInfo & \hfuzz=500pt filename & \hfuzz=500pt platform file\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfile & \hfuzz=500pt filename & \hfuzz=500pt from Rodriguez model\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~stationName & \hfuzz=500pt string & \hfuzz=500pt convert only these stations\\
 \hline
 \end{tabularx}
@@ -10016,13 +10034,13 @@ in \program {SlrProcessing}.
 \hline
 Name & Type & Annotation\\
 \hline
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileRangeBiasStation & \hfuzz=500pt filename & \hfuzz=500pt MISCVALUE [m]\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileRangeBiasStationSatellite & \hfuzz=500pt filename & \hfuzz=500pt MISCVALUE [m]\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileTimeBias & \hfuzz=500pt filename & \hfuzz=500pt MISCVALUES(bias [s], drift [s/d])\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileRangeBiasStation & \hfuzz=500pt filename & \hfuzz=500pt MISCVALUE [m], loop variable: \$<\$variableLoopStation\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileRangeBiasStationSatellite & \hfuzz=500pt filename & \hfuzz=500pt MISCVALUE [m], loop variables: \$<\$variableLoopStation\$>\$, \$<\$variableLoopSatellite\$>\$\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~outputfileTimeBias & \hfuzz=500pt filename & \hfuzz=500pt MISCVALUES(bias [s], drift [s/d]), loop variable: \$<\$variableLoopStation\$>\$\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopStation & \hfuzz=500pt string & \hfuzz=500pt variable name for station loop\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~variableLoopSatellite & \hfuzz=500pt string & \hfuzz=500pt variable name for satellite loop\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileSinex & \hfuzz=500pt filename & \hfuzz=500pt SINEX file (.snx)\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileSatelliteId & \hfuzz=500pt filename & \hfuzz=500pt table SP3 and satellite name\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileSatelliteId & \hfuzz=500pt filename & \hfuzz=500pt string table SP3 and satellite name\\
 \hfuzz=500pt\includegraphics[width=1em]{element-unbounded.pdf}~stationName & \hfuzz=500pt string & \hfuzz=500pt convert only these stations\\
 \hline
 \end{tabularx}
@@ -10087,7 +10105,7 @@ See also \program{GraceL1b2StarCamera}.
 Name & Type & Annotation\\
 \hline
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~outputfile & \hfuzz=500pt filename & \hfuzz=500pt SCA1B\\
-\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileHeader & \hfuzz=500pt filename & \hfuzz=500pt YAML Header, \{epochmin\}, \{epochmax\}, \{epochcount\} available\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileHeader & \hfuzz=500pt filename & \hfuzz=500pt YAML Header, variables: \{epoch...\}\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inputfileStarCamera & \hfuzz=500pt filename & \hfuzz=500pt STARCAMERA\\
 \hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inputfileStarCameraFlags & \hfuzz=500pt filename & \hfuzz=500pt MISCVALUES(sca\_id, qual\_rss, qualflg)\\
 \hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~satelliteId & \hfuzz=500pt string & \hfuzz=500pt A, B, C or D\\
@@ -10329,9 +10347,9 @@ Name & Type & Annotation\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~positionX & \hfuzz=500pt double & \hfuzz=500pt [m] ARP in north, east, up or vehicle system\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~positionY & \hfuzz=500pt double & \hfuzz=500pt [m] ARP in north, east, up or vehicle system\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~positionZ & \hfuzz=500pt double & \hfuzz=500pt [m] ARP in north, east, up or vehicle system\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~rotationX & \hfuzz=500pt angle & \hfuzz=500pt [degree] from local/vehicle to left-handed antenna system\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~rotationY & \hfuzz=500pt angle & \hfuzz=500pt [degree] from local/vehicle to left-handed antenna system\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~rotationZ & \hfuzz=500pt angle & \hfuzz=500pt [degree] from local/vehicle to left-handed antenna system\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~rotationX & \hfuzz=500pt angle & \hfuzz=500pt [deg] from local/vehicle to left-handed antenna system\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~rotationY & \hfuzz=500pt angle & \hfuzz=500pt [deg] from local/vehicle to left-handed antenna system\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~rotationZ & \hfuzz=500pt angle & \hfuzz=500pt [deg] from local/vehicle to left-handed antenna system\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~flipX & \hfuzz=500pt boolean & \hfuzz=500pt flip x-axis (after rotation)\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~flipY & \hfuzz=500pt boolean & \hfuzz=500pt flip y-axis (after rotation)\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~flipZ & \hfuzz=500pt boolean & \hfuzz=500pt flip z-axis (after rotation)\\

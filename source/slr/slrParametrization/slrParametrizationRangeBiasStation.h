@@ -73,7 +73,7 @@ inline SlrParametrizationRangeBiasStation::SlrParametrizationRangeBiasStation(Co
   {
     readConfig(config, "name",                name,              Config::OPTIONAL, "parameter.rangeBiasStation", "used for parameter selection");
     readConfig(config, "selectStations",      selectorStations,  Config::MUSTSET,  R"(["all"])", "");
-    readConfig(config, "outputfileRangeBias", fileNameRangeBias, Config::MUSTSET,  "rangeBias_{station}.txt", "variable {station} available");
+    readConfig(config, "outputfileRangeBias", fileNameRangeBias, Config::MUSTSET,  "rangeBias_{station}.txt", "loop variable {station}", {"station"});
     if(isCreateSchema(config)) return;
   }
   catch(std::exception &e)

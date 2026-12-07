@@ -37,8 +37,8 @@ of the station coordinates (\config{estimateTranslation},
 
 The observations at stations coordinates are calculated from
 \configFile{inputfileGriddedData}{griddedData}.
-The input columns are enumerated by \verb|data0|,~\verb|data1|,~\ldots,
-see~\reference{dataVariables}{general.parser:dataVariables}.
+The standard \reference{dataVariables}{general.parser:dataVariables} for gridded data
+are available to select the data columns.
 
 The ellipsoid parameters \config{R} and \config{inverseFlattening} are used
 to define the local frame (north, east, up).

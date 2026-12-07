@@ -35,7 +35,7 @@ class PlotMapProjectionRobinson : public PlotMapProjection
 public:
   PlotMapProjectionRobinson(Config &config)
   {
-    readConfig(config, "centralMeridian", L0, Config::DEFAULT, "0", "central meridian [degree]");
+    readConfig(config, "centralMeridian", L0, Config::DEFAULT, "0", "central meridian [deg]");
   }
 
   std::string scriptEntry(Double width, Double /*height*/) const override
@@ -64,7 +64,7 @@ class PlotMapProjectionMollweide : public PlotMapProjection
 public:
   PlotMapProjectionMollweide(Config &config)
   {
-    readConfig(config, "centralMeridian", L0, Config::DEFAULT, "0", "central meridian [degree]");
+    readConfig(config, "centralMeridian", L0, Config::DEFAULT, "0", "central meridian [deg]");
   }
 
   std::string scriptEntry(Double width, Double /*height*/) const override
@@ -92,8 +92,8 @@ class PlotMapProjectionOrthographic : public PlotMapProjection
 public:
   PlotMapProjectionOrthographic(Config &config)
   {
-    readConfig(config, "lambdaCenter", L0, Config::DEFAULT, "30", "central point [degree]");
-    readConfig(config, "phiCenter",    B0, Config::DEFAULT, "30", "central point [degree]");
+    readConfig(config, "lambdaCenter", L0, Config::DEFAULT, "30", "central point [deg]");
+    readConfig(config, "phiCenter",    B0, Config::DEFAULT, "30", "central point [deg]");
   }
 
   std::string scriptEntry(Double width, Double /*height*/) const override
@@ -125,11 +125,11 @@ public:
     readConfig(config, "lambdaCenter",    L0,              Config::DEFAULT,  "10",   "longitude of central point in degrees");
     readConfig(config, "phiCenter",       B0,              Config::DEFAULT,  "40",   "latitude of central point in degrees");
     readConfig(config, "altitude",        altitude,        Config::DEFAULT,  "1500", "[km]");
-    readConfig(config, "azimuth",         azimuth,         Config::DEFAULT,  "0",    "to the east of north of view [degrees]");
-    readConfig(config, "tilt",            tilt,            Config::DEFAULT,  "0",    "upward tilt of the plane of projection, if negative, then the view is centered on the horizon [degrees]");
-    readConfig(config, "viewpointTwist",  viewpointTwist,  Config::DEFAULT,  "0",    "clockwise twist of the viewpoint [degrees]");
-    readConfig(config, "viewpointWidth",  viewpointWidth,  Config::DEFAULT,  "0",    "width of the viewpoint [degrees]");
-    readConfig(config, "viewpointHeight", viewpointHeight, Config::DEFAULT,  "0",    "height of the viewpoint [degrees]");
+    readConfig(config, "azimuth",         azimuth,         Config::DEFAULT,  "0",    "to the east of north of view [deg]");
+    readConfig(config, "tilt",            tilt,            Config::DEFAULT,  "0",    "upward tilt of the plane of projection, if negative, then the view is centered on the horizon [deg]");
+    readConfig(config, "viewpointTwist",  viewpointTwist,  Config::DEFAULT,  "0",    "clockwise twist of the viewpoint [deg]");
+    readConfig(config, "viewpointWidth",  viewpointWidth,  Config::DEFAULT,  "0",    "width of the viewpoint [deg]");
+    readConfig(config, "viewpointHeight", viewpointHeight, Config::DEFAULT,  "0",    "height of the viewpoint [deg]");
   }
 
   std::string scriptEntry(Double width, Double /*height*/) const override

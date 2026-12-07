@@ -53,7 +53,7 @@ inline SlrParametrizationRangeBiasSatelliteApriori::SlrParametrizationRangeBiasS
   try
   {
     readConfig(config, "selectSatellites",   selectorSatellites, Config::MUSTSET,  R"(["all"])", "");
-    readConfig(config, "inputfileRangeBias", fileNameRangeBias,  Config::MUSTSET,  "", "variable {satellite} available");
+    readConfig(config, "inputfileRangeBias", fileNameRangeBias,  Config::MUSTSET,  "", "loop variable {satellite}", {"satellite"});
     if(isCreateSchema(config)) return;
   }
   catch(std::exception &e)

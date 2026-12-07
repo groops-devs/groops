@@ -30,7 +30,7 @@ GnssParametrizationIonosphereSTEC::GnssParametrizationIonosphereSTEC(Config &con
     readConfig(config, "applyBendingCorrection",  applyBending,      Config::DEFAULT,  "1", "apply ionospheric correction");
     readConfig(config, "magnetosphere",           magnetosphere,     Config::MUSTSET,  "",  "");
     readConfig(config, "nameConstraint",          nameConstraint,    Config::OPTIONAL, "constraint.STEC", "used for parameter selection");
-    readConfig(config, "sigmaSTEC",               exprSigmaSTEC,     Config::DEFAULT,  "0",  "expr. for sigma [TECU] for STEC constraint, variable E (elevation) available");
+    readConfig(config, "sigmaSTEC",               exprSigmaSTEC,     Config::DEFAULT,  "0",  "expr. for sigma [TECU] for STEC constraint, variable: E (elevation)", {"E"});
     if(isCreateSchema(config)) return;
 
     apply1stOrder = TRUE;

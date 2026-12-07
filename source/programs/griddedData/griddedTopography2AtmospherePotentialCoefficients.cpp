@@ -17,13 +17,14 @@ Estimate interior and exterior potential coefficients for atmosphere above digit
 Coefficients for interior $(1/r)^{n+1}$ and exterior ($r^n$) are computed.
 The density of the atmosphere is assumed to be (Sjöberg, 1998)
 \begin{equation}
-\rho_0\left(\frac{R}{R+h}\right)^\nu,
+  \rho_0\left(\frac{R}{R+h}\right)^\nu,
 \end{equation}
 where $R$ is the radial distance of the ellipsoid at each point, $h$ the radial height above the ellipsoid,
 $\rho_0$ is \config{densitySeaLevel} and \config{nu} $\nu$ is a constant factor. The density is integrated
 from \config{radialLowerBound} and \config{upperAtmosphericBoundary} above the ellipsoid.
 The \config{radialLowerBound} is typically the topography and can be computed as expression at every point
-from \configFile{inputfileGriddedData}{griddedData}.
+from \configFile{inputfileGriddedData}{griddedData}. The standard variables for grids
+are available, see~\reference{dataVariables}{general.parser:dataVariables}.
 )";
 
 /***********************************************/
@@ -64,7 +65,7 @@ void GriddedTopography2AtmospherePotentialCoefficients::run(Config &config, Para
     readConfig(config, "inputfileGriddedData",     fileNameInGrid,  Config::MUSTSET,  "",       "Digital Terrain Model");
     readConfig(config, "densitySeaLevel",          rho,             Config::DEFAULT,  "1.225",  "[kg/m**3]");
     readConfig(config, "ny",                       ny,              Config::DEFAULT,  "680",    "Constant for Atmosphere");
-    readConfig(config, "radialLowerBound",         expressionLower, Config::DEFAULT,  "data0",  "expression (variables 'L', 'B', 'height', 'data', and 'area' are taken from the gridded data");
+    readConfig(config, "radialLowerBound",         expressionLower, Config::DEFAULT,  "data0",  "expression (variables: gridded data...)", {"_gridVars"});
     readConfig(config, "upperAtmosphericBoundary", upperBoundary,   Config::DEFAULT,  "11000",  "constant upper bound [m]");
     readConfig(config, "factor",                   factor,          Config::DEFAULT,  "1.0",    "the result is multiplied by this factor, set -1 to subtract the field");
     readConfig(config, "minDegree",                minDegree,       Config::DEFAULT,  "0",      "");

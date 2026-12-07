@@ -18,8 +18,9 @@
 static const char *docstringDigitalFilterFile = R"(
 \subsection{File}
 Read filter coefficients of \eqref{digitalFilterType:arma} from a coefficient file.
-One column might define the index $n$
-of the coefficients $a_n$ and $b_n$ in the other columns.
+One column might define the index $n$ of the coefficients $a_n$ and $b_n$ in the other columns.
+The standard \reference{dataVariables}{general.parser:dataVariables}
+are available to select the data columns of \configFile{inputfileMatrix}{matrix}.
 )";
 #endif
 
@@ -51,13 +52,13 @@ inline DigitalFilterFile::DigitalFilterFile(Config &config)
     FileName fileName;
     ExpressionVariablePtr exprId, exprMA, exprAR;
 
-    readConfig(config, "inputfileMatrix",   fileName,          Config::MUSTSET,   "",      "matrix with filter coefficients");
-    readConfig(config, "index",             exprId,            Config::OPTIONAL, "data0", "index of coefficients (input columns are named data0, data1, ...)");
-    readConfig(config, "bn",                exprMA,            Config::OPTIONAL, "data1", "MA coefficients (moving average) (input columns are named data0, data1, ...)");
-    readConfig(config, "an",                exprAR,            Config::OPTIONAL, "data2", "AR coefficients (autoregressive) (input columns are named data0, data1, ...)");
-    readConfig(config, "backwardDirection", backward,          Config::DEFAULT,   "0",     "apply filter in backward direction");
-    readConfig(config, "inFrequencyDomain", inFrequencyDomain, Config::DEFAULT,   "0",     "apply filter in frequency domain");
-    readConfig(config, "padType",           padType,           Config::MUSTSET,   "",      "");
+    readConfig(config, "inputfileMatrix",   fileName,          Config::MUSTSET,   "",     "matrix with filter coefficients");
+    readConfig(config, "index",             exprId,            Config::OPTIONAL, "data0", "index of coefficients (variables: data...)",            {"_dataVars"});
+    readConfig(config, "bn",                exprMA,            Config::OPTIONAL, "data1", "MA coefficients (moving average) (variables: data...)", {"_dataVars"});
+    readConfig(config, "an",                exprAR,            Config::OPTIONAL, "data2", "AR coefficients (autoregressive) (variables: data...)", {"_dataVars"});
+    readConfig(config, "backwardDirection", backward,          Config::DEFAULT,   "0",    "apply filter in backward direction");
+    readConfig(config, "inFrequencyDomain", inFrequencyDomain, Config::DEFAULT,   "0",    "apply filter in frequency domain");
+    readConfig(config, "padType",           padType,           Config::MUSTSET,   "",     "");
     if(isCreateSchema(config)) return;
 
     Matrix A;

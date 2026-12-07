@@ -48,7 +48,7 @@ inline ParameterSelectorZeros::ParameterSelectorZeros(Config &config)
 {
   try
   {
-    readConfig(config, "count", exprCount, Config::MUSTSET, "", "count of zero parameters (variables: length)");
+    readConfig(config, "count", exprCount, Config::MUSTSET, "", "count of zero parameters (variable: length)", {"length"});
     if(isCreateSchema(config)) return;
   }
   catch(std::exception &e)

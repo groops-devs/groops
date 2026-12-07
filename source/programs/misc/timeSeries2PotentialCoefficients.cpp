@@ -57,11 +57,11 @@ void TimeSeries2PotentialCoefficients::run(Config &config, Parallel::Communicato
     Double      GM, R;
     SphericalHarmonicsNumberingPtr numbering;
 
-    readConfig(config, "outputfilesPotentialCoefficients", fileNameOut,        Config::MUSTSET,  "coeff_{loopTime:%y-%m}.gfc", "for each epoch");
-    readConfig(config, "variableLoopTime",                 nameTime,           Config::OPTIONAL, "loopTime",        "variable with time of each epoch");
-    readConfig(config, "variableLoopIndex",                nameIndex,          Config::OPTIONAL, "",                "variable with index of current epoch (starts with zero)");
-    readConfig(config, "variableLoopCount",                nameCount,          Config::OPTIONAL, "",                "variable with total number of epochs");
-    readConfig(config, "inputfileTimeSeries",              fileNameInstrument, Config::MUSTSET,  "",                "each epoch: multiple data for points (MISCVALUES)");
+    readConfig(config, "outputfilesPotentialCoefficients", fileNameOut,        Config::MUSTSET,  "coeff_{loopTime:%y-%m}.gfc", "for each epoch, variables: <variableLoopTime>, <variableLoopIndex>, <variableLoopCount>", {"_specialVars"});
+    readConfig(config, "variableLoopTime",                 nameTime,           Config::OPTIONAL, "loopTime",        "variable with time of each epoch", {"_defineSpecialVar"});
+    readConfig(config, "variableLoopIndex",                nameIndex,          Config::OPTIONAL, "",                "variable with index of current epoch (starts with zero)", {"_defineSpecialVar"});
+    readConfig(config, "variableLoopCount",                nameCount,          Config::OPTIONAL, "",                "variable with total number of epochs", {"_defineSpecialVar"});
+    readConfig(config, "inputfileTimeSeries",              fileNameInstrument, Config::MUSTSET,  "",                "each epoch: potential coefficients (MISCVALUES)");
     readConfig(config, "startDataFields",                  startData,          Config::DEFAULT,  "0",               "first data column");
     readConfig(config, "minDegree",                        minDegree,          Config::MUSTSET,  "0",               "minimal degree");
     readConfig(config, "maxDegree",                        maxDegree,          Config::MUSTSET,  "",                "maximal degree");

@@ -81,8 +81,8 @@ void GriddedData2PotentialCoefficients::run(Config &config, Parallel::Communicat
 
     readConfig(config, "outputfilePotentialCoefficients", fileNameOut,     Config::MUSTSET,  "",      "one file for each value expression");
     readConfig(config, "inputfileGriddedData",            fileNameGrid,    Config::MUSTSET,  "",      "");
-    readConfig(config, "value",                           exprValue,       Config::MUSTSET,  "data0", "expression to compute values (input columns are named data0, data1, ...)");
-    readConfig(config, "weight",                          exprArea,        Config::MUSTSET,  "area",  "expression to compute values (input columns are named data0, data1, ...)");
+    readConfig(config, "value",                           exprValue,       Config::MUSTSET,  "data0", "expression (variables: gridded data...)", {"_gridVars"});
+    readConfig(config, "weight",                          exprArea,        Config::MUSTSET,  "area",  "expression (variables: gridded data...)", {"_gridVars"});
     readConfig(config, "kernel",                          kernel,          Config::MUSTSET,  "",      "data type of input values");
     readConfig(config, "minDegree",                       minDegree,       Config::DEFAULT,  "0",     "");
     readConfig(config, "maxDegree",                       maxDegree,       Config::MUSTSET,  "",      "");

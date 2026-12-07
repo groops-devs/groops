@@ -90,8 +90,8 @@ The other columns contain the histograms for each arc.</p><p><figure><img class=
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">inputfileInstrument</div></div></td><td>filename</td><td></td></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">selectDataField</div></div></td><td>uint</td><td>select channel for histogram computation</td></tr>
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">binCount</div></div></td><td>uint</td><td>(default: Freedman-Diaconis' choice, maximum of all channels)</td></tr>
-<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">lowerBound</div></div></td><td>expression</td><td>lower bound for bins (default: global minimum, data values outside are ignored)</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">upperBound</div></div></td><td>expression</td><td>upper bound for bins (default: global maximum, data values outside are ignored)</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">lowerBound</div></div></td><td>expression</td><td>lower bound for bins , data values outside are ignored), variables: dataMin, dataMax</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">upperBound</div></div></td><td>expression</td><td>upper bound for bins , data values outside are ignored), variables: dataMin, dataMax</td></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">relative</div></div></td><td>boolean</td><td>output relative frequencies</td></tr>
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">cumulative</div></div></td><td>boolean</td><td>accumulate frequencies</td></tr>
 </table>

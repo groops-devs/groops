@@ -51,8 +51,8 @@ inline MatrixGeneratorShift::MatrixGeneratorShift(Config &config)
   try
   {
     readConfig(config, "matrix",      matrix,       Config::MUSTSET,  "",  "");
-    readConfig(config, "startRow",    exprStartRow, Config::DEFAULT,  "0", "start row (variables: rowsBefore, columnsBefore, rows, columns)");
-    readConfig(config, "startColumn", exprStartCol, Config::DEFAULT,  "0", "start column (variables: rowsBefore, columnsBefore, rows, columns)");
+    readConfig(config, "startRow",    exprStartRow, Config::DEFAULT,  "0", "start row (variables: rowsBefore, columnsBefore, rows, columns)",    {"rows", "columns", "rowsBefore", "columnsBefore"});
+    readConfig(config, "startColumn", exprStartCol, Config::DEFAULT,  "0", "start column (variables: rowsBefore, columnsBefore, rows, columns)", {"rows", "columns", "rowsBefore", "columnsBefore"});
     if(isCreateSchema(config)) return;
   }
   catch(std::exception &e)
