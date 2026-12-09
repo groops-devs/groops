@@ -14,6 +14,7 @@
 #ifndef __GROOPS_XML__
 #define __GROOPS_XML__
 
+#include <map>
 #include "base/importStd.h"
 #include "base/angle.h"
 #include "base/time.h"
@@ -234,7 +235,7 @@ XmlAttrPtr writeAttribute(const XmlNodePtr &node, const std::string &name, const
 /** @brief XmlNode factory.
 * A XML child with @a name is created and is appended to @a parent.
 * @relates XmlNode */
-XmlNodePtr createXmlNode(const XmlNodePtr &parent, const std::string &name);
+XmlNodePtr createXmlNode(const XmlNodePtr &parent, const std::string &name, const std::map<std::string,std::string> &attributes={});
 
 /// @}
 
@@ -266,7 +267,7 @@ template<> inline void XmlAttribute::getValue(std::string &var) const // Spezial
 
 inline XmlNodePtr XmlNode::create(const std::string &name)
 {
-  return XmlNodePtr(new XmlNode(name));
+  return std::make_shared<XmlNode>(name);
 }
 
 /***********************************************/
@@ -413,10 +414,12 @@ inline XmlNodePtr getChild(const XmlNodePtr &parent, const std::string &name, Bo
 
 /***********************************************/
 
-inline XmlNodePtr createXmlNode(const XmlNodePtr &parent, const std::string &name)
+inline XmlNodePtr createXmlNode(const XmlNodePtr &parent, const std::string &name, const std::map<std::string,std::string> &attributes)
 {
   XmlNodePtr child = XmlNode::create(name);
   parent->addChild(child);
+  for(auto &attribute : attributes)
+    writeAttribute(child, attribute.first, attribute.second);
   return child;
 }
 

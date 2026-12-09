@@ -84,8 +84,8 @@ In the second step mathematical expressions are resolved to a number.
 <strong class="groops-config-variable">Variables</strong> (see section <a class="groops-ref" href="general.configFiles.html#variables">variables</a>) can be referenced via their
 name directly for the expression parser or in the form <code>{name}</code> for the text parser.</p><p><h2 id="expression">Mathematical expression parser</h2><p>
 In all input fields that accept numbers (int, uint, double, angle, time) numerical
-expressions are also allowed. Declared variables can be accessed via their name. The following
-operations and functions are defined:
+expressions are also allowed. Declared <strong class="groops-config-variable">variables</strong> can be accessed via their name.
+The following operations and functions are defined:
 <ul>
 
 <li>Constants:    <code>pi()</code>, <code>rho()=180/pi()</code>, <code>nan()</code>, <code>c()</code>: light velocity,
@@ -113,7 +113,7 @@ Condition: <code>if(c,x,y)</code>: If the first argument is true (not 0), the se
 <h2 id="text">Text parser</h2><p>
 Before the mathematical expression parser evaluates the expression, a simple text parser is applied.
 The text parser is used for all input fields (also file names). It scans the text for terms like
-<code>{variable}</code> and replaces it by the text content of the <code>variable</code>.
+<code>{variable}</code> and replaces it by the text content of the <strong class="groops-config-variable">variable</strong>.
 A literal '<code>{</code>' character must be escaped with '<code>#{</code>'.</p><p>The text parser allows regex replacements in the form <code>{text/regex/replace}</code>.
 All matches of <code>regex</code> in the <code>text</code> are replaced by <code>replace</code>.
 Possible <code>{variables}</code> in the three parts are evaluated beforehand.

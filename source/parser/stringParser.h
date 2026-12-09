@@ -20,7 +20,7 @@ static const char *docstringParserText = R"(
 \subsection{Text parser}\label{general.parser:text}
 Before the mathematical expression parser evaluates the expression, a simple text parser is applied.
 The text parser is used for all input fields (also file names). It scans the text for terms like
-\verb|{variable}| and replaces it by the text content of the \verb|variable|.
+\verb|{variable}| and replaces it by the text content of the \configVar{variable}.
 A literal '\verb|{|' character must be escaped with '\verb|#{|'.
 
 The text parser allows regex replacements in the form \verb|{text/regex/replace}|.

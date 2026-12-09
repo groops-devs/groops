@@ -17,7 +17,7 @@
 // Latex documentation
 #define DOCSTRING docstring
 static const char *docstring = R"(
-Put documenation here...
+Put documentation here...
 
 References to other programs with \program{Gravityfield2GriddedData}.
 
