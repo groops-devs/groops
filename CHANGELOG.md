@@ -4,6 +4,7 @@
 - New program:      SatelliteTracking2GraceL1b.
 - New program:      StarCamera2GraceL1b.
 - New class:        ParameterSelector: group.
+- New class:        Border: SatelliteVisibility.
 - New option:       conditionStringContains/MatchPattern: supports wildcards.
 - New option:       DoodsonHarmonicsCalculateAdmittance: added "useOnlyDoodsonForInterpolation".
 - Bugfix:           ConditionFileExist: fixed bug with wildcards.

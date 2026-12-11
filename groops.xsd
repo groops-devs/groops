@@ -119,6 +119,50 @@
 					</xs:sequence>
 				</xs:complexType>
 			</xs:element>
+			<xs:element name="satelliteVisibility">
+				<xs:annotation>
+					<xs:documentation>satellite visibility</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="orbitHeight" type="double" default="20200e3">
+							<xs:annotation>
+								<xs:documentation>[m] satellite&apos;s orbit alitutde</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="inclination" type="angle" default="55">
+							<xs:annotation>
+								<xs:documentation>[deg] inclination of the satellite orbit</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="elevationCutOff" type="angle" minOccurs="0" default="5">
+							<xs:annotation>
+								<xs:documentation>[deg] minimum elevation angle for satellite visibility</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="stationLatitude" type="angle">
+							<xs:annotation>
+								<xs:documentation>[deg] geographic latitude of the station</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="R" type="double" minOccurs="0" default="6378137.0">
+							<xs:annotation>
+								<xs:documentation>[m] major axsis of the ellipsoid/sphere</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="inverseFlattening" type="double" minOccurs="0" default="298.2572221010">
+							<xs:annotation>
+								<xs:documentation>flattening of the ellipsoid, 0: sphere</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="exclude" type="boolean" minOccurs="0" default="0">
+							<xs:annotation>
+								<xs:documentation>dismiss points inside</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
 		</xs:choice>
 	</xs:complexType>
 	<xs:complexType name="conditionType">

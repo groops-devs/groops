@@ -161,6 +161,39 @@ Name & Type & Annotation\\
 \hline
 \end{tabularx}
 
+
+\subsection{SatelliteVisibility}
+Selects skyplot directions for an antenna at a given geographic \config{stationLatitude}
+at Earth surface that can geometrically reach a circular satellite orbit at \config{orbitHeight}
+above the Earth's surface and given \config{inclination}. The resulting boundary defines
+the long-term geometrical visibility envelope.  In this context longitude is interpreted
+as azimuth, measured clockwise from north, and latitude as elevation.
+
+\begin{itemize}
+  \item GPS:     \config{orbitHeight}=\verb|20.200e3|, \config{inclination}=\verb|55|
+  \item Galileo: \config{orbitHeight}=\verb|23.222e3|, \config{inclination}=\verb|56|
+  \item GLONASS: \config{orbitHeight}=\verb|19.140e3|, \config{inclination}=\verb|64.8|
+  \item BeiDou:  \config{orbitHeight}=\verb|21.528e3|, \config{inclination}=\verb|55|
+\end{itemize}
+
+\fig{!hb}{0.4}{skyplot_2026-03-30.graz}{fig:borderSatelliteVisibility}{Skyplot of Graz 2026-03-30 (latitude=$47.07^\circ$), GPS: red, Beidou: orange, Galileo: blue, GLONASS: green, gray area: no-visibility for GLONASS.}
+
+
+\keepXColumns
+\begin{tabularx}{\textwidth}{N T A}
+\hline
+Name & Type & Annotation\\
+\hline
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~orbitHeight & \hfuzz=500pt double & \hfuzz=500pt [m] satellite's orbit alitutde\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~inclination & \hfuzz=500pt angle & \hfuzz=500pt [deg] inclination of the satellite orbit\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~elevationCutOff & \hfuzz=500pt angle & \hfuzz=500pt [deg] minimum elevation angle for satellite visibility\\
+\hfuzz=500pt\includegraphics[width=1em]{element-mustset.pdf}~stationLatitude & \hfuzz=500pt angle & \hfuzz=500pt [deg] geographic latitude of the station\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~R & \hfuzz=500pt double & \hfuzz=500pt [m] major axsis of the ellipsoid/sphere\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~inverseFlattening & \hfuzz=500pt double & \hfuzz=500pt flattening of the ellipsoid, 0: sphere\\
+\hfuzz=500pt\includegraphics[width=1em]{element.pdf}~exclude & \hfuzz=500pt boolean & \hfuzz=500pt dismiss points inside\\
+\hline
+\end{tabularx}
+
 \clearpage
 %==================================
 

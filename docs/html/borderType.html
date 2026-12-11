@@ -135,6 +135,34 @@ Use a negative value to shrink the polygon area.
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">exclude</div></div></td><td>boolean</td><td>dismiss points inside</td></tr>
 </table>
 
+<h2>SatelliteVisibility</h2><p>
+Selects skyplot directions for an antenna at a given geographic <strong class="groops-config-element">stationLatitude</strong>
+at Earth surface that can geometrically reach a circular satellite orbit at <strong class="groops-config-element">orbitHeight</strong>
+above the Earth's surface and given <strong class="groops-config-element">inclination</strong>. The resulting boundary defines
+the long-term geometrical visibility envelope.  In this context longitude is interpreted
+as azimuth, measured clockwise from north, and latitude as elevation.</p><p><ul>
+
+  <li>GPS:     <strong class="groops-config-element">orbitHeight</strong>=<code>20.200e3</code>, <strong class="groops-config-element">inclination</strong>=<code>55</code>
+  </li><li>
+Galileo: <strong class="groops-config-element">orbitHeight</strong>=<code>23.222e3</code>, <strong class="groops-config-element">inclination</strong>=<code>56</code>
+  </li><li>
+GLONASS: <strong class="groops-config-element">orbitHeight</strong>=<code>19.140e3</code>, <strong class="groops-config-element">inclination</strong>=<code>64.8</code>
+  </li><li>
+BeiDou:  <strong class="groops-config-element">orbitHeight</strong>=<code>21.528e3</code>, <strong class="groops-config-element">inclination</strong>=<code>55</code>
+</li></ul>
+</p><p><figure><img class="figure" style="width:40%;" src="../figures/skyplot_2026-03-30.graz.png" alt="skyplot_2026-03-30.graz"><figcaption class="center">Figure: Skyplot of Graz 2026-03-30 (latitude=$47.07^\circ$), GPS: red, Beidou: orange, Galileo: blue, GLONASS: green, gray area: no-visibility for GLONASS.</figcaption></figure>
+</p>
+<table class="table table-hover">
+<tr class="table-primary"><th>Name</th><th>Type</th><th>Annotation</th></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">orbitHeight</div></div></td><td>double</td><td>[m] satellite's orbit alitutde</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">inclination</div></div></td><td>angle</td><td>[deg] inclination of the satellite orbit</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">elevationCutOff</div></div></td><td>angle</td><td>[deg] minimum elevation angle for satellite visibility</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config mustset">stationLatitude</div></div></td><td>angle</td><td>[deg] geographic latitude of the station</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">R</div></div></td><td>double</td><td>[m] major axsis of the ellipsoid/sphere</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">inverseFlattening</div></div></td><td>double</td><td>flattening of the ellipsoid, 0: sphere</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-0"><div class="h-100 config optional">exclude</div></div></td><td>boolean</td><td>dismiss points inside</td></tr>
+</table>
+
         </div>
     </main>
 </body>
