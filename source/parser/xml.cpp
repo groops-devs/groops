@@ -214,8 +214,13 @@ XmlNodePtr XmlNode::read(std::istream &stream)
       if(status!=XML_STATUS_OK)
       {
         std::stringstream ss;
+#if XML_MAJOR_VERSION > 2 || (XML_MAJOR_VERSION == 2 && XML_MINOR_VERSION >= 9)
+        ss<<"Parser Error in row "<<XML_GetCurrentLineNumber64(expatParser);
+        ss<<", column "<<XML_GetCurrentColumnNumber64(expatParser);
+#else
         ss<<"Parser Error in row "<<XML_GetCurrentLineNumber(expatParser);
         ss<<", column "<<XML_GetCurrentColumnNumber(expatParser);
+#endif
         ss<<": "<<XML_ErrorString(XML_GetErrorCode(expatParser));
         throw(Exception(ss.str()));
       }
