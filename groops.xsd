@@ -26735,6 +26735,9 @@
 		<xs:annotation>
 			<xs:documentation>GROOPS (Gravity Recovery Object Oriented Programming System)</xs:documentation>
 			<xs:appinfo>rename: programme = program</xs:appinfo>
+			<xs:appinfo>
+				<gitHash>3c4620718d446478a35ccfc7a708f8d479d1f0ed</gitHash>
+			</xs:appinfo>
 		</xs:annotation>
 		<xs:complexType>
 			<xs:sequence>
