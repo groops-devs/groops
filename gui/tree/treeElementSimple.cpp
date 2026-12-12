@@ -13,11 +13,10 @@
 #include <QtDebug>
 #include <QJsonDocument>
 #include <QJsonArray>
+#include <QLocale>
 #include "base/importGroops.h"
 #include "tree/tree.h"
 #include "tree/treeElement.h"
-#include "tree/treeElementComplex.h"
-#include "tree/treeElementGlobal.h"
 #include "tree/treeItem.h"
 #include "tree/treeElementSimple.h"
 
@@ -43,7 +42,7 @@ TreeElementSimple::TreeElementSimple(Tree *tree, TreeElementComplex *parentEleme
       // catch arrays in default
       QJsonArray defaultArray = QJsonDocument::fromJson(defaultValue.toUtf8()).array();
       if(!defaultArray.isEmpty())
-        defaultValue = defaultArray.last().toString();
+        defaultValue = defaultArray.last().isDouble() ? QString::number(defaultArray.last().toDouble(), 'g', QLocale::FloatingPointShortest) : defaultArray.last().toString();
       insertNewValue(defaultValue, false);
     }
 
@@ -76,41 +75,19 @@ XmlNodePtr TreeElementSimple::createXmlTree(bool createRootEvenIfEmpty) const
 
 /***********************************************/
 
-void TreeElementSimple::setSelectedIndex(int index)
+QSet<QString> TreeElementSimple::updateVariables(Variables &variables, const QSet<QString> &specialVariables)
 {
-  try
-  {
-    TreeElement::setSelectedIndex(index);
-    if(parentElement)
-      parentElement->updateParserResultsInScope();
-  }
-  catch(std::exception &e)
-  {
-    GROOPS_RETHROW(e);
-  }
-}
+  TreeElement::updateVariables(variables, specialVariables);
 
-/***********************************************/
+  const QString resultNew = parseExpression((isLinked()) ? "{"+selectedValue()+"}" : selectedValue(), this->variables.varList);
+  if((resultNew != result) && item())
+    item()->updateValue();
+  result = resultNew;
 
-VariableListPtr TreeElementSimple::updateParserResults(VariableListPtr varList, Bool addVariableInReturn)
-{
-  TreeElement::updateParserResults(varList, false);
+  if(!label().isEmpty() && !disabled()) // variable -> add to list
+    variables.setVariable(label(), getLinkType(type()), isLinked() ? "{"+selectedValue()+"}" : selectedValue(), selectedResult());
 
-  QString resultNew = parseExpression((isLinked()) ? "{"+selectedValue()+"}" : selectedValue(), *varList);
-  if(resultNew != result)
-  {
-    result = resultNew;
-    if(item())
-      item()->updateValue();
-  }
-
-  if(!addVariableInReturn || label().isEmpty() || disabled()) // is not variable?
-    return varList;
-
-  // variable -> add to list
-  auto varListNew = std::make_shared<VariableList>(*varList); // make copy
-  varListNew->setVariable(label().toStdString(), (isLinked() ? "{"+selectedValue()+"}" : selectedValue()).toStdString());
-  return std::const_pointer_cast<const VariableList>(varListNew);
+  return QSet<QString>();
 }
 
 /***********************************************/
@@ -122,10 +99,13 @@ QString TreeElementSimple::parseExpression(const QString &text, const VariableLi
   {
     bool resolved = true;
     result = QString::fromStdString(StringParser::parse(name().toStdString(), text.toStdString(), varList, resolved));
-    if(resolved && QStringList({"bool", "int", "uint", "double", "angle", "time", "expression"}).contains(type())) // only numerical values
+    if(!resolved)
+      return text;
+    if(getLinkType(type()) == "number_") // only numerical values
     {
-      Double d = ExpressionVariable::parse(result.toStdString(), varList);
-      result.setNum(d, 'f', 7).remove(QRegularExpression("0+$")).remove(QRegularExpression("\\.$")); // %.7f with trailing zeros removed
+      if(xsdElement &&  !xsdElement->variables.filter("_define").isEmpty())
+        result = result.section('=', 1); // element defines a new variable: name[=expression]
+      result = QString::number(ExpressionVariable::parse(result.toStdString(), varList), 'g', 8);
     }
   }
   catch(std::exception &/*e*/)
@@ -148,6 +128,44 @@ bool TreeElementSimple::overwrite(const QString &type, XmlNodePtr xmlNode, bool 
     if(baseOverwrite(xmlNode, contentOnly))
       changeSelectedValue(xmlNode->getText());
     tree->undoStack->endMacro();
+    return true;
+  }
+  catch(std::exception &e)
+  {
+    GROOPS_RETHROW(e);
+  }
+}
+
+/***********************************************/
+
+bool TreeElementSimple::renamedLink(const QString &oldLabel, const QString &newLabel)
+{
+  try
+  {
+    if(!TreeElement::renamedLink(oldLabel, newLabel))
+      return false;
+
+    // is variable hidden by loop/local variables?
+    auto iter = variables.varTypesValues.constFind(oldLabel);
+    if(iter != variables.varTypesValues.constEnd() && ((iter->second == "{loopVariable}") || (iter->second == "{localVariable}")))
+      return true;
+
+    // find variable with oldLabel
+    QRegularExpression regExp;
+    QString replaceStr;
+    if((getLinkType(type()) == "number_") && xsdElement &&  !xsdElement->variables.filter("_define").isEmpty()) // element defines a new variable: name[=expression]
+      regExp.setPattern("(?:=|\\G(?!^)).*?\\K\\b"+oldLabel+"\\b(?!\\s*\\()"); // match oldLabel (complete word) somwewhere after first =, that is not followed by an (
+    else if(getLinkType(type()) == "number_")
+      regExp.setPattern("\\b"+oldLabel+"\\b(?!\\s*\\()"); // match oldLabel (complete word) that is not followed by an (
+    else if(getLinkType(type()) == "string_")
+      regExp.setPattern("(?<=\\{)"+oldLabel+"\\b");       // match oldLabel (complete word) that is preceded by an {
+    else
+      return true;
+
+    QString text = selectedValue();
+    text.replace(regExp, newLabel);
+    if(text != selectedValue()) // change?
+      changeSelectedValue(text);
     return true;
   }
   catch(std::exception &e)

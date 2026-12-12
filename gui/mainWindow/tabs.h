@@ -13,10 +13,10 @@
 #ifndef __GROOPSGUI__TABS__
 #define __GROOPSGUI__TABS__
 
+#include <array>
 #include <QTabWidget>
 #include <QTabBar>
-#include <QFrame>
-#include <QLabel>
+#include <QList>
 #include <QSettings>
 #include "base/importGroops.h"
 #include "mainWindow/mainWindow.h"
@@ -34,14 +34,15 @@ class TabEnvironment : public QTabWidget
   ActionList  actionList;
   QSettings   settings;
   QUndoGroup *undoGroup;
-  int         newFileCounter;
-  bool        isFullyLoaded;
+  int         newFileCounter = 0;
+  bool        isFullyLoaded  = false;
+  bool        isApplyingColumnWidths = false;
+  std::array<double, 3> relativeColumnWidth; // width of the first tree columns relative to the widget width
 
   friend class TabBar;
 
 public:
-  TabEnvironment(QWidget *parent, ActionList *actionList, QUndoGroup *undoGroup);
- ~TabEnvironment();
+  TabEnvironment(QWidget *parent, const ActionList &actionList, QUndoGroup *undoGroup);
 
   /** @brief Get the current selected tree. */
   Tree *currentTree() const;
@@ -50,7 +51,10 @@ public:
   void setCurrentTree(Tree *tree);
 
   /** @brief List of all trees. */
-  QVector<Tree*> trees() const;
+  QList<Tree*> trees() const;
+
+  /** @brief Saves the column widths in the settings. */
+  void saveSettings();
 
 private:
   Tree *treeAt(int index) const;
@@ -60,16 +64,25 @@ private:
   * @return success? */
   bool newTab(const QString &fileName);
 
+  /** @brief Sets the column widths of @a tree from relativeColumnWidth. */
+  void applyColumnWidths(Tree *tree);
+
 public slots:
   /** @brief Creates a new empty tab.
   * @return success? */
   bool fileNew() {return newTab(QString());}
 
-  /** @brief Open the file with @a fileName.
+  /** @brief Open the file with @a fileName in a new tab.
   * If @a fileName is empty a file selector is opened.
-  * The user is asked to save the old file before if necessary.
+  * If the file is already opened in another tab, this tab is selected instead.
   * @return success? */
   bool fileOpen(const QString &fileName = QString());
+
+  /** @brief Open the file with @a fileName in the current tab.
+  * If the file is already opened in another tab, this tab is selected instead.
+  * The user is asked to save the old file before if necessary.
+  * @return success? */
+  bool fileOpenReplaceInTab(const QString &fileName);
 
   /** @brief Reload the file.
   * The user is asked to save the file before if necessary.
@@ -103,7 +116,7 @@ protected:
 
 private slots:
   void treeSectionResized(int logicalIndex, int /*oldSize*/, int newSize);
-  void treeFileChanged(const QString &/*caption*/, const QString &/*fileName*/, bool /*isClean*/);
+  void treeFileChanged(const QString &/*caption*/, const QString &fileName, bool isClean);
   void tabClose(int index);
   void tabChanged(int index);
 };
@@ -116,21 +129,24 @@ class TabBar : public QTabBar
   Q_OBJECT
 
 public:
-  TabBar(TabEnvironment *tabEnvironment);
+  explicit TabBar(TabEnvironment *tabEnvironment);
 
-public slots:
-  void contextMenuEvent(QContextMenuEvent *e);
-  void mouseDoubleClickEvent(QMouseEvent *e);
+protected:
+  void contextMenuEvent(QContextMenuEvent *e) override;
+  void mouseDoubleClickEvent(QMouseEvent *e) override;
+  void dragEnterEvent(QDragEnterEvent *event) override;
+  void dragMoveEvent(QDragMoveEvent *event) override;
+  void dropEvent(QDropEvent *event) override;
+  void mousePressEvent(QMouseEvent *event) override;
+  void mouseMoveEvent(QMouseEvent *event) override;
 
 private:
   TabEnvironment *tabEnvironment;
   QPoint dragStartPosition;
 
-  void dragEnterEvent(QDragEnterEvent *event);
-  void dragMoveEvent(QDragMoveEvent *event);
-  void dropEvent(QDropEvent *event);
-  void mousePressEvent(QMouseEvent *event);
-  void mouseMoveEvent(QMouseEvent *event);
+  /** @brief Opens the file of tab @a index in a new instance of the GUI.
+  * @return success? */
+  bool openInNewWindow(int index);
 };
 
 /***********************************************/

@@ -13,10 +13,11 @@
 #include <QtDebug>
 #include <QComboBox>
 #include <QLineEdit>
-#include <QHeaderView>
+#include <QPointer>
 #include "base/importGroops.h"
 #include "base/xml.h"
 #include "base/schema.h"
+#include "tree/variableCompleter.h"
 #include "tree/tree.h"
 #include "tree/treeItem.h"
 #include "tree/treeElementComplex.h"
@@ -30,6 +31,8 @@
 #include "tree/treeElementProgram.h"
 #include "tree/treeElementAdd.h"
 #include "tree/treeElementLoopCondition.h"
+#include "tree/treeElementUnknown.h"
+#include "tree/treeElementInputfileVariables.h"
 #include "tree/treeElement.h"
 
 /***********************************************/
@@ -43,23 +46,28 @@ TreeElement::UndoCommand::UndoCommand(TreeElement *_treeElement, const QString &
 /***********************************************/
 
 TreeElement *TreeElement::newTreeElement(Tree *tree, TreeElementComplex *parentElement, XsdElementPtr xsdElement, const QString &defaultOverride,
-                                         XmlNodePtr xmlNode, bool fillWithDefaults)
+                                         XmlNodePtr xmlNode, bool fillWithDefaults, const QStringList &parentFileNames)
 {
   try
   {
-    if(xsdElement->complex)
+    if(!xsdElement)
+      return new TreeElementUnknown(tree, parentElement, xmlNode);
+
+    if(!xsdElement->complex.expired())
     {
-      if((xsdElement->complex->type=="sequence") && xsdElement->names.contains("global"))
-        return new TreeElementGlobal(tree, parentElement, xsdElement, xmlNode);
+      if((xsdElement->complex.lock()->type=="sequence") && xsdElement->names.contains("global"))
+        return new TreeElementGlobal(tree, parentElement, xsdElement, xmlNode, parentFileNames);
       if((xsdElement->type=="programType") || (xsdElement->type== "programmeType"))
         return new TreeElementProgram(tree, parentElement, xsdElement, defaultOverride, xmlNode, fillWithDefaults);
-      if(xsdElement->complex->type=="sequence")
-        return new TreeElementSequence(tree, parentElement, xsdElement, defaultOverride, xmlNode, fillWithDefaults);
-      if(xsdElement->complex->type=="choice")
-        return new TreeElementChoice(tree, parentElement, xsdElement, defaultOverride, xmlNode, fillWithDefaults);
+      if(xsdElement->complex.lock()->type=="sequence")
+        return new TreeElementSequence(tree, parentElement, xsdElement, defaultOverride, xmlNode, fillWithDefaults, parentFileNames);
+      if(xsdElement->complex.lock()->type=="choice")
+        return new TreeElementChoice(tree, parentElement, xsdElement, defaultOverride, xmlNode, fillWithDefaults, false);
       throw(Exception("unknown complex element"));
     }
 
+    if(xsdElement->type=="inputfileVariables")
+      return new TreeElementInputfileVariables(tree, parentElement, xsdElement, xmlNode, parentFileNames);
     if(xsdElement->type=="boolean")
       return new TreeElementBool(tree, parentElement, xsdElement, defaultOverride, xmlNode, fillWithDefaults);
     if(xsdElement->type=="filename")
@@ -78,27 +86,14 @@ TreeElement *TreeElement::newTreeElement(Tree *tree, TreeElementComplex *parentE
 /***********************************************/
 
 TreeElement::TreeElement(Tree *tree, TreeElementComplex *parentElement, XsdElementPtr xsdElement, const QString &defaultOverride, XmlNodePtr xmlNode)
+                        : QObject(parentElement), tree(tree), parentElement(parentElement), xsdElement(xsdElement)
 {
   try
   {
-    this->tree             = tree;
-    this->parentElement    = parentElement;
-    this->xsdElement       = xsdElement;
     if(xsdElement)
       this->defaultValue = QString (xsdElement->defaultValue);
     if(!defaultOverride.isEmpty())
-      this->defaultValue   = defaultOverride;
-    this->_selectedIndex   = -1;
-    this->_brokenLinkIndex = -1;
-    this->_valueCount      = 0;
-    this->_pushComment     = false;
-    this->loop             = nullptr;
-    this->condition        = nullptr;
-    this->_disabled        = false;
-    this->_elementAdd      = nullptr;
-    this->_item            = nullptr;
-    this->comboBox         = nullptr;
-
+      this->defaultValue = defaultOverride;
     if(xsdElement)
       _name = _schemaName = xsdElement->names.front();
 
@@ -120,7 +115,7 @@ TreeElement::TreeElement(Tree *tree, TreeElementComplex *parentElement, XsdEleme
           xmlLoop = XmlNode::create("loopType");
           writeAttribute(xmlLoop, "link", loopLabel);
         }
-        loop = new TreeElementLoopCondition(tree, this, tree->xsdElementLoop, xmlLoop);
+        loop = new TreeElementLoopCondition(tree, this, tree->schema().loop, xmlLoop);
       }
 
       QString conditionLabel;
@@ -135,7 +130,7 @@ TreeElement::TreeElement(Tree *tree, TreeElementComplex *parentElement, XsdEleme
           xmlCondition = XmlNode::create("conditionType");
           writeAttribute(xmlCondition, "link", conditionLabel);
         }
-        condition = new TreeElementLoopCondition(tree, this, tree->xsdElementCondition, xmlCondition);
+        condition = new TreeElementLoopCondition(tree, this, tree->schema().condition, xmlCondition);
       }
 
       readAttribute(xmlNode, "label",   _label);
@@ -165,9 +160,27 @@ TreeElement::TreeElement(Tree *tree, TreeElementComplex *parentElement, XsdEleme
 TreeElement::~TreeElement()
 {
   removeItem();
-  delete loop;
-  delete condition;
   setElementAdd(nullptr);
+}
+
+/***********************************************/
+
+QString TreeElement::annotation() const
+{
+  if(!label().isEmpty())
+    return "variable ("+_name+")";
+  if(xsdElement)
+    return xsdElement->annotation;
+  return QString();
+}
+
+/***********************************************/
+
+bool TreeElement::isEditable() const
+{
+  if(item() && !item()->isEditable())
+    return false;
+  return _isEditable && (!parentElement || parentElement->isEditable());
 }
 
 /***********************************************/
@@ -254,10 +267,12 @@ int TreeElement::findLinkIndex(const QString &value) const
 
 class TreeElement::UndoCommandChangeSelectedIndex : public TreeElement::UndoCommand
 {
-  int index;
+  QString value;
+  bool    isLink;
 public:
-  UndoCommandChangeSelectedIndex(TreeElement *treeElement, int index) : UndoCommand(treeElement, "change"), index(index)
-      {setText("change "+treeElement->name()+" from "+treeElement->selectedValue()+" to "+treeElement->_valueList[index]);}
+  UndoCommandChangeSelectedIndex(TreeElement *treeElement, int index)
+    : UndoCommand(treeElement, "change"), value(treeElement->_valueList[index]), isLink(index >= treeElement->_valueCount)
+      {setText("change "+treeElement->name()+" from "+treeElement->selectedValue()+" to "+value);}
   void redo();
   void undo() {redo();}
 };
@@ -271,9 +286,13 @@ void TreeElement::UndoCommandChangeSelectedIndex::redo()
     if(treeElement->item())
       tree->setSelectedItem(treeElement->item());
 
-    int indexOld = treeElement->selectedIndex();
-    treeElement->setSelectedIndex(index);
-    index = indexOld;
+    const QString valueOld  = treeElement->selectedValue();
+    const bool    isLinkOld = treeElement->isLinked();
+    treeElement->setSelectedIndex(isLink ? treeElement->insertNewLink(value) : treeElement->insertNewValue(value, true/*prepend*/));
+    value  = valueOld;
+    isLink = isLinkOld;
+    if(treeElement->parentElement)
+      treeElement->parentElement->updateVariablesInScope();
     tree->treeChanged();
   }
   catch(std::exception &e)
@@ -313,15 +332,7 @@ void TreeElement::changeSelectedLink(const QString &link)
 {
   try
   {
-    int selectedIndex = findLinkIndex(link);
-    if(selectedIndex < 0)
-    {
-      selectedIndex = _valueList.size();
-      _valueList.push_back(link);
-      if(comboBox)
-        comboBox->insertItem(comboBox->count(), QIcon(":/icons/scalable/link.svg"), link);
-    }
-    changeSelectedIndex(selectedIndex);
+    changeSelectedIndex(insertNewLink(link));
   }
   catch(std::exception &e)
   {
@@ -355,6 +366,28 @@ void TreeElement::setSelectedIndex(int index)
       comboBox->setCurrentIndex(_selectedIndex);
       comboBoxSetToolTip();
     }
+  }
+  catch(std::exception &e)
+  {
+    GROOPS_RETHROW(e);
+  }
+}
+
+/***********************************************/
+
+int TreeElement::insertNewLink(const QString &link)
+{
+  try
+  {
+    int index = findLinkIndex(link);
+    if(index < 0)
+    {
+      index = _valueList.size();
+      _valueList.push_back(link);
+      if(comboBox)
+        comboBox->insertItem(comboBox->count(), QIcon(":/icons/scalable/link.svg"), link);
+    }
+    return index;
   }
   catch(std::exception &e)
   {
@@ -419,11 +452,116 @@ int TreeElement::insertNewValue(const QString &value, bool prepend)
 
 /***********************************************/
 
-VariableListPtr TreeElement::updateParserResults(VariableListPtr varList, Bool /*addVariableInReturn*/)
+void TreeElement::Variables::setVariable(const QString &name, const QString &linkType, const QString &value, const QString &result)
 {
-  if(loop)      loop->updateParserResults(varList, false);
-  if(condition) condition->updateParserResults(varList, false);
-  return varList;
+  varList.setVariable(name.toStdString(), value.toStdString());
+  varTypesValues[name] = {linkType, value};
+  if(!result.isEmpty() && (result != value) && (result != "{"+value+"}"))
+    varTypesValues[name].second += "   [="+result+"]";
+}
+
+/***********************************************/
+
+QSet<QString> TreeElement::updateVariables(Variables &variables, const QSet<QString> &specialVariables)
+{
+  this->variables = variables;
+  this->variables.varTypesValues.remove(label()); // should not link to itself
+  this->variables.linkTypes.remove(label());
+
+  // loop and conditions
+  QSet<QString> newLoopVariables;
+  if(loop)      newLoopVariables = loop->updateVariables(this->variables, {});
+  if(condition) condition->updateVariables(this->variables, {});
+  for(auto &varLoop : newLoopVariables)
+    this->variables.setVariable(varLoop, "number_", "{loopVariable}");
+
+  // add local variables
+  if(xsdElement)
+    for(auto &var : xsdElement->variables)
+    {
+      if(!var.startsWith("_"))
+        this->variables.setVariable(var, "number_", "{localVariable}");
+      if(var == "_specialVars")
+        for(const QString &name : specialVariables)
+          this->variables.setVariable(name, "number_", "{localVariable}");
+      if(var == "_epochVars")
+      {
+        for(const QString &name : QStringList
+           {"index", "epoch", "epochcount", "epochmin", "epochmax", "epochsum", "epochmean",
+            "epochrms", "epochstd", "epochmedian", "epochmad", "epochstep"})
+          this->variables.setVariable(name, "number_", "{localVariable}");
+      }
+      if((var == "_dataVars") || (var == "_gridVars"))
+      {
+        for(const QString &name : QStringList
+           {"index", "data0", "data0count", "data0min", "data0max", "data0sum", "data0mean",
+            "data0rms", "data0std", "data0median", "data0mad", "data0step"})
+          this->variables.setVariable(name, "number_", "{localVariable}");
+      }
+      if(var == "_gridVars")
+      {
+        for(const QString &name : QStringList
+           {"longitude", "latitude", "height", "cartesianX", "cartesianY", "cartesianZ",
+            "area", "data0wmean", "data0wrms", "data0wstd"})
+          this->variables.setVariable(name, "number_", "{localVariable}");
+      }
+    }
+
+  // is variable?
+  const QString linkType = getLinkType(type());
+  if(!label().isEmpty() && !disabled())
+    variables.linkTypes[label()] = linkType;
+
+  // find all links
+  QStringList linkList;
+  for(auto iter = this->variables.linkTypes.keyValueBegin(); iter != this->variables.linkTypes.keyValueEnd(); iter++)
+    if((iter->first != label()) && (iter->second == linkType)) // should not linked to self
+      linkList.push_back(iter->first);
+  linkList.sort();
+
+  QString selectedLink;
+  if(isLinked())
+    selectedLink = selectedValue();
+
+  // remove all links and refill
+  while(_valueList.size() > _valueCount)
+    _valueList.removeAt(_valueCount);
+  _valueList<<linkList;
+  if(comboBox)
+  {
+    while(comboBox->count() > _valueCount)
+      comboBox->removeItem(_valueCount);
+    for(const QString &link : linkList)
+      comboBox->insertItem(comboBox->count(), QIcon(":/icons/scalable/link.svg"), link);
+  }
+
+  // restore selected link
+  _brokenLinkIndex = -1;
+  if(!selectedLink.isEmpty())
+  {
+    int selectedIndex = findLinkIndex(selectedLink);
+    if(selectedIndex < 0) // broken link
+    {
+      selectedIndex = _valueList.size();
+      _brokenLinkIndex = selectedIndex;
+      _valueList.push_back(selectedLink);
+      if(comboBox)
+        comboBox->insertItem(comboBox->count(), QIcon(":/icons/scalable/link-broken.svg"), selectedLink);
+    }
+    setSelectedIndex(selectedIndex);
+    if(comboBox && (comboBox->currentIndex() != selectedIndex))
+    {
+      comboBox->setCurrentIndex(selectedIndex);
+      comboBoxSetToolTip();
+    }
+    if(item())
+      item()->updateValue();
+  }
+
+  if(comboBox && comboBox->lineEdit())
+    VariableCompleter::updateVariables(comboBox->lineEdit(), this->variables);
+
+  return QSet<QString>();
 }
 
 /***********************************************/
@@ -431,111 +569,10 @@ VariableListPtr TreeElement::updateParserResults(VariableListPtr varList, Bool /
 QString TreeElement::getLinkType(const QString &type)
 {
   static const QStringList numberList({"int", "uint", "double", "angle", "boolean", "time", "expression"});
-  static const QStringList stringList({"string", "filename", "gnssType", "doodson"});
+  static const QStringList stringList({"string", "filename", "gnssType", "doodson", "inputfileVariables"});
   if(numberList.contains(type)) return QString("number_");
   if(stringList.contains(type)) return QString("string_");
   return type;
-}
-
-/***********************************************/
-
-void TreeElement::updateLinks(QMap<QString, QString> &labelTypes)
-{
-  try
-  {
-    if(loop)      {auto labelTypesLocal = labelTypes; loop->updateLinks(labelTypesLocal);}
-    if(condition) {auto labelTypesLocal = labelTypes; condition->updateLinks(labelTypesLocal);}
-
-    QString linkType = getLinkType(type());
-    if(!label().isEmpty() && !disabled())
-      labelTypes[label()] = linkType;
-
-    // find all links
-    QStringList linkList;
-    for(auto iter = labelTypes.keyValueBegin(); iter != labelTypes.keyValueEnd(); iter++)
-      if((iter->first != label()) && (iter->second == linkType)) // should not linked to self
-        linkList.push_back(iter->first);
-    linkList.sort();
-
-    QString selectedLink;
-    if(isLinked())
-      selectedLink = selectedValue();
-
-    // remove all links and refill
-    while(_valueList.size() > _valueCount)
-      _valueList.removeAt(_valueCount);
-    _valueList<<linkList;
-    if(comboBox)
-    {
-      while(comboBox->count() > _valueCount)
-        comboBox->removeItem(_valueCount);
-      for(const QString &link : linkList)
-        comboBox->insertItem(comboBox->count(), QIcon(":/icons/scalable/link.svg"), link);
-    }
-
-    // restore selected link
-    _brokenLinkIndex = -1;
-    if(!selectedLink.isEmpty())
-    {
-      int selectedIndex = findLinkIndex(selectedLink);
-      if(selectedIndex < 0) // broken link
-      {
-        selectedIndex = _valueList.size();
-        _brokenLinkIndex = selectedIndex;
-        _valueList.push_back(selectedLink);
-        if(comboBox)
-          comboBox->insertItem(comboBox->count(), QIcon(":/icons/scalable/link-broken.svg"), selectedLink);
-      }
-      setSelectedIndex(selectedIndex);
-      if(comboBox && (comboBox->currentIndex() != selectedIndex))
-      {
-        comboBox->setCurrentIndex(selectedIndex);
-        comboBoxSetToolTip();
-      }
-
-      if(item())
-        item()->updateValue();
-    }
-  }
-  catch(std::exception &e)
-  {
-    GROOPS_RETHROW(e);
-  }
-}
-
-
-/***********************************************/
-/***********************************************/
-
-bool TreeElement::renamedLink(const QString &oldLabel, const QString &newLabel)
-{
-  try
-  {
-    // Is this a new variable with same name (hide scope of renamed)
-    if(label() == oldLabel)
-      return false;
-
-    if(loop)      loop->renamedLink(oldLabel, newLabel);
-    if(condition) condition->renamedLink(oldLabel, newLabel);
-
-    // is this link in the list?
-    int index = findLinkIndex(oldLabel);
-    if(index < 0)
-      return true;
-
-    // replace label
-    _valueList.replace(index, newLabel);
-    if(item())
-      item()->updateValue();
-    if(comboBox && (index < comboBox->count()))
-      comboBox->setItemText(index, newLabel);
-
-    return true;
-  }
-  catch(std::exception &e)
-  {
-    GROOPS_RETHROW(e);
-  }
 }
 
 /***********************************************/
@@ -645,8 +682,9 @@ bool TreeElement::baseOverwrite(XmlNodePtr xmlNode, bool contentOnly)
         xmlLoop = XmlNode::create("loopType");
         writeAttribute(xmlLoop, "link", loopLabel);
       }
-      if(canSetLoop())
-        loop = new TreeElementLoopCondition(tree, this, tree->xsdElementLoop, xmlLoop);
+      if(loop)
+        removeLoopOrCondition(loop);
+      setLoop(xmlLoop);
     }
 
     if(!conditionLabel.isEmpty())
@@ -659,8 +697,9 @@ bool TreeElement::baseOverwrite(XmlNodePtr xmlNode, bool contentOnly)
         xmlCondition = XmlNode::create("conditionType");
         writeAttribute(xmlCondition, "link", conditionLabel);
       }
-      if(canSetCondition())
-        condition = new TreeElementLoopCondition(tree, this, tree->xsdElementCondition, xmlCondition);
+      if(condition)
+        removeLoopOrCondition(condition);
+      setCondition(xmlCondition);
     }
   }
 
@@ -682,6 +721,7 @@ public:
   UndoCommandSetLoop(TreeElement *treeElement, TreeElementLoopCondition *loop)
     : UndoCommand(treeElement, (loop ? "set loop for" : "remove loop from")),
       loop(loop) {}
+ ~UndoCommandSetLoop() {delete loop;} // the loop not inserted in the tree
 
   void redo();
   void undo() {redo();}
@@ -696,26 +736,21 @@ void TreeElement::UndoCommandSetLoop::redo()
     if(treeElement->item())
       tree->setSelectedItem(treeElement->item());
 
+    if(treeElement->loop)
+      treeElement->loop->removeItem();
     std::swap(loop, treeElement->loop);
 
-    if(treeElement->loop && treeElement->parentElement)
-    {
-      treeElement->parentElement->updateParserResultsInScope();
-      treeElement->parentElement->updateLinksInScope();
-      tree->treeChanged();
-    }
+    if(treeElement->parentElement) // loop variables added or removed
+      treeElement->parentElement->updateVariablesInScope();
+    tree->treeChanged();
 
     if(treeElement->item())
     {
       if(treeElement->loop)
       {
-        treeElement->loop->createItem(treeElement->item(), nullptr/*after*/);
+        treeElement->loop->createItem(treeElement->item(), nullptr/*after*/, treeElement->isEditable());
         tree->setSelectedItem(treeElement->loop->item());
       }
-      else
-        loop->removeItem();
-
-      treeElement->item()->updateIcon();
       treeElement->item()->updateName();
     }
   }
@@ -729,19 +764,19 @@ void TreeElement::UndoCommandSetLoop::redo()
 
 bool TreeElement::canSetLoop() const
 {
-  if(loop || !label().isEmpty())
+  if(!isEditable() || loop || !label().isEmpty())
     return false;
   return unbounded();
 }
 
 /***********************************************/
 
-void TreeElement::setLoop()
+void TreeElement::setLoop(XmlNodePtr xmlNode)
 {
   try
   {
     if(canSetLoop())
-      tree->undoStack->push(new UndoCommandSetLoop(this, new TreeElementLoopCondition(tree, this, tree->xsdElementLoop, nullptr)));
+      tree->undoStack->push(new UndoCommandSetLoop(this, new TreeElementLoopCondition(tree, this, tree->schema().loop, xmlNode)));
   }
   catch(std::exception &e)
   {
@@ -760,6 +795,7 @@ public:
   UndoCommandSetCondition(TreeElement *treeElement, TreeElementLoopCondition *condition)
     : UndoCommand(treeElement, (condition ?  "set condition for" : "remove condition from")),
       condition(condition) {}
+ ~UndoCommandSetCondition() {delete condition;} // the condition not inserted in the tree
 
   void redo();
   void undo() {redo();}
@@ -774,26 +810,21 @@ void TreeElement::UndoCommandSetCondition::redo()
     if(treeElement->item())
       tree->setSelectedItem(treeElement->item());
 
+    if(treeElement->condition)
+      treeElement->condition->removeItem();
     std::swap(condition, treeElement->condition);
 
-    if(treeElement->condition && treeElement->parentElement)
-    {
-      treeElement->parentElement->updateParserResultsInScope();
-      treeElement->parentElement->updateLinksInScope();
-      tree->treeChanged();
-    }
+    if(treeElement->parentElement) // variables of the condition are added or removed
+      treeElement->parentElement->updateVariablesInScope();
+    tree->treeChanged();
 
     if(treeElement->item())
     {
       if(treeElement->condition)
       {
-        treeElement->condition->createItem(treeElement->item(), (treeElement->loop ? treeElement->loop->item() : nullptr)/*after*/);
+        treeElement->condition->createItem(treeElement->item(), (treeElement->loop ? treeElement->loop->item() : nullptr)/*after*/, treeElement->item()->isEditable());
         tree->setSelectedItem(treeElement->condition->item());
       }
-      else
-        condition->removeItem();
-
-      treeElement->item()->updateIcon();
       treeElement->item()->updateName();
     }
   }
@@ -807,19 +838,19 @@ void TreeElement::UndoCommandSetCondition::redo()
 
 bool TreeElement::canSetCondition() const
 {
-  if(condition || !label().isEmpty())
+  if(!isEditable() || condition || !label().isEmpty())
     return false;
   return optional() || unbounded();
 }
 
 /***********************************************/
 
-void TreeElement::setCondition()
+void TreeElement::setCondition(XmlNodePtr xmlNode)
 {
   try
   {
     if(canSetCondition())
-      tree->undoStack->push(new UndoCommandSetCondition(this, new TreeElementLoopCondition(tree, this, tree->xsdElementCondition, nullptr)));
+      tree->undoStack->push(new UndoCommandSetCondition(this, new TreeElementLoopCondition(tree, this, tree->schema().condition, xmlNode)));
   }
   catch(std::exception &e)
   {
@@ -871,16 +902,12 @@ void TreeElement::UndoCommandSetEnabled::redo()
 
     std::swap(disabled, treeElement->_disabled);
 
-    if(!treeElement->label().isEmpty() && treeElement->parentElement)
-    {
-      treeElement->parentElement->updateParserResultsInScope();
-      treeElement->parentElement->updateLinksInScope();
-    }
+    if(treeElement->parentElement)
+      treeElement->parentElement->updateVariablesInScope();
+    tree->treeChanged();
 
     if(treeElement->item())
       treeElement->item()->updateIcon();
-
-    tree->treeChanged();
   }
   catch(std::exception &e)
   {
@@ -892,9 +919,7 @@ void TreeElement::UndoCommandSetEnabled::redo()
 
 bool TreeElement::canDisabled() const
 {
-  if(disabled())
-    return true;  // a disabled element can always be enabled
-  return unbounded() || optional();
+  return isEditable() && (disabled() || unbounded() || optional()); // a disabled element can always be enabled
 }
 
 /***********************************************/
@@ -915,13 +940,82 @@ void TreeElement::setDisabled(bool disabled)
 /***********************************************/
 /***********************************************/
 
+class TreeElement::UndoCommandRenamedLink : public TreeElement::UndoCommand
+{
+  QString oldLabel, newLabel;
+
+public:
+  UndoCommandRenamedLink(TreeElement *treeElement, const QString &oldLabel, const QString &newLabel)
+                       : UndoCommand(treeElement, "rename"), oldLabel(oldLabel), newLabel(newLabel)
+  {
+    setText("renamed link from "+oldLabel+" to "+newLabel);
+  }
+
+  void redo();
+  void undo() {redo();}
+};
+
+/***********************************************/
+
+void TreeElement::UndoCommandRenamedLink::redo()
+{
+  // is this link in the list?
+  int index = treeElement->findLinkIndex(oldLabel);
+  if(index >= 0)
+  {
+    treeElement->_valueList.replace(index, newLabel); // replace label
+    if(treeElement->item())
+      treeElement->item()->updateValue();
+    if(treeElement->comboBox && (index < treeElement->comboBox->count()))
+      treeElement->comboBox->setItemText(index, newLabel);
+
+    treeElement->variables.linkTypes[newLabel] = treeElement->variables.linkTypes.value(oldLabel);
+    if(oldLabel != newLabel)
+      treeElement->variables.linkTypes.remove(oldLabel);
+  }
+
+  std::swap(oldLabel, newLabel);
+}
+
+/***********************************************/
+
+
+bool TreeElement::renamedLink(const QString &oldLabel, const QString &newLabel)
+{
+  try
+  {
+    // Is this a new variable with same name (hide scope of renamed)
+    if(!disabled() && (label() == oldLabel))
+      return false;
+
+    if(loop)      loop->renamedLink(oldLabel, newLabel);
+    if(condition) condition->renamedLink(oldLabel, newLabel);
+
+    if(!isEditable())
+      return true;
+
+    // is this link in the list?
+    int index = findLinkIndex(oldLabel);
+    if(index >= 0)
+      tree->undoStack->push(new UndoCommandRenamedLink(this, oldLabel, newLabel));
+    return true;
+  }
+  catch(std::exception &e)
+  {
+    GROOPS_RETHROW(e);
+  }
+}
+
+/***********************************************/
+/***********************************************/
+
 class TreeElement::UndoCommandRename : public TreeElement::UndoCommand
 {
   QString label;
 
 public:
   UndoCommandRename(TreeElement *treeElement, QString label)
-  : UndoCommand(treeElement, "rename"), label(label)
+                   : UndoCommand(treeElement, "rename"), label(label)
   {
     setText("rename "+treeElement->name()+" to "+label);
   }
@@ -938,30 +1032,9 @@ void TreeElement::UndoCommandRename::redo()
   {
     std::swap(label, treeElement->_label);
 
-    // renames links in other elements
-    auto parent = treeElement->parentElement;
-    if(parent)
-    {
-      const QVector<TreeElement*> &children = parent->children();
-      bool stopped = false;
-      for(int i=children.indexOf(treeElement)+1; i<children.size(); i++)
-        if(!children.at(i)->renamedLink(label, treeElement->_label))
-          {stopped = true; break;}
-
-      // variables in global section are globally valid -> repeat with parent of global
-      if(!stopped && dynamic_cast<TreeElementGlobal*>(parent) && parent->parentElement)
-      {
-        parent = parent->parentElement; // parent of global -> groops
-        const QVector<TreeElement*> &children = parent->children();
-        for(int i=children.indexOf(treeElement->parentElement)+1; i<children.size(); i++) // start after global
-          if(!children.at(i)->renamedLink(label, treeElement->_label))
-            break;
-      }
-
-      parent->updateParserResultsInScope();
-      parent->updateLinksInScope();
-      tree->treeChanged();
-    }
+    if(treeElement->parentElement)
+      treeElement->parentElement->updateVariablesInScope();
+    tree->treeChanged();
 
     if(treeElement->item())
     {
@@ -979,7 +1052,7 @@ void TreeElement::UndoCommandRename::redo()
 
 bool TreeElement::canRename() const
 {
-  return !label().isEmpty();
+  return isEditable() && !label().isEmpty();
 }
 
 /***********************************************/
@@ -988,9 +1061,34 @@ bool TreeElement::rename(const QString &label)
 {
   try
   {
-    if(!canRename() || label.isEmpty() || (label == this->label()))
+    if(!canRename() || (label == this->label()))
       return false;
+
+    tree->undoStack->beginMacro("rename "+this->label()+" to "+label);
+    // renames links in following elements
+    if(!disabled() && parentElement)
+    {
+      // for undo in reverse order: updateLinks in last step without renaming
+      tree->undoStack->push(new UndoCommandRename(this, this->label()));
+
+      const QVector<TreeElement*> &children = parentElement->children();
+      bool stopped = false;
+      for(int i=children.indexOf(this)+1; i<children.size(); i++)
+        if(!children.at(i)->renamedLink(this->label(), label))
+          {stopped = true; break;}
+
+      // variables in global section are globally valid -> repeat with parent of global
+      if(!stopped && dynamic_cast<TreeElementGlobal*>(parentElement) && parentElement->parentElement)
+      {
+        auto elementRoot = parentElement->parentElement; // parent of global -> groops
+        const QVector<TreeElement*> &children = elementRoot->children();
+        for(int i=children.indexOf(parentElement)+1; i<children.size(); i++) // start after global
+          if(!children.at(i)->renamedLink(this->label(), label))
+            break;
+      }
+    }
     tree->undoStack->push(new UndoCommandRename(this, label));
+    tree->undoStack->endMacro();
     return true;
   }
   catch(std::exception &e)
@@ -1010,6 +1108,7 @@ void TreeElement::UndoCommandUpdateName::redo()
       std::swap(name,  treeElement->_name);
     if(!value.isEmpty())
       std::swap(value, treeElement->_valueList[treeElement->selectedIndex()]);
+    tree->treeChanged();
 
     if(treeElement->item())
     {
@@ -1020,8 +1119,6 @@ void TreeElement::UndoCommandUpdateName::redo()
       treeElement->item()->updateValue();
       treeElement->item()->becomeCurrent(); // rebuild comboBox
     }
-
-    tree->treeChanged();
   }
   catch(std::exception &e)
   {
@@ -1033,7 +1130,7 @@ void TreeElement::UndoCommandUpdateName::redo()
 
 bool TreeElement::canUpdateName() const
 {
-  return isRenamedInSchema();
+  return isEditable() && isRenamedInSchema();
 }
 
 /***********************************************/
@@ -1073,12 +1170,12 @@ void TreeElement::setElementAdd(TreeElementAdd *elementAdd)
 /***********************************************/
 /***********************************************/
 
-TreeItem *TreeElement::createItem(TreeItem *parent, TreeItem *after)
+TreeItem *TreeElement::createItem(TreeItem *parent, TreeItem *after, bool isEditable)
 {
   try
   {
     if(!_item)
-      _item = TreeItem::newTreeItem(this, parent, after);
+      _item = TreeItem::newTreeItem(this, parent, after, isEditable);
     else
     {
       _item->updateIcon();
@@ -1086,8 +1183,8 @@ TreeItem *TreeElement::createItem(TreeItem *parent, TreeItem *after)
       _item->updateComment();
     }
 
-    if(loop)      loop->createItem(_item, nullptr/*after*/);
-    if(condition) condition->createItem(_item, (loop ? loop->item() : nullptr)/*after*/);
+    if(loop)      loop->createItem(_item, nullptr/*after*/, isEditable);
+    if(condition) condition->createItem(_item, (loop ? loop->item() : nullptr)/*after*/, isEditable);
 
     return _item;
   }
@@ -1133,9 +1230,10 @@ QComboBox *TreeElement::createComboBox(bool isEditable)
     comboBox = new QComboBox(tree);
     comboBox->setSizePolicy(QSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed));
     comboBox->setEditable(isEditable);
-    comboBox->setCompleter(nullptr);
+    if(isEditable)
+      comboBox->setCompleter(nullptr);
     comboBox->setInsertPolicy(QComboBox::NoInsert);
-    comboBox->installEventFilter(tree);
+    tree->installEditorFilter(comboBox);
     comboBox->setFocusPolicy(Qt::StrongFocus);
 
     // fill comboBox
@@ -1145,11 +1243,12 @@ QComboBox *TreeElement::createComboBox(bool isEditable)
       comboBox->insertItem(comboBox->count(), ((i == _brokenLinkIndex) ? QIcon(":/icons/scalable/link-broken.svg") : QIcon(":/icons/scalable/link.svg")), _valueList[i]);
     comboBox->setCurrentIndex(_selectedIndex);
 
-    connect(comboBox, SIGNAL(activated(int)), this, SLOT(comboBoxActivated(int)));
+    connect(comboBox, qOverload<int>(&QComboBox::activated), this, &TreeElement::comboBoxActivated);
     if(comboBox->lineEdit())
     {
-      connect(comboBox->lineEdit(), SIGNAL(textEdited(const QString &)), this, SLOT(comboBoxTextEdited(const QString &)));
-      connect(tree, SIGNAL(sectionResized(int, int, int)), this, SLOT(columnResized(int, int, int)));
+      connect(comboBox->lineEdit(), &QLineEdit::textEdited, this, &TreeElement::comboBoxTextEdited);
+      connect(tree, &Tree::sectionResized, comboBox, [element = QPointer<TreeElement>(this)](int column, int oldSize, int newSize)
+              {if(element) element->columnResized(column, oldSize, newSize);}); // ends with the editor, does nothing after the element is deleted
     }
 
     return comboBox;
@@ -1205,6 +1304,8 @@ void TreeElement::UndoCommandEdit::redo()
     if(treeElement->item())
       tree->setSelectedItem(treeElement->item());
     treeElement->setSelectedIndex(treeElement->insertNewValue(newValue, true/*prepend*/));
+    if(treeElement->parentElement)
+      treeElement->parentElement->updateVariablesInScope();
     tree->treeChanged();
   }
   catch(std::exception &e)
@@ -1226,6 +1327,8 @@ void TreeElement::UndoCommandEdit::undo()
       treeElement->setSelectedIndex(treeElement->findLinkIndex(oldValue));
     else
       treeElement->setSelectedIndex(treeElement->insertNewValue(oldValue, true/*prepend*/));
+    if(treeElement->parentElement)
+      treeElement->parentElement->updateVariablesInScope();
     tree->treeChanged();
   }
   catch(std::exception &e)
@@ -1292,6 +1395,8 @@ void TreeElement::comboBoxTextEdited(const QString &text)
   {
     if(isLinked() || (text != selectedValue()))
       tree->undoStack->push(new UndoCommandEdit(this, text));
+    if(comboBox && comboBox->lineEdit() && dynamic_cast<TreeElementSimple*>(this))
+      VariableCompleter::textEdited(comboBox->lineEdit(), variables, (getLinkType(type()) == "number_"));
   }
   catch(std::exception &e)
   {

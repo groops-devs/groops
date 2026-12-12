@@ -100,21 +100,25 @@ In the menu <code>Settings - Default Paths and Files</code> the path to the HTML
 Selecting any program and pressing <code>F1</code> opens the documentation for this program in an external browser.
 Pressing <code>F1</code> without having any program selected opens the main page of the GROOPS documentation.</p><p>Executing a config file from the GUI requires the setup of a run command in the menu <code>Settings - Commands</code>.
 It is recommended for this command to open a new terminal in which GROOPS is executed with the config file given as an argument.
-The placeholders <code>%w</code> and <code>%f</code> are replaced by the directory and file name of the selected config file, respectively.
-Multiple commands can be set up, with the option to choose one of them in the run dialog.</p><p>Example commands:
+The placeholders <code>%w</code>, <code>%f</code>,  and <code>%n</code> are replaced by the directory, the full path of the selected config file,
+and the number of processes in MPI mode, respectively. Multiple commands can be set up, with the option to choose one of them in the run dialog.</p><p>Example commands:
 <ul>
 
-	<li>Windows: <code>cd /d %w && groops.exe %f</code>
-	</li><li>
-Linux (KDE): <code>konsole --workdir %w -e bash -ic "groops %f; bash"</code>
-	</li><li>
-Linux (GNOME): <code>gnome-terminal --working-directory=%w -x bash -ic "groops %f; bash"</code>
-	</li><li>
-Windows, MPI with 4 processes: <code>cd /d %w && mpiexec -n 4 groopsMPI.exe %f</code>
-	</li><li>
-Linux (KDE), MPI with 4 processes: <code>konsole --workdir %w -e bash -ic "mpiexec -n 4 groopsMPI %f; bash"</code>
-	</li><li>
-Linux (GNOME), MPI with 4 processes: <code>gnome-terminal --working-directory=%w -x bash -ic "mpiexec -n 4 groopsMPI %f; bash"</code>
+  <li>Windows:                           <code>powershell.exe -NoExit -Command "Set-Location '%w'; groops.exe '%f'"</code>
+  </li><li>
+Windows, parallel processes:       <code>powershell.exe -NoExit -Command "Set-Location '%w'; mpiexec /genv OMP_NUM_THREADS 1 -n %n groopsMPI.exe '%f'"</code>
+  </li><li>
+Linux (KDE):                       <code>konsole -e bash -ic "groops '%f'; bash"</code>
+  </li><li>
+Linux (GNOME):                     <code>gnome-terminal -- bash -ic "groops '%f'; bash"</code>
+  </li><li>
+Linux (KDE), parallel processes:   <code>konsole -e bash -ic "OMP_NUM_THREADS=1 mpiexec -x OMP_NUM_THREADS -n %n groopsMPI '%f'; bash"</code>
+  </li><li>
+Linux (GNOME), parallel processes: <code>gnome-terminal -- bash -ic "OMP_NUM_THREADS=1 mpiexec -x OMP_NUM_THREADS -n %n groopsMPI '%f'; bash"</code>
+  </li><li>
+MaxOS:                             <code>osascript -e 'tell application "Terminal" to activate' -e 'tell application "Terminal" to do script "cd \"%w\" && groops \"%f\""'</code>
+  </li><li>
+MaxOS, parallel processes:         <code>osascript -e 'tell application "Terminal" to activate' -e 'tell application "Terminal" to do script "cd \"%w\" && OMP_NUM_THREADS=1 mpiexec -x OMP_NUM_THREADS -n %n groopsMPI \"%f\""'</code>
 </li></ul>
 </p><p><h2>Basic features</h2><p></p><p>Most basic features used to manipulate a config element are accessible via the context menu,
 for example attributing <a class="groops-ref" href="general.loopsAndConditions.html">loops and conditions</a> or setting an element global.

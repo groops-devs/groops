@@ -65,6 +65,9 @@ new config files in the GUI. See section~\reference{Graphical User Interface (GU
 for details on how to set up a template file.
 In addition, the variables \configVar{groopsConfigFile} and \configVar{workingDir} are set automatically.
 
+Another \configVar{special variable} is of type \verb|inputfileVariable|. This reads another config file and includes all
+variables from and before the global section.
+
 Global variables can be manipulated when running a config file by passing the argument \verb|--global <name>=<value>|.
 For example, running the command
 \begin{verbatim}

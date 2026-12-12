@@ -30,25 +30,24 @@ class SettingsPathDialog : public QDialog
 {
   Q_OBJECT
 
-  Ui::SettingsPathDialog *ui;
-  QSettings               settings;
+  std::unique_ptr<Ui::SettingsPathDialog> ui;
+  QSettings settings;
 
 public:
   SettingsPathDialog(QWidget *parent=nullptr);
  ~SettingsPathDialog();
 
+  bool isSchemaValid(const QString filename);
+
+  /** @brief Saves size and position of the window, called by accept() and reject(). */
+  void done(int result) override;
+
 public slots:
-  void clickedSchemaChange();
-  void clickedSchemaAdd();
-  void clickedSchemaRemove();
+  void clickedSchemaFile();
   void clickedTemplateFile();
   void clickedWorkingDir();
   void clickedDocumentationDir();
   void clickedOk();
-  void schemaListChanged();
-
-protected:
-  void changeEvent(QEvent *e);
 };
 
 /***********************************************/

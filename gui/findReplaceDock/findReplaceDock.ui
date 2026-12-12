@@ -37,7 +37,11 @@
        </widget>
       </item>
       <item row="0" column="1">
-       <widget class="QLineEdit" name="editFind"/>
+       <widget class="QLineEdit" name="editFind">
+        <property name="toolTip">
+         <string>Linked elements (variables) are not searched.</string>
+        </property>
+       </widget>
       </item>
       <item row="0" column="2">
        <widget class="QPushButton" name="buttonNext">
@@ -50,9 +54,6 @@
         <property name="icon">
          <iconset resource="../resources/icons.qrc">
           <normaloff>:/icons/scalable/down.svg</normaloff>:/icons/scalable/down.svg</iconset>
-        </property>
-        <property name="shortcut">
-         <string>F3</string>
         </property>
        </widget>
       </item>
@@ -67,9 +68,6 @@
         <property name="icon">
          <iconset resource="../resources/icons.qrc">
           <normaloff>:/icons/scalable/up.svg</normaloff>:/icons/scalable/up.svg</iconset>
-        </property>
-        <property name="shortcut">
-         <string>Shift+F3</string>
         </property>
        </widget>
       </item>
@@ -99,7 +97,7 @@
          <bool>false</bool>
         </property>
         <property name="text">
-         <string>Replace all</string>
+         <string>Replace All</string>
         </property>
        </widget>
       </item>
@@ -108,19 +106,15 @@
     <item>
      <layout class="QHBoxLayout" name="horizontalLayout" stretch="1,0,0,0">
       <item>
-       <widget class="QLabel" name="labelMessage">
-        <property name="text">
-         <string>Message</string>
-        </property>
-       </widget>
+       <widget class="QLabel" name="labelMessage"/>
       </item>
       <item>
-       <widget class="QCheckBox" name="checkBoxSearchType">
+       <widget class="QCheckBox" name="checkBoxSearchName">
         <property name="toolTip">
-         <string>Search in element type instead of value.</string>
+         <string>Search in the element names (first column) instead of the values.</string>
         </property>
         <property name="text">
-         <string>Search Type</string>
+         <string>Search Names</string>
         </property>
         <property name="checked">
          <bool>false</bool>
@@ -130,7 +124,7 @@
       <item>
        <widget class="QCheckBox" name="checkBoxRegExp">
         <property name="text">
-         <string>Interpret as RegExp</string>
+         <string>Regular Expression</string>
         </property>
         <property name="checked">
          <bool>false</bool>
@@ -155,76 +149,4 @@
  <resources>
   <include location="../resources/icons.qrc"/>
  </resources>
- <connections>
-  <connection>
-   <sender>buttonNext</sender>
-   <signal>clicked()</signal>
-   <receiver>FindReplaceDock</receiver>
-   <slot>clickedNext()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>20</x>
-     <y>20</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>20</x>
-     <y>20</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>buttonPrevious</sender>
-   <signal>clicked()</signal>
-   <receiver>FindReplaceDock</receiver>
-   <slot>clickedPrevious()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>20</x>
-     <y>20</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>20</x>
-     <y>20</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>buttonReplace</sender>
-   <signal>clicked()</signal>
-   <receiver>FindReplaceDock</receiver>
-   <slot>clickedReplace()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>20</x>
-     <y>20</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>20</x>
-     <y>20</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>buttonReplaceAll</sender>
-   <signal>clicked()</signal>
-   <receiver>FindReplaceDock</receiver>
-   <slot>clickedReplaceAll()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>20</x>
-     <y>20</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>20</x>
-     <y>20</y>
-    </hint>
-   </hints>
-  </connection>
- </connections>
- <slots>
-  <slot>clickedNext()</slot>
-  <slot>clickedPrevious()</slot>
-  <slot>clickedReplace()</slot>
-  <slot>clickedReplaceAll()</slot>
- </slots>
 </ui>

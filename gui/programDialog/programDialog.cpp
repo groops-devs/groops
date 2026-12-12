@@ -55,9 +55,9 @@ ProgramListWidget::ProgramListWidget(QWidget *parent) : QWidget(parent)
     treeWidget->setAcceptDrops(false);
     treeWidget->setDragDropMode(QAbstractItemView::DragOnly);
 
-    connect(treeWidget, SIGNAL(itemSelectionChanged()),               this, SLOT(itemSelectionChanged()));
-    connect(treeWidget, SIGNAL(itemActivated(QTreeWidgetItem*, int)), this, SLOT(itemActivated(QTreeWidgetItem*, int)));
-    connect(lineEdit,   SIGNAL(textEdited(QString)),                  this, SLOT(filterChanged(QString)));
+    connect(treeWidget, &TreeWidget::itemSelectionChanged, this, &ProgramListWidget::itemSelectionChanged);
+    connect(treeWidget, &TreeWidget::itemActivated,        this, &ProgramListWidget::itemActivated);
+    connect(lineEdit,   &QLineEdit::textEdited,            this, &ProgramListWidget::filterChanged);
 
     lineEdit->setFocus();
 
@@ -92,47 +92,47 @@ void ProgramListWidget::init(Tree *tree, int indexSelected)
   {
     this->tree = tree;
 
-    // clear list
-    treeWidget->clear();
-
-    // fill list
-    programList = tree->programList();
-    QTreeWidgetItem *selectedItem = nullptr;
-    for(int i=0; i<programList.size(); i++)
+    // rebuild only if the schema has changed (other file or file changed on disk)
+    auto programListNew = tree->schema().programList;
+    if(programListNew != programList)
     {
-      QTreeWidgetItem *item = new QTreeWidgetItem();
-      item->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable);
-      item->setIcon(0, QIcon(":/icons/scalable/program.svg"));
-      item->setText(0, programList.at(i)->names.front());
-      item->setText(1, programList.at(i)->annotation);
-      item->setText(2, programList.at(i)->tags.join(", "));
-
-      if(!programList.at(i)->tags.size()) // old schema without tags
-        programList.at(i)->tags.push_back("Untagged");
-      QList<QTreeWidgetItem*> tagItems = treeWidget->findItems(programList.at(i)->tags.at(0), Qt::MatchExactly, 0);
-      QTreeWidgetItem *tagItem;
-      if(tagItems.size())
-        tagItem = tagItems.at(0);
-      else
+      programList = programListNew;
+      treeWidget->clear(); // clear list
+      for(int i=0; i<programList.size(); i++)
       {
-        tagItem = new QTreeWidgetItem();
-        tagItem->setText(0, programList.at(i)->tags.at(0));
-        treeWidget->addTopLevelItem(tagItem);
+        const QStringList tags = programList.at(i)->tags.isEmpty() ? QStringList("Untagged") : programList.at(i)->tags; // old schema without tags
+        QTreeWidgetItem *item = new QTreeWidgetItem();
+        item->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable);
+        item->setIcon(0, QIcon(":/icons/scalable/program.svg"));
+        item->setText(0, programList.at(i)->names.front());
+        item->setText(1, programList.at(i)->annotation);
+        item->setText(2, tags.join(", "));
+        item->setData(0, Qt::UserRole, i); // index in programList
+
+        QList<QTreeWidgetItem*> tagItems = treeWidget->findItems(tags.front(), Qt::MatchExactly, 0);
+        QTreeWidgetItem *tagItem;
+        if(tagItems.size())
+          tagItem = tagItems.at(0);
+        else
+        {
+          tagItem = new QTreeWidgetItem();
+          tagItem->setText(0, tags.front());
+          treeWidget->addTopLevelItem(tagItem);
+        }
+        tagItem->addChild(item);
       }
-      tagItem->addChild(item);
-
-      if(static_cast<int>(i) == indexSelected)
-        selectedItem = item;
     }
 
-    if(selectedItem)
-    {
-      selectedItem->setSelected(true);
-      treeWidget->setCurrentItem(selectedItem);
-    }
+    // set indexSelected
+    for(QTreeWidgetItemIterator item(treeWidget); *item; item++)
+      if((*item)->data(0, Qt::UserRole).isValid() && ((*item)->data(0, Qt::UserRole).toInt() == indexSelected))
+      {
+        (*item)->setSelected(true);
+        treeWidget->setCurrentItem(*item);
+        break;
+      }
 
     treeWidget->expandAll();
-
     filterChanged(lineEdit->text());
   }
   catch(std::exception &e)
@@ -268,13 +268,9 @@ int ProgramListWidget::TreeWidget::getItemIndex(QTreeWidgetItem *item)
 {
   try
   {
-    if(!item)
+    if(!item || !item->data(0, Qt::UserRole).isValid()) // tag items have no index
       return -1;
-    QTreeWidgetItemIterator it(this, QTreeWidgetItemIterator::NoChildren); // tag items excluded
-    for(int index=0; *it; index++, it++)
-      if(*it == item)
-        return index;
-    return -1;
+    return item->data(0, Qt::UserRole).toInt();
   }
   catch(std::exception &e)
   {
@@ -304,42 +300,34 @@ void ProgramListWidget::TreeWidget::mouseMoveEvent(QMouseEvent *event)
 {
   try
   {
-    // use original event handler if it is not a movement with pressed left mouse button starting over an item
-    QTreeWidgetItem *item = itemAt(event->pos());
-    if((!(event->buttons() & Qt::LeftButton)) || ((event->pos()-dragStartPosition).manhattanLength() < QApplication::startDragDistance()) ||
-       !item || (item && item->childCount()))
+    // use original event handler if it is not a movement with pressed left mouse button starting over a program
+    const int index = getItemIndex(itemAt(dragStartPosition));
+    if(!(event->buttons() & Qt::LeftButton) || ((event->pos()-dragStartPosition).manhattanLength() < QApplication::startDragDistance()) ||
+       (index < 0) || (index >= programListWidget->programList.size()) || !programListWidget->tree)
     {
       QTreeWidget::mouseMoveEvent(event);
       return;
     }
 
-    // create xml data
-    QString xmlData;
-    int index = getItemIndex(item);
-    if(index >= 0 && index < static_cast<int>(programListWidget->programList.size()))
-    {
-      TreeElement *element = TreeElementProgram::newTreeElement(programListWidget->tree, nullptr, programListWidget->programList.at(index), "", XmlNodePtr(nullptr), true/*fillWithDefaults*/);
-      XmlNodePtr xmlNode = XmlNodePtr(new XmlNode("program"));
-      writeAttribute(xmlNode, "xsdType", "programType");
-      xmlNode->addChild(element->createXmlTree());
-
-      QTextStream stream(&xmlData, QIODevice::WriteOnly);
-      XmlNode::write(stream, xmlNode);
-    }
+    // create xml data from a temporary element with default values
+    const std::unique_ptr<TreeElement> element(TreeElement::newTreeElement(programListWidget->tree, nullptr, programListWidget->programList.at(index), "",
+                                                                           XmlNodePtr(nullptr), true/*fillWithDefaults*/, {}));
+    XmlNodePtr xmlNode = XmlNode::create("program");
+    writeAttribute(xmlNode, "xsdType", "programType");
+    xmlNode->addChild(element->createXmlTree());
 
     // create mime data
+    QString xmlData;
+    QTextStream stream(&xmlData, QIODevice::WriteOnly);
+    XmlNode::write(stream, xmlNode);
+    stream.flush();
     QMimeData *mimeData = new QMimeData;
     mimeData->setData("application/x-groops", xmlData.toUtf8());
-    if(mimeData == nullptr)
-    {
-      QTreeWidget::mouseMoveEvent(event);
-      return;
-    }
 
     // perform drag
     QDrag *drag = new QDrag(viewport());
     drag->setMimeData(mimeData);
-    drag->exec(Qt::MoveAction|Qt::CopyAction);
+    drag->exec(Qt::CopyAction);
 
     event->accept();
   }
@@ -352,18 +340,16 @@ void ProgramListWidget::TreeWidget::mouseMoveEvent(QMouseEvent *event)
 /***********************************************/
 /***********************************************/
 
-ProgramDialog::ProgramDialog(TreeElementProgram *treeElement, QWidget *parent) : QDialog(parent), ui(new Ui::ProgramDialog)
+ProgramDialog::ProgramDialog(TreeElementProgram *treeElement, QWidget *parent)
+  : QDialog(parent), ui(std::make_unique<Ui::ProgramDialog>()), treeElement(treeElement)
 {
   try
   {
     ui->setupUi(this);
-    this->treeElement = treeElement;
 
-    // restore size of window
-    // ----------------------
-    QRect parentRect(parentWidget()->mapToGlobal(QPoint(0, 0)), parentWidget()->size());
-    resize(settings.value("programDialog/size", size()).toSize());
-    move(settings.value("programDialog/position", QStyle::alignedRect(Qt::LeftToRight, Qt::AlignCenter, size(), parentRect).topLeft()).toPoint());
+    // restore size and position of window
+    // -----------------------------------
+    restoreGeometry(settings.value("programDialog/geometry").toByteArray());
 
     programListWidget = new ProgramListWidget(treeElement->tree, treeElement->selectedIndex(), this);
     programListWidget->setColumnWidth(settings.value("programDialog/columnWidth", 350).toInt());
@@ -372,10 +358,12 @@ ProgramDialog::ProgramDialog(TreeElementProgram *treeElement, QWidget *parent) :
     QDialogButtonBox *buttonBox = new QDialogButtonBox(QDialogButtonBox::Ok|QDialogButtonBox::Cancel);
     ui->verticalLayout->addWidget(buttonBox);
 
-    connect(programListWidget, SIGNAL(selectionChanged(bool)), buttonBox->button(QDialogButtonBox::Ok), SLOT(setEnabled(bool)));
+    connect(programListWidget, &ProgramListWidget::selectionChanged, buttonBox->button(QDialogButtonBox::Ok), &QPushButton::setEnabled);
+    connect(programListWidget, &ProgramListWidget::programSelected, this, &ProgramDialog::programSelected);
     connect(buttonBox, &QDialogButtonBox::accepted, this, &QDialog::accept);
     connect(buttonBox, &QDialogButtonBox::rejected, this, &QDialog::reject);
-    connect(programListWidget, SIGNAL(programSelected(int)), this, SLOT(programSelected(int)));
+
+    buttonBox->button(QDialogButtonBox::Ok)->setEnabled(programListWidget->selectedIndex() >= 0);
   }
   catch(std::exception &e)
   {
@@ -387,11 +375,8 @@ ProgramDialog::ProgramDialog(TreeElementProgram *treeElement, QWidget *parent) :
 
 ProgramDialog::~ProgramDialog()
 {
-  settings.setValue("programDialog/position",    pos());
-  settings.setValue("programDialog/size",        size());
+  settings.setValue("programDialog/geometry",    saveGeometry());
   settings.setValue("programDialog/columnWidth", programListWidget->columnWidth());
-
-  delete ui;
 }
 
 /***********************************************/
@@ -411,20 +396,5 @@ void ProgramDialog::accept()
     programSelected(index);
 }
 
-
-/***********************************************/
-
-void ProgramDialog::changeEvent(QEvent *e)
-{
-  QDialog::changeEvent(e);
-  switch(e->type())
-  {
-    case QEvent::LanguageChange:
-      ui->retranslateUi(this);
-      break;
-    default:
-      break;
-  }
-}
 
 /***********************************************/

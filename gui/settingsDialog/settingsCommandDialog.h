@@ -32,8 +32,8 @@ class SettingsCommandDialog : public QDialog
 {
   Q_OBJECT
 
-  Ui::SettingsCommandDialog *ui;
-  QSettings                  settings;
+  std::unique_ptr<Ui::SettingsCommandDialog> ui;
+  QSettings settings;
 
   void insertItem(int row, const QString &label, const QString &command);
 
@@ -41,7 +41,11 @@ public:
   SettingsCommandDialog(QWidget *parent=nullptr);
  ~SettingsCommandDialog();
 
- static void readCommandList(QStringList &lableList, QStringList &commandList);
+  /** @brief Saves size and position of the window, called by accept() and reject(). */
+  void done(int result) override;
+
+  /** @brief Command list from the settings, defaults if empty. */
+  static void readCommandList(QStringList &labelList, QStringList &commandList);
 
 public slots:
   void clickedUp();
@@ -51,9 +55,6 @@ public slots:
 
 private slots:
   void tableCellChanged(int row, int column);
-
-protected:
-  void changeEvent(QEvent *e);
 };
 
 /***********************************************/

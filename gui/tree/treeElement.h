@@ -22,6 +22,7 @@
 #include "base/importGroops.h"
 #include "base/xml.h"
 #include "base/schema.h"
+#include "tree/treeItem.h"
 
 /***** TYPES ***********************************/
 
@@ -33,8 +34,6 @@ class  TreeElementAdd;
 class  TreeElementLoopCondition;
 class  TreeItem;
 class  QComboBox;
-
-typedef std::shared_ptr<const VariableList> VariableListPtr;
 
 /***** CLASS ***********************************/
 
@@ -62,24 +61,27 @@ public:
   virtual ~TreeElement();
 
   /** @brief Tree of TreeElements from XSD-Schema. *
-  * recursively called for all children. */
-  static TreeElement *newTreeElement(Tree *tree, TreeElementComplex *parentElement, XsdElementPtr xsdElement,
-                                     const QString &defaultOverride, XmlNodePtr xmlNode, bool fillWithDefaults);
+  * recursively called for all children.
+  * @a parentFileNames is used to detect load loops in inputfileVariables. */
+  static TreeElement *newTreeElement(Tree *tree, TreeElementComplex *parentElement, XsdElementPtr xsdElement, const QString &defaultOverride,
+                                     XmlNodePtr xmlNode, bool fillWithDefaults, const QStringList &parentFileNames);
 
   Tree               *tree;
   TreeElementComplex *parentElement;
   XsdElementPtr       xsdElement;
   QString             defaultValue;
+  bool               _isEditable = true;
 
   virtual QString name()              const {return (_label.isEmpty()) ? _name : _label;}
   virtual QString xmlName()           const {return _name;}
   virtual QString label()             const {return _label;}
-  virtual QString annotation()        const {return (xsdElement) ? QString (xsdElement->annotation) : QString();}
+  virtual QString annotation()        const;
   virtual QString type()              const {return (xsdElement) ? QString (xsdElement->type)       : QString();}
   virtual bool    optional()          const {return (xsdElement) ? xsdElement->optional  : true;}
   virtual bool    unbounded()         const {return (xsdElement) ? xsdElement->unbounded : false;}
   virtual bool    isRenamedInSchema() const {return (xmlName() != _schemaName);}
   virtual bool    isDeprecated()      const {return annotation().startsWith("DEPRECATED");}
+  virtual bool    isEditable()        const;
 
   /** @brief Is the selection without coresponding schema? (choice only) */
   virtual bool isSelectionUnknown(int /*index*/) const  {return false;}
@@ -107,23 +109,23 @@ protected:
   // Management of the content
   // -------------------------
 protected:
-  int         _selectedIndex;
-  int         _valueCount;        // _selectedIndex >= _valueCount is a link
-  int         _brokenLinkIndex;
-  QStringList _valueList;         // History or Choices
+  int         _selectedIndex   = -1;
+  int         _valueCount      =  0; // _selectedIndex >= _valueCount is a link
+  int         _brokenLinkIndex = -1;
+  QStringList _valueList;            // History or Choices
 
   class UndoCommandChangeSelectedIndex;
   friend class UndoCommandChangeSelectedIndex;
 
 public:
   /** @brief Can values be edited?. */
-  virtual bool isEditable() const {return false;}
+  virtual bool isValueEditable() const {return false;}
 
   /** @brief the selected index. */
   int selectedIndex() const {return _selectedIndex;}
 
   /** @brief the selected value. */
-  const QString &selectedValue() const {return _valueList[_selectedIndex];}
+  const QString &selectedValue() const {static const QString empty; return ((_selectedIndex >= 0) && (_selectedIndex < _valueList.size())) ? _valueList[_selectedIndex] : empty;}
 
   /** @brief the selected value as result of parser. */
   virtual QString selectedResult() const {return QString();}
@@ -132,7 +134,7 @@ public:
   bool isLinked() const {return _selectedIndex >= _valueCount;}
 
   /** @brief is the selected value a broken link? */
-  bool isBrokenLinked() const {return _selectedIndex == _brokenLinkIndex;}
+  virtual bool isBrokenLinked() const {return _selectedIndex == _brokenLinkIndex;}
 
   /** @brief find index of a value.
   * returns -1 if not found. */
@@ -144,6 +146,8 @@ public:
 
   /** @brief changes the current index.
   * - calls setSelectedIndex
+  * - updates parser results and updates links
+  * - calls tree->treeChanged()
   * Is undoable. */
   void changeSelectedIndex(int index);
 
@@ -161,8 +165,7 @@ protected:
   /** @brief changes the current index.
   * if selected index is changed:
   * - create auto comment
-  * - update item and comboBox
-  * - call tree->setChanged() */
+  * - update item and comboBox */
   virtual void setSelectedIndex(int index);
 
   /** @brief insert a new value into the valueList.
@@ -170,25 +173,34 @@ protected:
   * @return the index of the new value */
   int insertNewValue(const QString &value, bool prepend=false);
 
+  /** @brief insert a new link at the end of the valueList, if it is not already in the list.
+  * the selectedIndex/selectedValue is not changed.
+  * @return the index of the link */
+  int insertNewLink(const QString &link);
+
   // Inform about changes in variables
   // ---------------------------------
 public:
-  /** @brief inform this element about a renamed link.
-   * recursively called for all children.
-   * @return next element can also be renamed. */
-  virtual bool renamedLink(const QString &oldLabel, const QString &newLabel);
+  class Variables
+  {
+  public:
+    VariableList           varList;
+    QMap<QString, std::pair<QString, QString>> varTypesValues; // name, linkType, value [result]
+    QMap<QString, QString> linkTypes;                          // name, linkType
+
+    void setVariable(const QString &name, const QString &linkType, const QString &value, const QString &result=QString());
+  };
 
 protected:
+  Variables variables;
+
   /** @brief inform this element about changed variables.
+  * new variables/links are added.
   * recursively called for all children.
-  * If this element is a variable and @a addVariableInReturn an updated varList is returned. */
-  virtual VariableListPtr updateParserResults(VariableListPtr varList, Bool addVariableInReturn);
+  * @return if this a loop: added loop variables */
+  virtual QSet<QString> updateVariables(Variables &variables, const QSet<QString> &specialVariables);
 
   static QString getLinkType(const QString &type);
-
-  /** @brief inform this element about changed variables.
-  * recursively called for all children. */
-  virtual void updateLinks(QMap<QString, QString> &labelTypes);
 
   friend class TreeElementComplex;
   friend class TreeElementGlobal;
@@ -206,7 +218,7 @@ protected:
   bool baseOverwrite(XmlNodePtr xmlNode, bool contentOnly=false);
 
 public:
-  /** @brief Is it possible to overweite the element? */
+  /** @brief Is it possible to overwrite the element? */
   virtual bool canOverwrite(const QString &/*type*/) {return false;}
 
   /** @brief Copy the content of @a xmlNode into this.
@@ -223,7 +235,7 @@ private:
   friend class UndoCommandSetLoop;
 
 public:
-  TreeElementLoopCondition *loop;
+  TreeElementLoopCondition *loop = nullptr;
 
   /** @brief Is it possible to set a loop for the element?
   * Loops can only be set for unbounded elements, but not for the add element or global elements. */
@@ -231,7 +243,7 @@ public:
 
   /** @brief Set loop for element.
   * Is undoable. */
-  void setLoop();
+  void setLoop(XmlNodePtr xmlNode=XmlNodePtr(nullptr));
 
   // ========================================================
 
@@ -242,7 +254,7 @@ private:
   friend class UndoCommandSetCondition;
 
 public:
-  TreeElementLoopCondition *condition;
+  TreeElementLoopCondition *condition = nullptr;
 
   /** @brief Is it possible to set a condition for the element?
   * Conditions can only be set for unbounded elements, but not for the add element or global elements. */
@@ -250,7 +262,7 @@ public:
 
   /** @brief Set condition for element.
   * Is undoable. */
-  void setCondition();
+  void setCondition(XmlNodePtr xmlNode=XmlNodePtr(nullptr));
 
   /** @brief Remove loop/condition for element.
   * Is undoable. */
@@ -261,7 +273,7 @@ public:
   // Enable/Diable elements
   // ----------------------
 private:
-  bool _disabled;
+  bool _disabled = false;
 
   class UndoCommandSetEnabled;
   friend class UndoCommandSetEnabled;
@@ -283,8 +295,17 @@ public:
   // Rename elements
   // ---------------
 private:
+  class UndoCommandRenamedLink;
   class UndoCommandRename;
+  friend class UndoCommandRenamedLink;
   friend class UndoCommandRename;
+
+protected:
+  /** @brief inform this element about a renamed link.
+  * recursively called for all children.
+  * Is undoable.
+  * @return next element can also be renamed. */
+  virtual bool renamedLink(const QString &oldLabel, const QString &newLabel);
 
 public:
   /** @brief Is it possible to rename the element? */
@@ -329,7 +350,7 @@ public:
 private:
   QString _comment;
   QString _autoComment;
-  bool    _pushComment;
+  bool    _pushComment = false;
 
   class UndoCommandSetComment;
   friend class UndoCommandSetComment;
@@ -343,7 +364,7 @@ public:
   const QString &comment() const {return (_comment.isEmpty()) ? _autoComment : _comment;}
 
   /** @brief Can element be commented. */
-  virtual bool canComment() const {return true;}
+  virtual bool canComment() const {return isEditable();}
 
   /** @brief sets a new comment.
   * - item->setText() is called
@@ -360,7 +381,7 @@ public:
   // Unbounded lists (managed in the add-element)
   // --------------------------------------------
 private:
-  TreeElementAdd *_elementAdd;
+  TreeElementAdd *_elementAdd = nullptr;
 
 public:
   /** @brief Add this element to an unbounded list.
@@ -378,20 +399,20 @@ public:
   // TreeItem: visual element (one line in the tree widget)
   // ------------------------------------------------------
 private:
-  TreeItem *_item;
+  TreeItem *_item = nullptr;
 
 public:
   /** @brief pointer to visual element. */
   TreeItem *item() const {return _item;}
 
   /** @brief create visual element. */
-  virtual TreeItem *createItem(TreeItem *parent, TreeItem *after);
+  virtual TreeItem *createItem(TreeItem *parent, TreeItem *after, bool isEditable);
 
   /** @brief remove visual element. */
   virtual void removeItem();
 
 private:
-  QPointer<QComboBox> comboBox;
+  QPointer<QComboBox> comboBox = nullptr;
   void comboBoxSetToolTip();
 
 protected:

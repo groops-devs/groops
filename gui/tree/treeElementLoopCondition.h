@@ -28,20 +28,26 @@ public:
   TreeElementLoopCondition(Tree *tree, TreeElement *affectedElement, XsdElementPtr xsdElement, XmlNodePtr xmlNode)
     : TreeElementChoice(tree, nullptr, xsdElement, "", xmlNode, !xmlNode, false), affectedElement(affectedElement)
     {
-      _name  = (xsdElement == tree->xsdElementLoop) ? "loop" : "condition";
-      _label = (xsdElement == tree->xsdElementLoop) ? "_localLoop_" : "_localCondition_";
+      QObject::setParent(affectedElement);
+      _name  = (xsdElement == tree->schema().loop) ? "loop" : "condition";
+      _label = (xsdElement == tree->schema().loop) ? "_localLoop_" : "_localCondition_";
     }
 
   TreeElement *affectedElement;
 
-  QString name()         const override {return _name;}
-  QString label()        const override {return _label;}
-  bool optional()        const override {return true;}
-  bool unbounded()       const override {return false;}
-  bool canSetLoop()      const override {return false;}
-  bool canSetCondition() const override {return false;}
-  bool canDisabled()     const override {return false;}
-  bool canRename()       const override {return false;}
+  QString name()            const override {return _name;}
+  QString label()           const override {return _label;}
+  bool    isActiveLoop()    const override {return !disabled() && (type() == "loopType");}
+  bool    canSetLoop()      const override {return false;}
+  bool    canSetCondition() const override {return false;}
+  bool    canDisabled()     const override {return false;}
+  bool    canRename()       const override {return false;}
+
+  void updateVariablesInScope() override
+  {
+    if(affectedElement && affectedElement->parentElement)
+      affectedElement->parentElement->updateVariablesInScope();
+  }
 };
 
 /***********************************************/

@@ -36,17 +36,19 @@ Pressing \verb|F1| without having any program selected opens the main page of th
 
 Executing a config file from the GUI requires the setup of a run command in the menu \verb|Settings - Commands|.
 It is recommended for this command to open a new terminal in which GROOPS is executed with the config file given as an argument.
-The placeholders \verb|%w| and \verb|%f| are replaced by the directory and file name of the selected config file, respectively.
-Multiple commands can be set up, with the option to choose one of them in the run dialog.
+The placeholders \verb|%w|, \verb|%f|,  and \verb|%n| are replaced by the directory, the full path of the selected config file,
+and the number of processes in MPI mode, respectively. Multiple commands can be set up, with the option to choose one of them in the run dialog.
 
 Example commands:
 \begin{itemize}
-	\item Windows: \verb|cd /d %w && groops.exe %f|
-	\item Linux (KDE): \verb|konsole --workdir %w -e bash -ic "groops %f; bash"|
-	\item Linux (GNOME): \verb|gnome-terminal --working-directory=%w -x bash -ic "groops %f; bash"|
-	\item Windows, MPI with 4 processes: \verb|cd /d %w && mpiexec -n 4 groopsMPI.exe %f|
-	\item Linux (KDE), MPI with 4 processes: \verb|konsole --workdir %w -e bash -ic "mpiexec -n 4 groopsMPI %f; bash"|
-	\item Linux (GNOME), MPI with 4 processes: \verb|gnome-terminal --working-directory=%w -x bash -ic "mpiexec -n 4 groopsMPI %f; bash"|
+  \item Windows:                           \verb|powershell.exe -NoExit -Command "Set-Location '%w'; groops.exe '%f'"|
+  \item Windows, parallel processes:       \verb|powershell.exe -NoExit -Command "Set-Location '%w'; mpiexec /genv OMP_NUM_THREADS 1 -n %n groopsMPI.exe '%f'"|
+  \item Linux (KDE):                       \verb|konsole -e bash -ic "groops '%f'; bash"|
+  \item Linux (GNOME):                     \verb|gnome-terminal -- bash -ic "groops '%f'; bash"|
+  \item Linux (KDE), parallel processes:   \verb|konsole -e bash -ic "OMP_NUM_THREADS=1 mpiexec -x OMP_NUM_THREADS -n %n groopsMPI '%f'; bash"|
+  \item Linux (GNOME), parallel processes: \verb|gnome-terminal -- bash -ic "OMP_NUM_THREADS=1 mpiexec -x OMP_NUM_THREADS -n %n groopsMPI '%f'; bash"|
+  \item MaxOS:                             \verb|osascript -e 'tell application "Terminal" to activate' -e 'tell application "Terminal" to do script "cd \"%w\" && groops \"%f\""'|
+  \item MaxOS, parallel processes:         \verb|osascript -e 'tell application "Terminal" to activate' -e 'tell application "Terminal" to do script "cd \"%w\" && OMP_NUM_THREADS=1 mpiexec -x OMP_NUM_THREADS -n %n groopsMPI \"%f\""'|
 \end{itemize}
 
 \subsection{Basic features}

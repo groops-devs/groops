@@ -11,29 +11,26 @@
 /***********************************************/
 
 #include "ui_settingsCommandDialog.h"
-#include <QtDebug>
 #include <QSettings>
 #include <QList>
 #include <QAbstractButton>
-#include <QDropEvent>
 #include <QScreen>
 #include "base/importGroops.h"
 #include "settingsCommandDialog.h"
 
 /***********************************************/
 
-SettingsCommandDialog::SettingsCommandDialog(QWidget *parent) : QDialog(parent), ui(new Ui::SettingsCommandDialog)
+SettingsCommandDialog::SettingsCommandDialog(QWidget *parent) : QDialog(parent), ui(std::make_unique<Ui::SettingsCommandDialog>())
 {
   try
   {
     ui->setupUi(this);
 
-    // restore size of window
-    // ----------------------
+    // restore size and position of window
+    // -----------------------------------
     setMinimumSize(QGuiApplication::primaryScreen()->size()/4);
-    QRect parentRect(parentWidget()->mapToGlobal(QPoint(0, 0)), parentWidget()->size());
-    resize(settings.value("settingsCommandDialog/size", minimumSizeHint()).toSize());
-    move(settings.value("settingsCommandDialog/position", QStyle::alignedRect(Qt::LeftToRight, Qt::AlignCenter, size(), parentRect).topLeft()).toPoint());
+    if(!restoreGeometry(settings.value("settingsCommandDialog/geometry").toByteArray()))
+      resize(minimumSizeHint()); // QDialog centers the window over its parent
 
     // commands
     // --------
@@ -43,12 +40,11 @@ SettingsCommandDialog::SettingsCommandDialog(QWidget *parent) : QDialog(parent),
 
     // init table
     // ----------
-    QStringList headerLable;
     ui->table->setColumnCount(2);
     ui->table->setRowCount(labelList.size()+1);
     ui->table->horizontalHeader()->setStretchLastSection(true);
     ui->table->setColumnWidth(0, settings.value("settingsCommandDialog/columnWidth", int(200)).toInt());
-    ui->table->setHorizontalHeaderLabels(headerLable << "Label" << "Command");
+    ui->table->setHorizontalHeaderLabels({"Label", "Command"});
     ui->table->setSelectionMode(QAbstractItemView::SingleSelection);
     ui->table->setSelectionBehavior(QAbstractItemView::SelectRows);
 
@@ -57,8 +53,7 @@ SettingsCommandDialog::SettingsCommandDialog(QWidget *parent) : QDialog(parent),
     insertItem(labelList.size(), "", "");
     ui->table->setCurrentCell(commandIndex, 1);
 
-    connect(ui->table,        SIGNAL(cellChanged(int, int)),     this, SLOT(tableCellChanged(int, int)));
-    connect(ui->stdButtonBox, SIGNAL(clicked(QAbstractButton*)), this, SLOT(clickedStdBox(QAbstractButton*)));
+    connect(ui->table, &QTableWidget::cellChanged, this, &SettingsCommandDialog::tableCellChanged); // the button box is connected in the ui file
   }
   catch(std::exception &e)
   {
@@ -68,10 +63,7 @@ SettingsCommandDialog::SettingsCommandDialog(QWidget *parent) : QDialog(parent),
 
 /***********************************************/
 
-SettingsCommandDialog::~SettingsCommandDialog()
-{
-  delete ui;
-}
+SettingsCommandDialog::~SettingsCommandDialog() = default;
 
 /***********************************************/
 
@@ -82,16 +74,23 @@ void SettingsCommandDialog::readCommandList(QStringList &labelList, QStringList 
     QSettings settings;
     labelList    = settings.value("execute/commandLabels").toStringList();
     commandList  = settings.value("execute/commands").toStringList();
-    if(labelList.size() != commandList.size())
-      throw(Exception("size mismatch between command labels and commands"));
-    if(labelList.isEmpty())
+    labelList    = labelList.mid  (0, std::min(labelList.size(), commandList.size())); // settings edited by hand: keep the complete pairs
+    commandList  = commandList.mid(0, std::min(labelList.size(), commandList.size()));
+
+    if(labelList.isEmpty()) // defaults for this platform, the first one is selected
     {
-      labelList<<"groops (Windows)";                 commandList<<"cd /d %w && groops.exe %f";
-      labelList<<"groops (KDE)";                     commandList<<"konsole --workdir %w -e bash -ic \"groops %f; bash\"";
-      labelList<<"groops (GNOME)";                   commandList<<"gnome-terminal --working-directory=%w -x bash -ic \"groops %f; bash\"";
-      labelList<<"groopsMPI (Windows, 4 processes)"; commandList<<"cd /d %w && mpiexec /genv OMP_NUM_THREADS 1 -n 4 groopsMPI.exe %f";
-      labelList<<"groopsMPI (KDE, 4 processes)";     commandList<<"konsole --workdir %w -e bash -ic \"OMP_NUM_THREADS=1 mpiexec -x OMP_NUM_THREADS -n 4 groopsMPI %f; bash\"";
-      labelList<<"groopsMPI (GNOME, 4 processes)";   commandList<<"gnome-terminal --working-directory=%w -x bash -ic \"OMP_NUM_THREADS=1 mpiexec -x OMP_NUM_THREADS -n 4 groopsMPI %f; bash\"";
+#ifdef _WIN32
+      labelList<<"groops";                                commandList<<R"(powershell.exe -NoExit -Command "Set-Location '%w'; groops.exe '%f'")";
+      labelList<<"groopsMPI (parallel processes)";        commandList<<R"(powershell.exe -NoExit -Command "Set-Location '%w'; mpiexec /genv OMP_NUM_THREADS 1 -n %n groopsMPI.exe '%f'")";
+#elif __APPLE__
+      labelList<<"groops";                                commandList<<R"(osascript -e 'tell application "Terminal" to activate' -e 'tell application "Terminal" to do script "cd \"%w\" && groops \"%f\""')";
+      labelList<<"groopsMPI (parallel processes)";        commandList<<R"(osascript -e 'tell application "Terminal" to activate' -e 'tell application "Terminal" to do script "cd \"%w\" && OMP_NUM_THREADS=1 mpiexec -x OMP_NUM_THREADS -n %n4 groopsMPI \"%f\""')";
+#else
+      labelList<<"groops (KDE)";                          commandList<<R"(konsole -e bash -ic "groops '%f'; bash")";
+      labelList<<"groops (GNOME)";                        commandList<<R"(gnome-terminal -- bash -ic "groops '%f'; bash")";
+      labelList<<"groopsMPI (KDE, parallel processes)";   commandList<<R"(konsole -e bash -ic "OMP_NUM_THREADS=1 mpiexec -x OMP_NUM_THREADS -n %n groopsMPI '%f'; bash")";
+      labelList<<"groopsMPI (GNOME, parallel processes)"; commandList<<R"(gnome-terminal -- bash -ic "OMP_NUM_THREADS=1 mpiexec -x OMP_NUM_THREADS -n %n groopsMPI '%f'; bash")";
+#endif
       settings.setValue("execute/commandLabels", labelList);
       settings.setValue("execute/commands",      commandList);
     }
@@ -192,14 +191,10 @@ void SettingsCommandDialog::clickedApply()
       else
         ui->table->removeRow(i--);
     }
-    int commandIndex = ui->table->currentRow();
 
-    settings.setValue("execute/commandLabels",             labelList);
-    settings.setValue("execute/commands",                  commandList);
-    settings.setValue("execute/commandIndex",              commandIndex);
-    settings.setValue("settingsCommandDialog/position",    pos());
-    settings.setValue("settingsCommandDialog/size",        size());
-    settings.setValue("settingsCommandDialog/columnWidth", ui->table->columnWidth(0));
+    settings.setValue("execute/commandLabels", labelList);
+    settings.setValue("execute/commands",      commandList);
+    settings.setValue("execute/commandIndex",  std::min(ui->table->currentRow(), static_cast<int>(labelList.size())-1)); // not the empty last row
   }
   catch(std::exception &e)
   {
@@ -260,17 +255,11 @@ void SettingsCommandDialog::tableCellChanged(int /*row*/, int /*column*/)
 
 /***********************************************/
 
-void SettingsCommandDialog::changeEvent(QEvent *e)
+void SettingsCommandDialog::done(int result)
 {
-  QDialog::changeEvent(e);
-  switch(e->type())
-  {
-    case QEvent::LanguageChange:
-      ui->retranslateUi(this);
-      break;
-    default:
-      break;
-  }
+  settings.setValue("settingsCommandDialog/geometry",    saveGeometry());
+  settings.setValue("settingsCommandDialog/columnWidth", ui->table->columnWidth(0));
+  QDialog::done(result);
 }
 
 /***********************************************/

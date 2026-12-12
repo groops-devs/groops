@@ -22,7 +22,7 @@ class TreeElementUnknown : public TreeElementComplex
 {
   Q_OBJECT
 
-  bool _isEditable;
+  bool _isValueEditable;
 
 public:
   TreeElementUnknown(Tree *tree, TreeElementComplex *parentElement, XmlNodePtr xmlNode);
@@ -35,14 +35,14 @@ public:
   bool isDeprecated()      const override {return false;}
 
   /** @brief Values can be edited. */
-  bool isEditable() const override {return _isEditable;}
+  bool isValueEditable() const override {return _isValueEditable && isEditable();}
 
   /** @brief Generate XML-tree.
   * recursivly called for all children. */
   XmlNodePtr createXmlTree(bool /*createRootEvenIfEmpty*/) const override;
 
   /** @brief creates an editable combo box. */
-  QWidget *createEditor() override {return createComboBox(_isEditable);}
+  QWidget *createEditor() override {return createComboBox(_isValueEditable);}
 };
 
 /***********************************************/

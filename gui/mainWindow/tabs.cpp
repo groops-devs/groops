@@ -11,55 +11,50 @@
 /***********************************************/
 
 #include <QApplication>
-#include <QSettings>
-#include <QTabWidget>
-#include <QMenu>
 #include <QContextMenuEvent>
-#include <QHeaderView>
-#include <QPushButton>
-#include <QLabel>
-#include <QVBoxLayout>
-#include <QUrl>
-#include <QUndoGroup>
+#include <QDir>
 #include <QDrag>
-#include <QProcess>
-#include <QDebug>
 #include <QFileDialog>
+#include <QFileInfo>
+#include <QMenu>
+#include <QMessageBox>
 #include <QMimeData>
-#include <QDesktopServices>
+#include <QProcess>
+#include <QPushButton>
+#include <QScopedValueRollback>
+#include <QUndoGroup>
+#include <QUrl>
 #include "base/importGroops.h"
 #include "tree/tree.h"
-#include "tree/treeItem.h"
-#include "tree/treeElement.h"
-#include "tree/treeElementProgram.h"
 #include "mainWindow/mainWindow.h"
 #include "tabs.h"
 
 /***********************************************/
 
-TabEnvironment::TabEnvironment(QWidget *parent, ActionList *actionList, QUndoGroup *undoGroup) : QTabWidget(parent)
+TabEnvironment::TabEnvironment(QWidget *parent, const ActionList &actionList_, QUndoGroup *undoGroup)
+  : QTabWidget(parent), actionList(actionList_), undoGroup(undoGroup)
 {
   try
   {
-    TabBar *tabBar = new TabBar(this);
-    setTabBar(tabBar);
+    TabBar *newTabBar = new TabBar(this);
+    setTabBar(newTabBar);
     setMovable(true);
     setTabsClosable(true);
     setDocumentMode(true);
-    this->actionList     = *actionList;
-    this->undoGroup      = undoGroup;
-    this->newFileCounter = 0;
-    this->isFullyLoaded  = false;
+
+    relativeColumnWidth[0] = settings.value("tree/relativeColumnWidth0", 0.2).toDouble();
+    relativeColumnWidth[1] = settings.value("tree/relativeColumnWidth1", 0.4).toDouble();
+    relativeColumnWidth[2] = settings.value("tree/relativeColumnWidth2", 0.2).toDouble();
 
     QPushButton *addButton = new QPushButton(QIcon(":/icons/scalable/document-new.svg"), "");
     addButton->setFlat(true);
-    addButton->resize(tabBar->contentsRect().height(), tabBar->contentsRect().height());
+    addButton->resize(newTabBar->contentsRect().height(), newTabBar->contentsRect().height());
     addButton->setIconSize(addButton->contentsRect().size()*0.9);
     setCornerWidget(addButton, Qt::TopRightCorner);
 
-    connect(addButton, SIGNAL(clicked()),              this, SLOT(fileNew()));
-    connect(this,      SIGNAL(currentChanged(int)),    this, SLOT(tabChanged(int)));
-    connect(this,      SIGNAL(tabCloseRequested(int)), this, SLOT(tabClose(int)));
+    connect(addButton, &QPushButton::clicked,          this, &TabEnvironment::fileNew);
+    connect(this,      &QTabWidget::currentChanged,    this, &TabEnvironment::tabChanged);
+    connect(this,      &QTabWidget::tabCloseRequested, this, &TabEnvironment::tabClose);
   }
   catch(std::exception &e)
   {
@@ -69,16 +64,11 @@ TabEnvironment::TabEnvironment(QWidget *parent, ActionList *actionList, QUndoGro
 
 /***********************************************/
 
-TabEnvironment::~TabEnvironment()
+void TabEnvironment::saveSettings()
 {
-  Tree *tree = currentTree();
-  if(tree)
-  {
-    const Double width = this->width();
-    settings.setValue("tree/relativeColumnWidth0", tree->columnWidth(0)/width);
-    settings.setValue("tree/relativeColumnWidth1", tree->columnWidth(1)/width);
-    settings.setValue("tree/relativeColumnWidth2", tree->columnWidth(2)/width);
-  }
+  settings.setValue("tree/relativeColumnWidth0", relativeColumnWidth[0]);
+  settings.setValue("tree/relativeColumnWidth1", relativeColumnWidth[1]);
+  settings.setValue("tree/relativeColumnWidth2", relativeColumnWidth[2]);
 }
 
 /***********************************************/
@@ -86,7 +76,7 @@ TabEnvironment::~TabEnvironment()
 
 Tree *TabEnvironment::currentTree() const
 {
-  return dynamic_cast<Tree*>(currentWidget());
+  return qobject_cast<Tree*>(currentWidget());
 }
 
 /***********************************************/
@@ -98,11 +88,11 @@ void TabEnvironment::setCurrentTree(Tree *tree)
 
 /***********************************************/
 
-QVector<Tree*> TabEnvironment::trees() const
+QList<Tree*> TabEnvironment::trees() const
 {
-  QVector<Tree*> trees(count());
+  QList<Tree*> trees;
   for(int i=0; i<count(); i++)
-    trees[i] = dynamic_cast<Tree*>(widget(i));
+    trees.push_back(treeAt(i));
   return trees;
 }
 
@@ -110,7 +100,16 @@ QVector<Tree*> TabEnvironment::trees() const
 
 Tree *TabEnvironment::treeAt(int index) const
 {
-  return dynamic_cast<Tree*>(widget(index));
+  return qobject_cast<Tree*>(widget(index));
+}
+
+/***********************************************/
+
+void TabEnvironment::applyColumnWidths(Tree *tree)
+{
+  const QScopedValueRollback<bool> guard(isApplyingColumnWidths, true);
+  for(int i=0; i<static_cast<int>(relativeColumnWidth.size()); i++)
+    tree->setColumnWidth(i, static_cast<int>(std::round(relativeColumnWidth[i]*width())));
 }
 
 /***********************************************/
@@ -120,30 +119,17 @@ bool TabEnvironment::newTab(const QString &fileName)
 {
   try
   {
-    Tree *tree = new Tree(nullptr, &actionList, this);
-
-    bool ok = false;
-    if(fileName.isEmpty())
-      ok = tree->fileNew(QString("new%1").arg(++newFileCounter));
-    else
-      ok = tree->fileOpen(fileName);
-    if(!ok)
-    {
-      delete tree;
+    auto treeTmp = std::make_unique<Tree>(nullptr, actionList, this);
+    if(fileName.isEmpty() && !treeTmp->fileNew(QString("new%1").arg(++newFileCounter)))
       return false;
-    }
+    if(!fileName.isEmpty() && !treeTmp->fileOpen(fileName))
+      return false;
+    Tree *tree = treeTmp.release(); // owned by the tab widget from now on
 
-    // copy sections sizes from current tree
-    if(currentTree())
-    {
-      tree->setColumnWidth(0, currentTree()->columnWidth(0));
-      tree->setColumnWidth(1, currentTree()->columnWidth(1));
-      tree->setColumnWidth(2, currentTree()->columnWidth(2));
-    }
-
+    applyColumnWidths(tree);
     undoGroup->addStack(tree->undoStack);
-    connect(tree, SIGNAL(fileChanged(const QString&, const QString&, bool)), this, SLOT(treeFileChanged(const QString&, const QString&, bool)));
-    connect(tree, SIGNAL(sectionResized(int, int, int)), this, SLOT(treeSectionResized(int, int, int)));
+    connect(tree, &Tree::fileChanged,    this, &TabEnvironment::treeFileChanged);
+    connect(tree, &Tree::sectionResized, this, &TabEnvironment::treeSectionResized);
     setCurrentIndex(insertTab(currentIndex()+1, tree, tree->caption()));
     return true;
   }
@@ -166,20 +152,20 @@ bool TabEnvironment::fileOpen(const QString &fileName)
       if(currentTree())
         defaultName = QFileInfo(currentTree()->fileName()).absolutePath();
       if(defaultName.isEmpty())
-        defaultName = settings.value("files/workingDirectory", QString("../scenario")).toString();
-      QStringList fileNames = QFileDialog::getOpenFileNames(this, tr("Open File - GROOPS"), defaultName, tr("XML files (*.xml)"));
-      for(auto fileName : fileNames)
-        if(!fileName.isEmpty() && !fileOpen(fileName))
-          return false;
-      return !fileNames.isEmpty();
+        defaultName = settings.value("files/workingDirectory", QDir::homePath()).toString();
+      const QStringList fileNames = QFileDialog::getOpenFileNames(this, tr("Open File - GROOPS"), defaultName, tr("XML files (*.xml)"));
+      bool ok = !fileNames.isEmpty();
+      for(const QString &name : fileNames)
+        ok = fileOpen(name) && ok; // an error does not stop opening the other files
+      return ok;
     }
 
-    // file is already opened? -> select tab and reOpen
+    // file is already opened? -> select tab
     for(int i=0; i<count(); i++)
-      if(treeAt(i)->fileName() == QFileInfo(fileName).absoluteFilePath())
+      if(Tree::isSameFile(treeAt(i)->fileName(), fileName))
       {
         setCurrentIndex(i);
-        return fileReOpen();
+        return true;
       }
 
     // current tab is new and unchanged -> overwrite
@@ -188,6 +174,28 @@ bool TabEnvironment::fileOpen(const QString &fileName)
 
     // new tab
     return newTab(fileName);
+  }
+  catch(std::exception &e)
+  {
+    GROOPS_RETHROW(e);
+  }
+}
+
+/***********************************************/
+
+bool TabEnvironment::fileOpenReplaceInTab(const QString &fileName)
+{
+  try
+  {
+    // file is already opened in another tab? -> select tab
+    for(int i=0; i<count(); i++)
+      if((i != currentIndex()) && Tree::isSameFile(treeAt(i)->fileName(), fileName))
+      {
+        setCurrentIndex(i);
+        return true;
+      }
+
+    return currentTree() ? currentTree()->fileOpen(fileName) : newTab(fileName);
   }
   catch(std::exception &e)
   {
@@ -232,13 +240,15 @@ void TabEnvironment::fileCloseOther()
   try
   {
     Tree *remainingTree = currentTree();
-    if(remainingTree)
-      for(int i=count(); i-->0;)
+    if(!remainingTree)
+      return;
+    for(int i=count(); i-->0;)
+      if(treeAt(i) != remainingTree)
       {
         setCurrentIndex(i);
-        if(currentTree() != remainingTree)
-          fileClose();
+        fileClose();
       }
+    setCurrentTree(remainingTree);
   }
   catch(std::exception &e)
   {
@@ -253,14 +263,16 @@ bool TabEnvironment::okToAbandon()
   QStringList fileList;
   for(int i=0; i<count(); i++)
   {
-    setCurrentIndex(i);
-    if(!treeAt(i)->fileName().isEmpty())
-      fileList<<treeAt(i)->fileName();
+    if(!treeAt(i)->isClean())
+      setCurrentIndex(i); // show the file the user is asked about
     if(!treeAt(i)->okToAbandon())
       return false;
+    if(!treeAt(i)->fileName().isEmpty()) // after okToAbandon: a new file may have got a name
+      fileList<<treeAt(i)->fileName();
   }
 
-  settings.setValue("openFiles", fileList);
+  if(count()) // no tab at all (e.g. closed during startup): keep the files of the last session
+    settings.setValue("openFiles", fileList);
   return true;
 }
 
@@ -270,13 +282,11 @@ bool TabEnvironment::okToAbandon()
 void TabEnvironment::showEvent(QShowEvent *event)
 {
   if(!isFullyLoaded)
+  {
+    isFullyLoaded = true;
     for(Tree *tree : trees())
-    {
-      tree->setColumnWidth(0, static_cast<int>(std::round(settings.value("tree/relativeColumnWidth0", 0.2).toDouble()*width())));
-      tree->setColumnWidth(1, static_cast<int>(std::round(settings.value("tree/relativeColumnWidth1", 0.4).toDouble()*width())));
-      tree->setColumnWidth(2, static_cast<int>(std::round(settings.value("tree/relativeColumnWidth2", 0.2).toDouble()*width())));
-    }
-  isFullyLoaded = true;
+      applyColumnWidths(tree);
+  }
   QTabWidget::showEvent(event);
 }
 
@@ -284,15 +294,10 @@ void TabEnvironment::showEvent(QShowEvent *event)
 
 void TabEnvironment::resizeEvent(QResizeEvent *event)
 {
-  Tree *tree = currentTree();
-  if(tree && (event->oldSize().width() > 0))
-  {
-    const Double scale = 1.*event->size().width()/event->oldSize().width();
-    tree->setColumnWidth(0, static_cast<int>(std::round(scale*tree->columnWidth(0))));
-    tree->setColumnWidth(1, static_cast<int>(std::round(scale*tree->columnWidth(1))));
-    tree->setColumnWidth(2, static_cast<int>(std::round(scale*tree->columnWidth(2))));
-  }
   QTabWidget::resizeEvent(event);
+  if(isFullyLoaded)
+    for(Tree *tree : trees())
+      applyColumnWidths(tree);
 }
 
 /***********************************************/
@@ -300,13 +305,13 @@ void TabEnvironment::resizeEvent(QResizeEvent *event)
 
 void TabEnvironment::treeSectionResized(int logicalIndex, int /*oldSize*/, int newSize)
 {
-  if(logicalIndex > 2)
+  if((logicalIndex >= static_cast<int>(relativeColumnWidth.size())) || isApplyingColumnWidths || (width() <= 0))
     return;
+  relativeColumnWidth[logicalIndex] = static_cast<double>(newSize)/width();
   for(Tree *tree : trees())
   {
-    tree->blockSignals(true);
+    const QSignalBlocker blocker(tree);
     tree->setColumnWidth(logicalIndex, newSize);
-    tree->blockSignals(false);
   }
 }
 
@@ -329,12 +334,12 @@ void TabEnvironment::treeFileChanged(const QString &/*caption*/, const QString &
 
 void TabEnvironment::tabClose(int index)
 {
-  // deselect all other tabs
-  for(int i=0; i<count(); i++)
-    if(i != index)
-      treeAt(i)->setSelectedItem(nullptr);
+  Tree *previousTree = currentTree();
+  Tree *tree = treeAt(index);
   setCurrentIndex(index);
   fileClose();
+  if(previousTree && (previousTree != tree)) // keep the tab that was active before
+    setCurrentTree(previousTree);
 }
 
 /***********************************************/
@@ -380,81 +385,71 @@ void TabBar::contextMenuEvent(QContextMenuEvent *e)
   if(index < 0)
     return;
   tabEnvironment->setCurrentIndex(index);
+  Tree *tree = tabEnvironment->treeAt(index);
 
-  QMenu *contextMenu = new QMenu(this);
-  contextMenu->addAction(tabEnvironment->actionList.fileNewAction);
-  contextMenu->addAction(tabEnvironment->actionList.fileOpenAction);
-  contextMenu->addAction(tabEnvironment->actionList.fileReOpenAction);
-  contextMenu->addAction(tabEnvironment->actionList.fileShowInManagerAction);
-  contextMenu->addSeparator();
-  contextMenu->addAction(tabEnvironment->actionList.fileSaveAction);
-  contextMenu->addAction(tabEnvironment->actionList.fileSaveAsAction);
-  contextMenu->addSeparator();
-  contextMenu->addAction(tabEnvironment->actionList.fileRunAction);
-  contextMenu->addSeparator();
-  contextMenu->addAction(tabEnvironment->actionList.editEnableAllAction);
-  contextMenu->addAction(tabEnvironment->actionList.editDisableAllAction);
-  contextMenu->addAction(tabEnvironment->actionList.editCollapseAllAction);
-  contextMenu->addSeparator();
-  contextMenu->addAction(tabEnvironment->actionList.fileCloseAction);
-  contextMenu->addAction(tabEnvironment->actionList.fileCloseOtherAction);
-  contextMenu->exec(e->globalPos());
-  delete contextMenu;
+  QMenu contextMenu(this);
+  contextMenu.addAction(tabEnvironment->actionList.fileNewAction);
+  contextMenu.addAction(tabEnvironment->actionList.fileOpenAction);
+  contextMenu.addAction(tabEnvironment->actionList.fileReOpenAction);
+  contextMenu.addAction(tabEnvironment->actionList.fileShowInManagerAction);
+  QAction *openInNewWindowAction = contextMenu.addAction(tr("Open in New Window"));
+  openInNewWindowAction->setEnabled(tree && !tree->fileName().isEmpty() && tree->isClean());
+  contextMenu.addSeparator();
+  contextMenu.addAction(tabEnvironment->actionList.fileSaveAction);
+  contextMenu.addAction(tabEnvironment->actionList.fileSaveAsAction);
+  contextMenu.addSeparator();
+  contextMenu.addAction(tabEnvironment->actionList.fileRunAction);
+  contextMenu.addSeparator();
+  contextMenu.addAction(tabEnvironment->actionList.editEnableAllAction);
+  contextMenu.addAction(tabEnvironment->actionList.editDisableAllAction);
+  contextMenu.addAction(tabEnvironment->actionList.editCollapseAllAction);
+  contextMenu.addSeparator();
+  contextMenu.addAction(tabEnvironment->actionList.fileCloseAction);
+  contextMenu.addAction(tabEnvironment->actionList.fileCloseOtherAction);
+  if(contextMenu.exec(e->globalPos()) == openInNewWindowAction)
+    openInNewWindow(index);
+}
+
+/***********************************************/
+
+bool TabBar::openInNewWindow(int index)
+{
+  Tree *tree = tabEnvironment->treeAt(index);
+  if(!tree || tree->fileName().isEmpty())
+    return false;
+  if(!QProcess::startDetached(QCoreApplication::applicationFilePath(), {"-c", "-f", tree->fileName()}))
+  {
+    QMessageBox::warning(this, tr("Open in New Window - GROOPS"), tr("Cannot start '%1'.").arg(QCoreApplication::applicationFilePath()));
+    return false;
+  }
+  return true;
 }
 
 /***********************************************/
 
 void TabBar::dragEnterEvent(QDragEnterEvent *event)
 {
-  try
-  {
-    // file names?
-    if(event->mimeData()->hasUrls())
-      event->acceptProposedAction();
-    else
-      QTabBar::dragEnterEvent(event);
-  }
-  catch(std::exception &e)
-  {
-    GROOPS_RETHROW(e);
-  }
+  if((event->source() == this) || TreeWidget::acceptedLocalFiles(event).empty()) // own tabs are not dropped onto the tab bar
+    QTabBar::dragEnterEvent(event);
 }
 
 /***********************************************/
 
 void TabBar::dragMoveEvent(QDragMoveEvent *event)
 {
-  try
-  {
-    if(this->geometry().contains(event->pos()))
-    {
-      // hacky way to abort QDrag (may not work on Windows)
-      QKeyEvent esc(QEvent::KeyPress, Qt::Key_Escape, Qt::NoModifier);
-      QApplication::sendEvent(this, &esc);
-      return;
-    }
-
-    // file names?
-    if(event->mimeData()->hasUrls())
-      event->acceptProposedAction();
-    else
-      QTabBar::dragMoveEvent(event);
-  }
-  catch(std::exception &e)
-  {
-    GROOPS_RETHROW(e);
-  }
+  if((event->source() == this) || TreeWidget::acceptedLocalFiles(event).empty())
+    event->ignore();
 }
 
 /***********************************************/
 
 void TabBar::dropEvent(QDropEvent *event)
 {
-  if(event->mimeData()->hasUrls()) // file names?
+  const QStringList fileNames = TreeWidget::acceptedLocalFiles(event);
+  if(!fileNames.isEmpty())
   {
-    for(auto &url : event->mimeData()->urls())
-      tabEnvironment->fileOpen(url.toLocalFile());
-    event->acceptProposedAction();
+    for(auto &fileName : fileNames)
+      tabEnvironment->fileOpen(fileName);
   }
   else
     QTabBar::dropEvent(event);
@@ -474,10 +469,13 @@ void TabBar::mousePressEvent(QMouseEvent *event)
 void TabBar::mouseMoveEvent(QMouseEvent *event)
 {
   if(!(event->buttons() & Qt::LeftButton))
+  {
+    QTabBar::mouseMoveEvent(event);
     return;
+  }
 
   // if cursor is within TabBar, call original event handler
-  if(this->geometry().contains(event->pos()))
+  if(rect().contains(event->pos()))
   {
     QTabBar::mouseMoveEvent(event);
     return;
@@ -494,47 +492,32 @@ void TabBar::mouseMoveEvent(QMouseEvent *event)
   // --------------------------------
   tabEnvironment->setCurrentIndex(index);
   Tree *tree = tabEnvironment->currentTree();
-  if(!tree)
+  if(!tree || tree->fileName().isEmpty() || !tree->isClean()) // other windows and programs only see the saved file
     return;
 
   QDrag *drag = new QDrag(this);
   QMimeData *mimeData = new QMimeData;
-
-  // add file to MIME data
-  QList<QUrl> urls;
-  if(!tree->fileName().isEmpty())
-    urls.push_back(QUrl::fromLocalFile(tree->fileName()));
-  mimeData->setUrls(urls);
+  mimeData->setUrls({QUrl::fromLocalFile(tree->fileName())});
   drag->setMimeData(mimeData);
 
   // add small picture to mouse cursor
-  QPixmap pixmap(tree->size());
-  tree->render(&pixmap);
-  drag->setPixmap(pixmap.scaled(200,200, Qt::KeepAspectRatio));
+  const QPixmap pixmap = tree->grab();
+  drag->setPixmap(pixmap.scaled(QSize(200, 200)*pixmap.devicePixelRatio(), Qt::KeepAspectRatio, Qt::SmoothTransformation));
   drag->setHotSpot(QPoint(-20,-20));
 
-  Qt::DropAction dropAction = drag->exec(Qt::CopyAction | Qt::MoveAction);
+  Qt::DropAction dropAction = drag->exec(Qt::CopyAction); // never move, a file manager would move the file away
 
-  if(dropAction != Qt::IgnoreAction)
-  {
-    QWidget *target = qobject_cast<QWidget*>(drag->target());
+  bool isNewWindow = false;
+  if((dropAction != Qt::IgnoreAction) && qobject_cast<QWidget*>(drag->target())) // dropped within this program -> open in new window
+    isNewWindow = openInNewWindow(index);
 
-    if(target && !tree->fileName().isEmpty())
-    {
-      QProcess *process = new QProcess(this);
-      QString program = QFileInfo(QCoreApplication::applicationFilePath()).fileName();
-      process->startDetached(program, {"-c", "-f", tree->fileName()});
-    }
+  // the drag has taken the mouse button release: the tab bar ends moving the tab only with a release (also after a canceled drag)
+  QMouseEvent click(QEvent::MouseButtonRelease, QPointF(dragStartPosition), QPointF(mapToGlobal(dragStartPosition)), Qt::LeftButton, Qt::NoButton, Qt::NoModifier);
+  QApplication::sendEvent(this, &click);
 
-    // TabBar refresh after drag requires mouse button release
-    QMouseEvent click(QEvent::MouseButtonRelease, dragStartPosition, Qt::LeftButton, Qt::NoButton, Qt::NoModifier);
-    QApplication::sendEvent(this, &click);
-
-    // close tab if file is moved (Shift+Drag)
-    Qt::KeyboardModifiers modifiers = QApplication::keyboardModifiers();
-    if(modifiers == Qt::ShiftModifier)
-      tabEnvironment->fileClose();
-  }
+  // close tab if file is moved to the new window (Shift+Drag)
+  if(isNewWindow && (QApplication::keyboardModifiers() == Qt::ShiftModifier))
+    tabEnvironment->fileClose();
 }
 
 /***********************************************/

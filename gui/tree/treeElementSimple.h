@@ -32,32 +32,32 @@ public:
   XmlNodePtr createXmlTree(bool createRootEvenIfEmpty) const override;
 
   /** @brief Values can be edited. */
-  bool isEditable() const override {return true;}
+  bool isValueEditable() const override {return isEditable();}
 
   /** @brief the selected value as result of parser. */
   QString selectedResult() const override {return result;}
 
-  /** @brief changes the current index.
-  * calls TreeElement::selectIndex
-  * Updates the parsed result. */
-  void setSelectedIndex(int index) override;
-
   /** @brief inform this element about changed variables.
-  * recursively called for all children.
-  * If this element is a variable and @a addVariableInReturn an updated varList is returned. */
-  VariableListPtr updateParserResults(VariableListPtr varList, Bool addVariableInReturn) override;
+  * new variables/links are added.
+  * recursively called for all children. */
+  QSet<QString> updateVariables(Variables &variables, const QSet<QString> &specialVariables) override;
 
 protected:
   virtual QString parseExpression(const QString &text, const VariableList &varList) const;
 
 public:
   /** @brief Is it possible to overweite the element? */
-  bool canOverwrite(const QString &type) override {return (this->type() == type);}
+  bool canOverwrite(const QString &type) override {return isEditable() && (this->type() == type);}
 
   /** @brief Copy the content of @a xmlNode into this.
   * Is undoable.
   * @return success */
   bool overwrite(const QString &type, XmlNodePtr xmlNode, bool contentOnly=false) override;
+
+  /** @brief inform this element about a renamed link.
+  * Is undoable.
+  * @return next element can also be renamed. */
+  bool renamedLink(const QString &oldLabel, const QString &newLabel) override;
 
   /** @brief creates an editable combo box. */
   QWidget *createEditor() override {return createComboBox(true);}

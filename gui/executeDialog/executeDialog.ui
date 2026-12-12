@@ -43,11 +43,26 @@
      <property name="title">
       <string/>
      </property>
-     <layout class="QGridLayout" name="gridLayout" columnstretch="0,1,0,0">
+     <layout class="QGridLayout" name="gridLayout" columnstretch="0,1,0,0,0">
+      <item row="1" column="4">
+       <widget class="QPushButton" name="buttonBrowseLogfile">
+        <property name="icon">
+         <iconset resource="../resources/icons.qrc">
+          <normaloff>:/icons/scalable/document-open.svg</normaloff>:/icons/scalable/document-open.svg</iconset>
+        </property>
+       </widget>
+      </item>
       <item row="0" column="0">
-       <widget class="QLabel" name="label">
+       <widget class="QLabel" name="labelCommand">
         <property name="text">
          <string>Command line:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1" colspan="3">
+       <widget class="QLineEdit" name="editorLogfile">
+        <property name="text">
+         <string>groops.log</string>
         </property>
        </widget>
       </item>
@@ -61,7 +76,7 @@
         </property>
        </widget>
       </item>
-      <item row="0" column="3">
+      <item row="0" column="4">
        <widget class="QPushButton" name="buttonEditCommand">
         <property name="icon">
          <iconset resource="../resources/icons.qrc">
@@ -79,18 +94,20 @@
         </property>
        </widget>
       </item>
-      <item row="1" column="1" colspan="2">
-       <widget class="QLineEdit" name="editorLogfile">
-        <property name="text">
-         <string>groops.log</string>
+      <item row="0" column="3">
+       <widget class="QSpinBox" name="spinBoxProcesses">
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+        <property name="maximum">
+         <number>999</number>
         </property>
        </widget>
       </item>
-      <item row="1" column="3">
-       <widget class="QPushButton" name="buttonBrowseLogfile">
-        <property name="icon">
-         <iconset resource="../resources/icons.qrc">
-          <normaloff>:/icons/scalable/document-open.svg</normaloff>:/icons/scalable/document-open.svg</iconset>
+      <item row="0" column="2">
+       <widget class="QLabel" name="labelProcesses">
+        <property name="text">
+         <string>Processes:</string>
         </property>
        </widget>
       </item>
@@ -240,8 +257,42 @@
     </hint>
    </hints>
   </connection>
+  <connection>
+   <sender>comboBoxCommand</sender>
+   <signal>currentIndexChanged(int)</signal>
+   <receiver>ExecuteDialog</receiver>
+   <slot>commandIndexChanged(int)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>328</x>
+     <y>290</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>365</x>
+     <y>200</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>spinBoxProcesses</sender>
+   <signal>valueChanged(int)</signal>
+   <receiver>ExecuteDialog</receiver>
+   <slot>processesChanged(int)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>649</x>
+     <y>290</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>365</x>
+     <y>200</y>
+    </hint>
+   </hints>
+  </connection>
  </connections>
  <slots>
+  <slot>commandIndexChanged(int)</slot>
+  <slot>processesChanged(int)</slot>
   <slot>clickedStdBox(QAbstractButton*)</slot>
   <slot>clickedAll()</slot>
   <slot>clickedNone()</slot>

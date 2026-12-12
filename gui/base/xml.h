@@ -15,8 +15,7 @@
 
 #include <QString>
 #include <QStringList>
-#include <QFile>
-#include <sstream>
+#include <QIODevice>
 #include "base/importGroops.h"
 
 /***** TYPES ***********************************/
@@ -31,7 +30,7 @@ typedef std::shared_ptr<XmlAttribute> XmlAttrPtr;
 /***** CLASS ***********************************/
 
 /**
-* @brief Attribues of an XML node.
+* @brief Attributes of an XML node.
 * @see XmlNode
 */
 class XmlAttribute
@@ -54,7 +53,7 @@ public:
 *
 * A node can only have one(!) text part that comes before any children.
 * Nodes are removed from the node tree while reading, so each node can only be read once.
-* Memory is managed via std::shared_prt, so it does not have to be freed manually.
+* Memory is managed via std::shared_ptr, so it does not have to be freed manually.
 */
 class XmlNode
 {
@@ -98,7 +97,7 @@ public:
 
   /** @brief Adds a child to the node.
   * A node must not be added to the node tree multiple times. */
-  void addChild(const XmlNodePtr &child, bool front=false) {if(front) children.push_front(child); else children.push_back(child);}
+  void addChild(const XmlNodePtr &child, bool front=false) {if(!child) return; if(front) children.push_front(child); else children.push_back(child);}
 
   /** @brief Returns the next child.
   * The child is removed from the node tree.
@@ -123,25 +122,28 @@ public:
   /** @brief Creates a new node with name @p name. */
   static XmlNodePtr create(const QString &name) {return std::make_shared<XmlNode>(name);}
 
-  /** @brief Reads an XML tree from stream.
-  * @param name File name.
-  * @return Root of the XML tree. */
+  /** @brief Deep copy of the node with all attributes and children (reading is destructive). */
+  XmlNodePtr clone() const;
+
+  /** @brief Reads an XML tree from @p data.
+  * @param[out] errorMessage Reason in case of an error.
+  * @return Root of the XML tree or nullptr in case of an error. */
   static XmlNodePtr read(const QByteArray &data, QString &errorMessage);
 
-  /** @brief Reads an XML tree from stream.
-  * @param name File name.
-  * @return Root of the XML tree. */
+  /** @brief Reads an XML tree from @p device. */
   static XmlNodePtr read(QIODevice *device, QString &errorMessage);
 
-  /** Writes an XML tree into a @p stream.
+  /** @brief Writes an XML tree into a @p stream.
   * @param stream Output stream.
-  * @param root Root of the XML tree. */
-  static void write(QTextStream &stream, const XmlNodePtr &root, bool writeCommentsAsElements=false);
+  * @param root Root of the XML tree.
+  * @param writeCommentsAsElements Comments as elements COMMENT instead of XML comments (clipboard).
+  * @param writeHeader Write the XML declaration (not for parts of a document, e.g. a single element). */
+  static void write(QTextStream &stream, const XmlNodePtr &root, bool writeCommentsAsElements=false, bool writeHeader=true);
 
-  /** Writes an XML tree into a file.
-  * @param name File name.
+  /** @brief Writes an XML tree into a file.
+  * @param fileName File name.
   * @param root Root of the XML tree. */
-  static void writeFile(const QString &name, const XmlNodePtr &root);
+  static void writeFile(const QString &fileName, const XmlNodePtr &root);
 };
 
 /***** FUNCTIONS ***********************************/

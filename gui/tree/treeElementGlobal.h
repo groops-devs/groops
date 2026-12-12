@@ -25,8 +25,8 @@ class TreeElementGlobal : public TreeElementComplex
 
 public:
   TreeElementGlobal(Tree *tree, TreeElementComplex *parentElement, XsdElementPtr xsdElement,
-                    XmlNodePtr xmlNode);
- ~TreeElementGlobal();
+                    XmlNodePtr xmlNode, const QStringList &parentFileNames);
+ ~TreeElementGlobal() = default;
 
   /** @brief Generate XML-tree.
   * recursively called for all children. */
@@ -34,21 +34,14 @@ public:
 
   // Inform about changes in variables
   // ---------------------------------
-  /** @brief must be called if a variable is changed within this scope. */
-  void updateParserResultsInScope() override;
-
-  /** @brief must be called if a variable is added/removed/renamed within this scope.
-   * recursively called for all children. */
-  void updateLinksInScope() override;
+  /** @brief must be called if a variable is changed/added/removed/renamed within this scope.
+  * recursively called for all children. */
+  void updateVariablesInScope ()override;
 
   /** @brief inform this element about changed variables.
-  * recursively called for all children.
-  * Returns a new varList containing the global variables. */
-  VariableListPtr updateParserResults(VariableListPtr varList, Bool /*addVariableInReturn*/) override;
-
-  /** @brief inform this element about changed variables.
-   * recursively called for all children. */
-  void updateLinks(QMap<QString, QString> &labelTypes) override;
+  * new variables/links are added.
+  * recursively called for all children. */
+  QSet<QString> updateVariables(Variables &variables, const QSet<QString> &specialVariables) override;
 
   // Add/Remove elements
   // -------------------

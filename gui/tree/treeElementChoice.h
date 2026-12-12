@@ -27,7 +27,10 @@ class TreeElementChoice : public TreeElementComplex
 
 public:
   TreeElementChoice(Tree *tree, TreeElementComplex *parentElement, XsdElementPtr xsdElement, const QString &defaultOverride,
-                    XmlNodePtr xmlNode, bool fillWithDefaults, bool recieveAutoComments=false);
+                    XmlNodePtr xmlNode, bool fillWithDefaults, bool receiveAutoComments);
+
+  bool optional()  const override final {return TreeElement::optional();} // marked as final as used in the constructor
+  bool unbounded() const override final {return TreeElement::unbounded();}
 
   /** @brief Is the selection without coresponding schema? */
   bool isSelectionUnknown(int index) const override;
@@ -48,7 +51,7 @@ public:
   void setSelectedIndex(int index) override;
 
   /** @brief Is it possible to overweite the element? */
-  bool canOverwrite(const QString &type) override {return (this->type() == type);}
+  bool canOverwrite(const QString &type) override {return isEditable() && (this->type() == type);}
 
   /** @brief Copy the content of @a xmlNode into this.
   * Is undoable.

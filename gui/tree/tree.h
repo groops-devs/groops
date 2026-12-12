@@ -26,6 +26,8 @@
 
 /***** TYPES ***********************************/
 
+class QFrame;
+class QLabel;
 class TreeItem;
 class TreeElement;
 class TreeElementGlobal;
@@ -40,32 +42,33 @@ class Tree: public QWidget
 
   QSettings      settings;
   ActionList     actionList;
-  bool           _showResults;
-  bool           _isCurrent;
-  TreeItem      *_selectedItem;
+  bool           _showResults  = true;
+  bool           _isCurrent    = false; // set by TabEnvironment
+  TreeItem      *_selectedItem = nullptr;
+  QFileInfo      _fileInfoSchema;
   Schema         _schema;
-  XsdComplexPtr  _xsdGlobal;
-  QString        _fileNameSchema;
-  bool           _isClean;         // file is unchanged
+  bool           _isClean = true;  // file is unchanged
   QString        _caption;         // fileName without path or something like 'newX'.
   QString        _fileName;        // absolute path
   QDir           workingDirectory;
+  QFileSystemWatcher fileWatcher;
 
-  void clearTree();
   bool readSchema();
+
+  /** @brief Replaces the current tree and initializes variables, links, and items. */
+  void createTree(const QString &fileName, const QDir &workingDirectory, XmlNodePtr xmlNode);
 
   friend class TreeItem;
 
 public:
-  Tree(QWidget *parent, ActionList *actionList, TabEnvironment *tabEnvironment);
+  Tree(QWidget *parent, const ActionList &actionList, TabEnvironment *tabEnvironment);
   virtual ~Tree();
 
   // public variables
   QUndoStack         *undoStack;
-  TreeElementComplex *rootElement;
-  TreeElementGlobal  *elementGlobal; // set by TreeElementGlobal
-  XsdElementPtr       xsdElementLoop;
-  XsdElementPtr       xsdElementCondition;
+  TreeElementComplex *rootElement = nullptr;;
+
+  const Schema &schema() const {return _schema;}
 
   /** @brief Is the tree selected?
   * Tree reacts in actions (like saveAs).  */
@@ -94,7 +97,8 @@ public:
   /** @brief the current fileName with absolute path. */
   QString fileName() const {return _fileName;}
 
-  QString fileNameSchema() const {return _fileNameSchema;}
+  /** @brief Do both names refer to the same file? */
+  static bool isSameFile(const QString &fileName1, const QString &fileName2);
 
   /** @brief makes the fileName absolute. */
   QString addWorkingDirectory(const QString &fileName) const;
@@ -113,18 +117,18 @@ public:
   /** @brief Creates a new empty tree.
   * The user is asked to save the old file before if necessary.
   * @return success? */
-  bool fileNew(const QString &caption);
+  bool fileNew(const QString &caption, bool askToSave=true);
 
   /** @brief Open the file with @a fileName.
   * If @a fileName is empty try to reload the current file.
   * The user is asked to save the old file before if necessary.
   * @return success? */
-  bool fileOpen(QString fileName);
+  bool fileOpen(QString fileName, bool askToSave=true);
 
-  /** @brief Open a QInputDialog to get a label name.
-  * On input @a newLabel is the displayed label.
+  /** @brief Checks whether @a newLabel is valid.
+  * Otherwise opens a QInputDialog with @a title and @a defaultLabel.
   * @return ok? */
-  bool getValidLabelDialog(const QString &title, QString &newLabel);
+  bool getValidLabelDialog(const QString &title, const QString &defaultLabel, QString &newLabel);
 
 signals:
   /** @brief This signal is emitted when the file or status is changed.
@@ -133,24 +137,8 @@ signals:
   * @param isClean no unsaved changes */
   void fileChanged(const QString &caption, const QString &fileName, bool isClean);
 
-public:
-  const std::vector<XsdElementPtr> &xsdElements() const;
-  XsdElementPtr xsdElement(const QString &type) const;
-  QList<XsdElementPtr> programList() const;
-
 public slots:
   void addProgram(const QString &name);
-
-  // check state of file on disk
-  // ---------------------------
-private:
-  QFileSystemWatcher *fileWatcher;
-
-  void fileWatcherCreate();
-  void fileWatcherClear();
-
-private slots:
-  void fileWatcherChangedExternally();
 
 private:
   // enabling/disabling actions depending on the selected item
@@ -178,6 +166,7 @@ public slots:
   void editAddComment();
   void editCollapseAll();
   void editOpenExternally();
+  void editShowInManager();
   void helpShowDescriptions(bool);
   void helpShowResults(bool);
   void helpOpenDocumentation();
@@ -202,11 +191,21 @@ private:
   QLabel     *labelUnknownElements;
   QLabel     *labelSchemaRenamedElements;
   QLabel     *labelDeprecatedElements;
-  int         brokenLinkCount, unknownCount, renamedCount, deprecatedCount;
+  int         brokenLinkCount = 0, unknownCount = 0, renamedCount = 0, deprecatedCount = 0;
   TreeWidget *treeWidget;
+
+  /** @brief Colors of the bars from the current palette. */
+  void updateBarStyle();
+
+protected:
+  void changeEvent(QEvent *event) override;
 
 public:
   void treeChanged();   // slot: called by TreeElements whenever unknowns or renamed could be changed
+
+  /** @brief Installs the event filter of the tree widget (keyboard navigation, mouse wheel) on an editor widget.
+   * This is necessary also for widgets inside of a layout widget, which is used as item widget. */
+  void installEditorFilter(QWidget *editor);
 
 private slots:
   void undoStackCleanChanged(bool clean);
@@ -219,11 +218,10 @@ private slots:
   void barFileExternallyChangedReopen();
   void barBrokenLinksExpand();
   void barUnknownElementsExpand();
-  void barUnknownElementsRemoveAll();
   void barSchemaRenamedElementsExpand();
-  void barSchemaRenamedElementsUpdateAll();
   void barDeprecatedElementsExpand();
-  void barClickedIgnore();
+  void barUnknownElementsRemoveAll();
+  void barSchemaRenamedElementsUpdateAll();
 };
 
 /***********************************************/
@@ -239,7 +237,10 @@ class TreeWidget: public QTreeWidget
 
 public:
   TreeWidget(Tree *tree, TabEnvironment *tabEnvironment);
-  virtual ~TreeWidget() {}
+
+  /** @brief Names of the dropped local files (web links etc. are ignored).
+  * Accepts dropped local files as copy. */
+  static QStringList acceptedLocalFiles(QDropEvent *event);
 
 protected:
   bool eventFilter(QObject *obj, QEvent *event) override;

@@ -1,4 +1,8 @@
 # main
+- New:              GUI: additional add variable: read variables from external config file.
+- New:              GUI: Auto-complete Variables.
+- New:              GUI: placeholder %n for number of parallel processes in execute commands.
+- Other:            GUI: Swichted from Qt5 to Qt6. Many fixes and minor improvements.
 - New program:      Accelerometer2GraceL1b.
 - New program:      Orbit2GraceL1b.
 - New program:      SatelliteTracking2GraceL1b.

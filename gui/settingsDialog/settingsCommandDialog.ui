@@ -43,6 +43,16 @@
     </widget>
    </item>
    <item>
+    <widget class="QLabel" name="labelPlaceholders">
+     <property name="text">
+      <string>(placeholders: %f: full path of config file, %w: directory, %n: number of processes)</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+   </item>
+   <item>
     <layout class="QHBoxLayout" name="horizontalLayout">
      <item>
       <widget class="QPushButton" name="upButton">
@@ -58,7 +68,7 @@
      <item>
       <widget class="QPushButton" name="downButton">
        <property name="text">
-        <string>Down</string>
+        <string>&amp;Down</string>
        </property>
        <property name="icon">
         <iconset resource="../resources/icons.qrc">

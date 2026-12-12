@@ -13,6 +13,8 @@
 #ifndef __GROOPSGUI__MAINWINDOW_
 #define __GROOPSGUI__MAINWINDOW_
 
+#include <memory>
+#include <QList>
 #include <QMainWindow>
 #include <QSettings>
 
@@ -23,6 +25,7 @@ namespace Ui
   class MainWindow;
 }
 
+class QAction;
 class QMenu;
 class QUndoGroup;
 class QUndoView;
@@ -31,7 +34,6 @@ class FindReplaceDock;
 class Tree;
 class SideBar;
 class ProgramListWidget;
-class SchemaSelector;
 
 /***** CLASS ***********************************/
 
@@ -39,20 +41,22 @@ class MainWindow : public QMainWindow
 {
   Q_OBJECT
 
-  Ui::MainWindow    *ui;
+  std::unique_ptr<Ui::MainWindow> ui;
   QSettings          settings;
-  QMenu             *menuFileLastOpened;
-  QUndoGroup        *undoGroup;
-  QUndoView         *undoView;
-  TabEnvironment    *tabEnvironment;
-  FindReplaceDock   *findReplaceDock;
-  SideBar           *sideBar;
-  ProgramListWidget *programListWidget;
-  SchemaSelector    *schemaSelector;
+  QMenu             *menuFileLastOpened = nullptr;
+  QUndoGroup        *undoGroup          = nullptr;
+  QUndoView         *undoView           = nullptr;
+  TabEnvironment    *tabEnvironment     = nullptr;
+  FindReplaceDock   *findReplaceDock    = nullptr;
+  SideBar           *sideBar            = nullptr;
+  ProgramListWidget *programListWidget  = nullptr;
+
+  /** @brief Fills the menu 'Open Recent'. */
+  void updateRecentFilesMenu(const QStringList &fileNames);
 
 public:
-  MainWindow(QWidget *parent=nullptr);
- ~MainWindow();
+  explicit MainWindow(QWidget *parent=nullptr);
+ ~MainWindow() override;
 
   Tree *getCurrentTree() const;
 
@@ -67,13 +71,11 @@ public slots:
   void editFindReplace();
   void settingsCommand();
   void settingsPath();
-  void settingsFont();
   void helpAbout();
   void fileChanged(const QString &caption, const QString &fileName, bool isClean);
 
 protected:
-  void closeEvent(QCloseEvent *e);
-  void changeEvent(QEvent *e);
+  void closeEvent(QCloseEvent *event) override;
 };
 
 /***** CLASS ***********************************/
@@ -81,37 +83,37 @@ protected:
 class ActionList
 {
 public:
-  QAction *fileNewAction;
-  QAction *fileOpenAction;
-  QAction *fileReOpenAction;
-  QAction *fileOpenRecentAction;
-  QAction *fileShowInManagerAction;
-  QAction *fileSaveAction;
-  QAction *fileSaveAsAction;
-  QAction *fileRunAction;
-  QAction *fileCloseAction;
-  QAction *fileCloseOtherAction;
-  QAction *editCutAction;
-  QAction *editCopyAction;
-  QAction *editPasteAction;
-  QAction *editPasteOverwriteAction;
-  QAction *editAddAction;
-  QAction *editRemoveAction;
-  QAction *editAddVariableAction;
-  QAction *editSetLoopAction;
-  QAction *editSetConditionAction;
-  QAction *editEnabledAction;
-  QAction *editEnableAllAction;
-  QAction *editDisableAllAction;
-  QAction *editRenameAction;
-  QAction *editUpdateNameAction;
-  QAction *editAddCommentAction;
-  QAction *editCollapseAllAction;
-  QAction *editOpenExternallyAction;
-  QAction *settingsPathAction;
-  QAction *helpShowDescriptionsAction;
-  QAction *helpShowResultsAction;
-  QAction *helpOpenDocumentationAction;
+  QAction *fileNewAction               = nullptr;
+  QAction *fileOpenAction              = nullptr;
+  QAction *fileReOpenAction            = nullptr;
+  QAction *fileShowInManagerAction     = nullptr;
+  QAction *fileSaveAction              = nullptr;
+  QAction *fileSaveAsAction            = nullptr;
+  QAction *fileRunAction               = nullptr;
+  QAction *fileCloseAction             = nullptr;
+  QAction *fileCloseOtherAction        = nullptr;
+  QAction *editCutAction               = nullptr;
+  QAction *editCopyAction              = nullptr;
+  QAction *editPasteAction             = nullptr;
+  QAction *editPasteOverwriteAction    = nullptr;
+  QAction *editAddAction               = nullptr;
+  QAction *editRemoveAction            = nullptr;
+  QAction *editAddVariableAction       = nullptr;
+  QAction *editSetLoopAction           = nullptr;
+  QAction *editSetConditionAction      = nullptr;
+  QAction *editEnabledAction           = nullptr;
+  QAction *editEnableAllAction         = nullptr;
+  QAction *editDisableAllAction        = nullptr;
+  QAction *editRenameAction            = nullptr;
+  QAction *editUpdateNameAction        = nullptr;
+  QAction *editAddCommentAction        = nullptr;
+  QAction *editCollapseAllAction       = nullptr;
+  QAction *editOpenExternallyAction    = nullptr;
+  QAction *editShowInManagerAction     = nullptr;
+  QAction *settingsPathAction          = nullptr;
+  QAction *helpShowDescriptionsAction  = nullptr;
+  QAction *helpShowResultsAction       = nullptr;
+  QAction *helpOpenDocumentationAction = nullptr;
 };
 
 /***********************************************/

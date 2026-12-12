@@ -45,13 +45,13 @@ public:
   XmlNodePtr createXmlTree(bool createRootEvenIfEmpty) const override;
 
   /** @brief Values can be edited. */
-  bool isEditable() const override {return true;}
+  bool isValueEditable() const override {return isEditable();}
 
   /** @brief Updates editor. */
   void setSelectedIndex(int index) override;
 
    /** @brief Is it possible to overweite the element? */
-  bool canOverwrite(const QString &type) override {return (this->type() == type);}
+  bool canOverwrite(const QString &type) override {return isEditable() && (this->type() == type);}
 
   /** @brief Copy the content of @a xmlNode into this.
   * Is undoable.

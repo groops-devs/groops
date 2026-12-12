@@ -22,10 +22,12 @@
         <file>scalable/link.svg</file>
         <file>scalable/link-broken.svg</file>
         <file>scalable/link-disabled.svg</file>
-        <file>scalable/loop-remove.svg</file>
+        <file>scalable/link-file.svg</file>
+        <file>scalable/link-file-disabled.svg</file>
         <file>scalable/loop-set.svg</file>
         <file>scalable/run.svg</file>
         <file>scalable/settings.svg</file>
+        <file>scalable/settings-autocomplete.svg</file>
         <file>scalable/view-refresh.svg</file>
         <file>scalable/warning.svg</file>
         <file>scalable/element-comment.svg</file>
@@ -41,12 +43,10 @@
         <file>scalable/program.svg</file>
         <file>scalable/down.svg</file>
         <file>scalable/up.svg</file>
-        <file>scalable/edit-comment.svg</file>
         <file>scalable/edit-rename.svg</file>
         <file>scalable/text-xml.svg</file>
         <file>scalable/folder.svg</file>
         <file>scalable/element-mustset-unbounded-disabled.svg</file>
-        <file>scalable/condition-remove.svg</file>
         <file>scalable/condition-set.svg</file>
         <file>scalable/groops.svg</file>
         <file>scalable/ignore.svg</file>

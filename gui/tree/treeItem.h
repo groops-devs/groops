@@ -20,24 +20,23 @@
 /***** TYPES ***********************************/
 
 class  TreeElement;
-class  QLineEdit;
+class  CommentEditor;
 
 /***** CLASS ***********************************/
 
-class TreeItem : public QObject, public QTreeWidgetItem
+class TreeItem : public QTreeWidgetItem
 {
-  Q_OBJECT
+  TreeElement           *_treeElement;
+  bool                   _isEditable;
+  QIcon                   icon, iconDisabled;
+  QPointer<QWidget>       valueEditor;
+  QPointer<CommentEditor> commentEditor;
 
-  TreeElement      *_treeElement;
-  QIcon              icon, iconDisabled;
-  QPointer<QWidget>  valueEditor;
-  QLineEdit         *commentEditor;
+  void init(TreeElement *treeElement, bool isEditable);
 
-  void init(TreeElement *treeElement);
-
-  TreeItem(TreeElement *treeElement, QTreeWidget *parent)                : QTreeWidgetItem(parent)        {init(treeElement);}
-  TreeItem(TreeElement *treeElement, TreeItem  *parent)                  : QTreeWidgetItem()              {parent->insertChild(0,this); init(treeElement);}
-  TreeItem(TreeElement *treeElement, TreeItem  *parent, TreeItem *after) : QTreeWidgetItem(parent, after) {init(treeElement);}
+  TreeItem(TreeElement *treeElement, QTreeWidget *parent, bool isEditable)                : QTreeWidgetItem(parent)        {init(treeElement, isEditable);}
+  TreeItem(TreeElement *treeElement, TreeItem  *parent, bool isEditable)                  : QTreeWidgetItem()              {parent->insertChild(0,this); init(treeElement, isEditable);}
+  TreeItem(TreeElement *treeElement, TreeItem  *parent, TreeItem *after, bool isEditable) : QTreeWidgetItem(parent, after) {init(treeElement, isEditable);}
 
   // adjust tooltip text
   QVariant data(int column, int role) const override;
@@ -47,7 +46,9 @@ public:
 
   /** @brief Append a new item to the tree.
   * If parent==nullptr the element will be appended to root. */
-  static TreeItem *newTreeItem(TreeElement *treeElement, TreeItem *parent=nullptr, TreeItem *after=nullptr);
+  static TreeItem *newTreeItem(TreeElement *treeElement, TreeItem *parent, TreeItem *after, bool isEditable);
+
+  bool isEditable() const {return _isEditable;}
 
   /** @brief The corresponding tree element. */
   TreeElement *treeElement() const {return _treeElement;}
@@ -60,7 +61,6 @@ public:
 
   void becomeCurrent();
   void lostCurrent();
-
   void setFocus();
 
   // for and search/replace
@@ -68,9 +68,6 @@ public:
   void selection(int &start, int &length) const;
 
   void editComment();
-
-public slots:
-  void editCommentFinished();
 };
 
 /***********************************************/

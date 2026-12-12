@@ -26,25 +26,17 @@ class TreeElementFileName : public TreeElementSimple
 {
   Q_OBJECT
 
-  VariableListPtr varList;
+  QPointer<QPushButton> openFileButton;
 
 public:
   TreeElementFileName(Tree *tree, TreeElementComplex *parentElement, XsdElementPtr xsdElement,
                       const QString &defaultOverride, XmlNodePtr xmlNode, bool fillWithDefaults);
 
-  /** @brief inform this element about changed variables.
-  * recursively called for all children.
-  * If this element is a variable and @a addVariableInReturn an updated varList is returned. */
-  VariableListPtr updateParserResults(VariableListPtr varList, Bool addVariableInReturn) override {this->varList = varList; return TreeElementSimple::updateParserResults(varList, addVariableInReturn);}
-
   /** @brief creates an editable combo box with additional file selector. */
   QWidget *createEditor() override;
 
   /** @brief Opens file selector dialog. */
-  void interact() override;
-
-private:
-  QPointer<QPushButton> openFileButton;
+  void interact() override {openFileClicked();}
 
 private slots:
   void openFileClicked();

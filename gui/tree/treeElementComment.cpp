@@ -14,8 +14,6 @@
 #include "base/importGroops.h"
 #include "tree/tree.h"
 #include "tree/treeElement.h"
-#include "tree/treeElementComplex.h"
-#include "tree/treeElementGlobal.h"
 #include "tree/treeItem.h"
 #include "tree/treeElementComment.h"
 
@@ -26,8 +24,7 @@ TreeElementComment::TreeElementComment(Tree *tree, TreeElementComplex *parentEle
 {
   try
   {
-    insertNewValue(text, false);
-    setSelectedIndex(0);
+    setSelectedIndex(insertNewValue(text, false));
   }
   catch(std::exception &e)
   {
@@ -97,13 +94,13 @@ QWidget *TreeElementComment::createEditor()
     textEditor->setTextInteractionFlags(Qt::TextEditorInteraction);
     textEditor->setUndoRedoEnabled(false); // own implementation
     textEditor->setFocusPolicy(Qt::StrongFocus);
-    textEditor->installEventFilter(tree);
+    tree->installEditorFilter(textEditor);
     textEditor->setPlainText(selectedValue());
 
     QFontMetrics fontMetrics(textEditor->document()->defaultFont());
     textEditor->setFixedHeight(fontMetrics.size(0, textEditor->toPlainText()+"\n\nextraline").height() + 2*textEditor->frameWidth());
 
-    connect(textEditor, SIGNAL(textChanged()), this, SLOT(textEditorTextChanged()));
+    connect(textEditor, &QTextEdit::textChanged, this, &TreeElementComment::textEditorTextChanged);
     return textEditor;
   }
   catch(std::exception &e)

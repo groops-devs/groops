@@ -11,24 +11,38 @@
 /***********************************************/
 
 #include <QtDebug>
+#include <QApplication>
 #include <QLineEdit>
+#include <QTextEdit>
 #include <QPainter>
+#include <QAction>
 #include "base/importGroops.h"
 #include "tree/tree.h"
 #include "tree/treeElement.h"
 #include "tree/treeElementAdd.h"
 #include "tree/treeElementComplex.h"
-#include "tree/treeElementGlobal.h"
 #include "tree/treeElementProgram.h"
 #include "tree/treeElementLoopCondition.h"
 #include "tree/treeElementComment.h"
 #include "tree/treeElementUnknown.h"
+#include "tree/treeElementInputfileVariables.h"
 #include "tree/treeItem.h"
 
 /***********************************************/
 /***********************************************/
 
-TreeItem *TreeItem::newTreeItem(TreeElement *treeElement, TreeItem *parent, TreeItem *after)
+class CommentEditor : public QLineEdit
+{
+  TreeItem *item;
+
+public:
+  CommentEditor(TreeItem *item, const QString &text);
+};
+
+/***********************************************/
+/***********************************************/
+
+TreeItem *TreeItem::newTreeItem(TreeElement *treeElement, TreeItem *parent, TreeItem *after, bool isEditable)
 {
   try
   {
@@ -36,14 +50,11 @@ TreeItem *TreeItem::newTreeItem(TreeElement *treeElement, TreeItem *parent, Tree
       throw(Exception("TreeElement==nullptr"));
     TreeItem *item = nullptr;
     if(!parent)
-      item = new TreeItem(treeElement, treeElement->tree->treeWidget);
+      item = new TreeItem(treeElement, treeElement->tree->treeWidget, isEditable);
     else if(after)
-      item = new TreeItem(treeElement, parent, after);
+      item = new TreeItem(treeElement, parent, after, isEditable);
     else
-      item = new TreeItem(treeElement, parent);
-
-    item->setFocus();
-
+      item = new TreeItem(treeElement, parent, isEditable);
     return item;
   }
   catch(std::exception &e)
@@ -54,53 +65,96 @@ TreeItem *TreeItem::newTreeItem(TreeElement *treeElement, TreeItem *parent, Tree
 
 /***********************************************/
 
-void TreeItem::init(TreeElement *treeElement)
+void TreeItem::init(TreeElement *treeElement, bool isEditable)
 {
   try
   {
-    this->valueEditor   = nullptr;
+    class Icons
+    {
+    public:
+      QIcon program, program_disabled;
+      QIcon element, element_disabled;
+      QIcon element_unbounded, element_unbounded_disabled;
+      QIcon element_mustset;
+      QIcon element_mustset_unbounded, element_mustset_unbounded_disabled;
+      QIcon element_unknown, element_unknown_disabled;
+      QIcon element_comment;
+      QIcon loop_set, condition_set;
+      QIcon link_file, link_file_disabled;
+      QIcon link, link_disabled;
+
+      Icons()
+      {
+        program                            = QIcon(":/icons/scalable/program.svg");
+        program_disabled                   = QIcon(":/icons/scalable/program-disabled.svg");
+        element                            = QIcon(":/icons/scalable/element.svg");
+        element_disabled                   = QIcon(":/icons/scalable/element-disabled.svg");
+        element_unbounded                  = QIcon(":/icons/scalable/element-unbounded.svg");
+        element_unbounded_disabled         = QIcon(":/icons/scalable/element-unbounded-disabled.svg");
+        element_mustset                    = QIcon(":/icons/scalable/element-mustset.svg");
+        element_mustset_unbounded          = QIcon(":/icons/scalable/element-mustset-unbounded.svg");
+        element_mustset_unbounded_disabled = QIcon(":/icons/scalable/element-mustset-unbounded-disabled.svg");
+        element_unknown                    = QIcon(":/icons/scalable/element-unknown.svg");
+        element_unknown_disabled           = QIcon(":/icons/scalable/element-unknown-disabled.svg");
+        element_comment                    = QIcon(":/icons/scalable/element-comment.svg");
+        loop_set                           = QIcon(":/icons/scalable/loop-set.svg");
+        condition_set                      = QIcon(":/icons/scalable/condition-set.svg");
+        link_file                          = QIcon(":/icons/scalable/link-file.svg");
+        link_file_disabled                 = QIcon(":/icons/scalable/link-file-disabled.svg");
+        link                               = QIcon(":/icons/scalable/link.svg");
+        link_disabled                      = QIcon(":/icons/scalable/link-disabled.svg");
+      }
+    };
+
+    static const Icons icons;
+
     this->_treeElement  = treeElement;
-    this->commentEditor = nullptr;
+    this->_isEditable   = isEditable;
 
     if(dynamic_cast<TreeElementComment*>(treeElement))
-      icon = iconDisabled = QIcon(":/icons/scalable/element-comment.svg");
+      icon = iconDisabled = icons.element_comment;
     else if(dynamic_cast<TreeElementLoopCondition*>(treeElement) && (treeElement->type() == "loopType"))
-      icon = iconDisabled = QIcon(":/icons/scalable/loop-set.svg");
+      icon = iconDisabled = icons.loop_set;
     else if(dynamic_cast<TreeElementLoopCondition*>(treeElement) && (treeElement->type() == "conditionType"))
-      icon = iconDisabled = QIcon(":/icons/scalable/condition-set.svg");
+      icon = iconDisabled = icons.condition_set;
+    else if(dynamic_cast<TreeElementInputfileVariables*>(treeElement))
+    {
+      icon         = icons.link_file;
+      iconDisabled = icons.link_file_disabled;
+    }
     else if(!treeElement->label().isEmpty())
     {
-      icon         = QIcon(":/icons/scalable/link.svg");
-      iconDisabled = QIcon(":/icons/scalable/link-disabled.svg");
+      icon         = icons.link;
+      iconDisabled = icons.link_disabled;
     }
     else if(dynamic_cast<TreeElementProgram*>(treeElement))
     {
-      icon         = QIcon(":/icons/scalable/program.svg");
-      iconDisabled = QIcon(":/icons/scalable/program-disabled.svg");
+      icon         = icons.program;
+      iconDisabled = icons.program_disabled;
     }
     else if(dynamic_cast<TreeElementAdd*>(treeElement))
-      icon = iconDisabled = QIcon(":/icons/scalable/element-unbounded.svg");
+      icon = iconDisabled = icons.element_unbounded;
     else if(dynamic_cast<TreeElementUnknown*>(treeElement))
     {
-      icon         = QIcon(":/icons/scalable/element-unknown.svg");
-      iconDisabled = QIcon(":/icons/scalable/element-unknown-disabled.svg");
+      icon         = icons.element_unknown;
+      iconDisabled = icons.element_unknown_disabled;
     }
     else if(!treeElement->optional() && !treeElement->unbounded())
-      icon = iconDisabled = QIcon(":/icons/scalable/element-mustset.svg");
+      icon = iconDisabled = icons.element_mustset;
     else if ((treeElement->optional()) && !treeElement->unbounded())
     {
-      icon         = QIcon(":/icons/scalable/element.svg");
-      iconDisabled = QIcon(":/icons/scalable/element-disabled.svg");
+      icon         = icons.element;
+      iconDisabled = icons.element_disabled;
     }
     else if(!treeElement->optional() && treeElement->unbounded())
     {
-      icon         = QIcon(":/icons/scalable/element-mustset-unbounded.svg");
-      iconDisabled = QIcon(":/icons/scalable/element-mustset-unbounded-disabled.svg");
+      icon         = icons.element_mustset_unbounded;
+      iconDisabled = icons.element_mustset_unbounded_disabled;
     }
     else if(treeElement->optional() && treeElement->unbounded())
     {
-      icon         = QIcon(":/icons/scalable/element-unbounded.svg");
-      iconDisabled = QIcon(":/icons/scalable/element-unbounded-disabled.svg");
+      icon         = icons.element_unbounded;
+      iconDisabled = icons.element_unbounded_disabled;
     }
 
     updateIcon();
@@ -110,6 +164,13 @@ void TreeItem::init(TreeElement *treeElement)
     updateComment();
 
     setFlags(Qt::ItemIsSelectable | Qt::ItemIsEnabled);
+
+    if(!isEditable)
+    {
+      QPalette palette = QApplication::palette();
+      for(UInt i=1; i<4; i++)
+        setForeground(i, palette.brush(QPalette::Disabled, QPalette::Text));
+    }
   }
   catch(std::exception &e)
   {
@@ -148,7 +209,9 @@ void TreeItem::updateIcon()
   {
     int iconHeight = treeWidget()->iconSize().height();
     QIcon renamedIcon(":/icons/scalable/edit-rename.svg");
-    QPixmap pixmap(2*iconHeight, iconHeight);
+    const qreal pixelRatio = treeWidget()->devicePixelRatio(); // sharp on high resolution screens
+    QPixmap pixmap(QSize(2*iconHeight, iconHeight)*pixelRatio);
+    pixmap.setDevicePixelRatio(pixelRatio);
     pixmap.fill(QColor(0,0,0,0));
     QPainter painter(&pixmap);
     painter.drawPixmap(0, 0, baseIcon.pixmap(iconHeight));
@@ -199,7 +262,16 @@ void TreeItem::updateValue()
 
 void TreeItem::updateAnnotation(const QString &text)
 {
-  setText(2, text);
+  if(text.startsWith("[!]"))
+  {
+    setIcon(2, QIcon(":/icons/scalable/warning.svg"));
+    setText(2, text.mid(3));
+  }
+  else
+  {
+    setIcon(2, QIcon());
+    setText(2, text);
+  }
 }
 
 /***********************************************/
@@ -219,7 +291,7 @@ void TreeItem::becomeCurrent()
   {
     treeWidget()->scrollToItem(this, QAbstractItemView::EnsureVisible);
 
-    if(!valueEditor)
+    if(isEditable() && !valueEditor)
       valueEditor = treeElement()->createEditor();
 
     if(valueEditor)
@@ -229,7 +301,6 @@ void TreeItem::becomeCurrent()
       setIcon(1, QIcon());
       // init widget
       treeWidget()->setItemWidget(this, 1, valueEditor);
-      // treeElement()->tree->update();
     }
 
     treeElement()->startSelected();
@@ -246,22 +317,25 @@ void TreeItem::lostCurrent()
 {
   try
   {
+    // the editors are removed: keep the keyboard focus in the tree
+    const QWidget *focusWidget = QApplication::focusWidget();
+    if(focusWidget)
+    {
+      if((valueEditor.data()   && ((valueEditor.data()   == focusWidget) || valueEditor.data()->  isAncestorOf(focusWidget))) ||
+         (commentEditor.data() && ((commentEditor.data() == focusWidget) || commentEditor.data()->isAncestorOf(focusWidget))))
+        treeWidget()->setFocus();
+    }
     treeElement()->stopSelected();
 
-    if(valueEditor)
+    if(valueEditor && treeWidget())
     {
       treeWidget()->removeItemWidget(this, 1);
       valueEditor = nullptr;
       updateValue();
       setSizeHint(1, QSize());
-      // treeElement()->tree->update();
     }
-    if(commentEditor)
-    {
+    if(commentEditor && treeWidget())
       treeWidget()->removeItemWidget(this, 3);
-      delete commentEditor;
-      commentEditor = nullptr;
-    }
   }
   catch(std::exception &e)
   {
@@ -298,6 +372,14 @@ void TreeItem::setSelection(int start, int length)
     QLineEdit *lineEdit = valueEditor->findChild<QLineEdit*>();
     if(lineEdit)
       lineEdit->setSelection(start, length);
+    else if(QTextEdit *textEdit = qobject_cast<QTextEdit*>(valueEditor.data())) // comment
+    {
+      const int maxPosition = textEdit->document()->characterCount()-1;
+      QTextCursor cursor = textEdit->textCursor();
+      cursor.setPosition(std::min(start, maxPosition));
+      cursor.setPosition(std::min(start+length, maxPosition), QTextCursor::KeepAnchor);
+      textEdit->setTextCursor(cursor);
+    }
   }
   catch(std::exception &e)
   {
@@ -322,6 +404,12 @@ void TreeItem::selection(int &start, int &length) const
       start = lineEdit->selectionStart() >= 0 ? lineEdit->selectionStart() : lineEdit->cursorPosition();
       length = lineEdit->selectedText().size();
     }
+    else if(QTextEdit *textEdit = qobject_cast<QTextEdit*>(valueEditor.data())) // comment
+    {
+      const QTextCursor cursor = textEdit->textCursor();
+      start  = cursor.selectionStart();
+      length = cursor.selectionEnd()-cursor.selectionStart();
+    }
   }
   catch(std::exception &e)
   {
@@ -333,41 +421,40 @@ void TreeItem::selection(int &start, int &length) const
 
 void TreeItem::editComment()
 {
-  try
-  {
-    if(!treeElement()->canComment())
-      return;
-    setText(3, "");
-    commentEditor = new QLineEdit(treeElement()->comment());
-    connect(commentEditor, SIGNAL(editingFinished()), this, SLOT(editCommentFinished()));
-    treeWidget()->setItemWidget(this, 3, commentEditor);
-    commentEditor->setFocus();
-    commentEditor->selectAll();
-  }
-  catch(std::exception &e)
-  {
-    GROOPS_RETHROW(e);
-  }
+  if(isEditable() && treeElement()->canComment())
+    commentEditor = new CommentEditor(this, treeElement()->comment());
 }
 
 /***********************************************/
+/***********************************************/
 
-void TreeItem::editCommentFinished()
+CommentEditor::CommentEditor(TreeItem *item_, const QString &text) : QLineEdit(text), item(item_)
 {
-  try
+  // ok
+  connect(this, &QLineEdit::editingFinished, this, [this]()
   {
-    if(!commentEditor)
-      return;
-    treeElement()->setComment(commentEditor->text());
-    treeWidget()->removeItemWidget(this, 3);
-    commentEditor->deleteLater();
-    commentEditor = nullptr;
-    updateComment();
-  }
-  catch(std::exception &e)
+    item->treeElement()->setComment(this->text()); // apply text
+    item->treeWidget()->removeItemWidget(item, 3);
+    item->setText(3, item->treeElement()->comment());
+  });
+
+  // Escape cancels the editing
+  QAction *actionCancel = new QAction(this);
+  actionCancel->setShortcut(QKeySequence::Cancel);
+  actionCancel->setShortcutContext(Qt::WidgetShortcut);
+  addAction(actionCancel);
+
+  connect(actionCancel, &QAction::triggered, this, [this]()
   {
-    GROOPS_RETHROW(e);
-  }
+    item->treeWidget()->removeItemWidget(item, 3);
+    item->setText(3, item->treeElement()->comment());
+    item->treeWidget()->setFocus();
+  });
+
+  item->setText(3, "");
+  item->treeWidget()->setItemWidget(item, 3, this);
+  setFocus();
+  selectAll();
 }
 
 /***********************************************/

@@ -13,7 +13,6 @@
 #include <QPushButton>
 #include "base/importGroops.h"
 #include "tree/tree.h"
-#include "tree/treeElementComplex.h"
 #include "tree/treeElementGlobal.h"
 #include "tree/treeElementProgram.h"
 #include "tree/treeElementAdd.h"
@@ -27,8 +26,7 @@ TreeElementAdd::TreeElementAdd(Tree *tree, TreeElementComplex *parentElement, Xs
 {
   try
   {
-    insertNewValue("...", false);
-    setSelectedIndex(0);
+    setSelectedIndex(insertNewValue("...", false));
   }
   catch(std::exception &e)
   {
@@ -39,13 +37,13 @@ TreeElementAdd::TreeElementAdd(Tree *tree, TreeElementComplex *parentElement, Xs
 /***********************************************/
 /***********************************************/
 
-TreeItem *TreeElementAdd::createItem(TreeItem *parent, TreeItem *after)
+TreeItem *TreeElementAdd::createItem(TreeItem *parent, TreeItem *after, bool isEditable)
 {
   try
   {
-    if(!visible)
+    if(!visible || !isEditable)
       return nullptr;
-    return TreeElement::createItem(parent, after);
+    return TreeElement::createItem(parent, after, isEditable);
   }
   catch(std::exception &e)
   {
@@ -64,7 +62,7 @@ QWidget *TreeElementAdd::createEditor()
     pushButton->setDefault(true);
 
     // signals and slots connections
-    connect(pushButton, SIGNAL(clicked()), this, SLOT(pushButtonClicked()));
+    connect(pushButton, &QPushButton::clicked, this, &TreeElementAdd::pushButtonClicked);
 
     return pushButton;
   }
@@ -82,7 +80,7 @@ void TreeElementAdd::pushButtonClicked()
   {
     if(dynamic_cast<TreeElementGlobal*>(parentElement))
       parentElement->addChild(this, "", "", XmlNodePtr(nullptr));
-    else
+    else if(parentElement)
       parentElement->addChild(this, type(), "", XmlNodePtr(nullptr));
   }
   catch(std::exception &e)

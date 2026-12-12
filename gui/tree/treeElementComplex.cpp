@@ -14,6 +14,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonArray>
+#include <QLocale>
 #include "base/importGroops.h"
 #include "base/xml.h"
 #include "base/schema.h"
@@ -25,16 +26,16 @@
 #include "tree/treeElementLoopCondition.h"
 #include "tree/treeElementComment.h"
 #include "tree/treeElementUnknown.h"
+#include "tree/treeElementSimple.h"
 #include "tree/treeElementComplex.h"
 
 /***********************************************/
 
 TreeElementComplex::TreeElementComplex(Tree *tree, TreeElementComplex *parentElement,
                                        XsdElementPtr xsdElement, const QString &defaultOverride,
-                                       XmlNodePtr xmlNode, bool recieveAutoComments)
+                                       XmlNodePtr xmlNode, bool receiveAutoComments)
                    : TreeElement(tree, parentElement, xsdElement, defaultOverride, xmlNode),
-                     recieveAutoComments(recieveAutoComments),
-                     initializedVariables(false)
+                     receiveAutoComments(receiveAutoComments)
 {
   // convert default string to QJsonObject
   if(!defaultValue.isEmpty())
@@ -51,8 +52,9 @@ TreeElementComplex::TreeElementComplex(Tree *tree, TreeElementComplex *parentEle
 
 TreeElementComplex::~TreeElementComplex()
 {
+  removeChildrenItems();
   for(auto &childdrenAtIndex : children_)
-    for(auto &child : childdrenAtIndex)
+    for(auto child : childdrenAtIndex)
       delete child;
 }
 
@@ -64,7 +66,7 @@ void TreeElementComplex::createXmlChildren(XmlNodePtr xmlNode, bool createRootEv
   {
     XmlNodePtr xmlChild;
     if(xmlNode && !isLinked())
-      for(auto &child : children_[selectedIndex()])
+      for(auto child : children())
         if((xmlChild = child->createXmlTree(createRootEvenIfEmpty)))
         {
           // write _local loops and conditions before element
@@ -108,7 +110,7 @@ int TreeElementComplex::addChoice(const QString &value, XsdElementPtr xsdComplex
 
 /***********************************************/
 
-void TreeElementComplex::createChildrenElements(int index, XmlNodePtr xmlNode)
+void TreeElementComplex::createChildrenElements(int index, XmlNodePtr xmlNode, const QStringList &parentFileNames)
 {
   try
   {
@@ -130,7 +132,7 @@ void TreeElementComplex::createChildrenElements(int index, XmlNodePtr xmlNode)
       {
         case QJsonValue::String: return defaultValue.toString();
         case QJsonValue::Bool:   return (defaultValue.toBool() ? "1" : "0");
-        case QJsonValue::Double: return QString::number(defaultValue.toDouble());
+        case QJsonValue::Double: return QString::number(defaultValue.toDouble(), 'g', QLocale::FloatingPointShortest); // all digits
         case QJsonValue::Object: if(!defaultValue.toObject().isEmpty()) return QJsonDocument(defaultValue.toObject()).toJson(QJsonDocument::Compact); break;
         case QJsonValue::Array:  if(!defaultValue.toArray().isEmpty())  return QJsonDocument(defaultValue.toArray()).toJson(QJsonDocument::Compact);  break;
         default: break;
@@ -162,7 +164,8 @@ void TreeElementComplex::createChildrenElements(int index, XmlNodePtr xmlNode)
           {
             if(xmlLocals.size())
               throw(Exception("variables cannot have loops or conditions"));
-            children_[index].push_back(TreeElement::newTreeElement(tree, this, tree->xsdElement(xmlChild->getName()), "", xmlChild, false/*fillWithDefaults*/));
+            children_[index].push_back(TreeElement::newTreeElement(tree, this, tree->schema().xsdElement(xmlChild->getName()), "",
+                                                                   xmlChild, false/*fillWithDefaults*/, parentFileNames));
           }
         }
         else
@@ -175,9 +178,9 @@ void TreeElementComplex::createChildrenElements(int index, XmlNodePtr xmlNode)
     };
     // -------------------------------------------------
 
-    if(xsdElementList[index] && xsdElementList[index]->complex)
+    if(xsdElementList[index] && !xsdElementList[index]->complex.expired())
     {
-      auto xsdComplex = xsdElementList[index]->complex;
+      auto xsdComplex = xsdElementList[index]->complex.lock();
       if(xsdComplex->type != "sequence")
         throw(Exception("complex must be sequence"));
 
@@ -197,12 +200,12 @@ void TreeElementComplex::createChildrenElements(int index, XmlNodePtr xmlNode)
           TreeElement *treeElement;
           try
           {
-            treeElement = TreeElement::newTreeElement(tree, this, xsdElement, defaultStr(defaultValue), xmlChild, !xmlNode/*fillWithDefaults*/);
+            treeElement = TreeElement::newTreeElement(tree, this, xsdElement, defaultStr(defaultValue), xmlChild, !xmlNode/*fillWithDefaults*/, {});
           }
           catch(std::exception &/*e*/)
           {
             // add empty element from schema and add xmlNode as an unknown element afterwards
-            treeElement = TreeElement::newTreeElement(tree, this, xsdElement, "", nullptr, !xmlNode/*fillWithDefaults*/);
+            treeElement = TreeElement::newTreeElement(tree, this, xsdElement, "", nullptr, !xmlNode/*fillWithDefaults*/, {});
             xmlNode->addChild(xmlChild);
           }
           treeElement->setElementAdd(elementAdd);
@@ -218,7 +221,7 @@ void TreeElementComplex::createChildrenElements(int index, XmlNodePtr xmlNode)
             overrideDefaultValue = QJsonDocument::fromJson(xsdElement->defaultValue.toUtf8()).array(); // catch arrays in default
 
           // the add element
-          TreeElementAdd *elementAdd = new TreeElementAdd(tree, this, xsdElement, defaultStr(defaultValue));
+          TreeElementAdd *elementAdd = new TreeElementAdd(tree, this, xsdElement, defaultStr(overrideDefaultValue));
           if(xmlNode)
           {
             UInt childCount = xmlNode->getChildCount(xsdElement->names);
@@ -248,8 +251,6 @@ void TreeElementComplex::createChildrenElements(int index, XmlNodePtr xmlNode)
     // invisible add element to be able to remove links and comments at end of list
     children_[index].push_back(new TreeElementAdd(tree, this, nullptr, "", false/*visible*/));
 
-    updateParserResultsInScope();
-    updateLinksInScope();
     childSetPushAutoComments(true, index); // set autocomment for the first element
   }
   catch(std::exception &e)
@@ -275,7 +276,7 @@ void TreeElementComplex::setSelectedIndex(int index)
     // create items
     if(item())
     {
-      createChildrenItems();
+      createChildrenItems(item(), item()->isEditable());
       item()->setExpanded(true);
     }
   }
@@ -288,56 +289,19 @@ void TreeElementComplex::setSelectedIndex(int index)
 /***********************************************/
 /***********************************************/
 
-void TreeElementComplex::updateParserResultsInScope()
+void TreeElementComplex::updateVariablesInScope()
 {
   try
   {
-    if(!initializedVariables)
-      return;
-    auto varList = this->varList; // without added local variables
-    for(auto &child : children_[selectedIndex()])
-      varList = child->updateParserResults(varList, true);
-  }
-  catch(std::exception &e)
-  {
-    GROOPS_RETHROW(e);
-  }
-}
-
-/***********************************************/
-
-VariableListPtr TreeElementComplex::updateParserResults(VariableListPtr varList, Bool /*addVariableInReturn*/)
-{
-  try
-  {
-    this->varList = varList;
-    initializedVariables = true;
-    TreeElement::updateParserResults(varList, false);
-    for(auto &childdrenAtIndex : children_)
+    // Is this a loop? -> loop variables are valid outside
+    if(isActiveLoop() && parentElement)
     {
-      auto varListLocal = this->varList; // without added local variables
-      for(auto &child : childdrenAtIndex)
-        varListLocal = child->updateParserResults(varListLocal, true);
-    }
-    return varList;
-  }
-  catch(std::exception &e)
-  {
-    GROOPS_RETHROW(e);
-  }
-}
-
-/***********************************************/
-
-void TreeElementComplex::updateLinksInScope()
-{
-  try
-  {
-    if(!initializedVariables)
+      parentElement->updateVariablesInScope();
       return;
-    auto labelTypesLocal = this->labelTypes; // without added local variables
-    for(auto &child : children_[selectedIndex()])
-      child->updateLinks(labelTypesLocal);
+    }
+
+    auto variablesLocal = this->variables;
+    updateVariables(variablesLocal, QSet<QString>(specialVariables));
   }
   catch(std::exception &e)
   {
@@ -347,24 +311,83 @@ void TreeElementComplex::updateLinksInScope()
 
 /***********************************************/
 
-void TreeElementComplex::updateLinks(QMap<QString, QString> &labelTypes)
+QSet<QString> TreeElementComplex::updateVariables(Variables &variables, const QSet<QString> &specialVariables)
 {
-  try
+  this->specialVariables.clear();
+  if(xsdElement &&  xsdElement->variables.contains("_passSpecialVars"))
+    this->specialVariables = specialVariables;
+  TreeElement::updateVariables(variables, this->specialVariables);
+
+  auto getVariableName = [](TreeElement *element, const QString &type) -> QString
   {
-    this->labelTypes = labelTypes;
-    initializedVariables = true;
-    TreeElement::updateLinks(labelTypes);
-    for(auto &childdrenAtIndex : children_)
+    if(element->disabled() || !element->label().isEmpty() || !dynamic_cast<TreeElementSimple*>(element) ||
+      !element->xsdElement || !element->xsdElement->variables.contains(type))
+      return QString();
+    if(element->type() != "expression")
+      return element->selectedResult();
+    // element defines a new variable: name[=expression]
+    try
     {
-      auto labelTypesLocal = this->labelTypes; // without added local variables
-      for(auto &child : childdrenAtIndex)
-        child->updateLinks(labelTypesLocal);
+      bool resolved = true;
+      QString name = QString::fromStdString(StringParser::parse(element->name().toStdString(), element->selectedValue().toStdString(),
+                                                                element->variables.varList, resolved)).section('=', 0, 0);
+      if(!resolved)
+      {
+        resolved = true;
+        name = QString::fromStdString(StringParser::parse(element->name().toStdString(), name.toStdString(), element->variables.varList, resolved));
+      }
+      if(!resolved)
+        return QString();
+      return name;
+    }
+    catch(...)
+    {
+      return QString();
+    }
+  };
+
+  // update children
+  auto variablesLocal = this->variables;
+  bool repeat = false;
+  QSet<QString> loopVariables;
+  for(auto &child : children())
+  {
+    QSet<QString> newLoopVariables = child->updateVariables(variablesLocal, this->specialVariables);
+    for(auto &varLoop : newLoopVariables)
+      variablesLocal.setVariable(varLoop, "number_", "{loopVariable}");
+    loopVariables += newLoopVariables;
+    // new local variable defined? "variableName..."
+    if(!getVariableName(child, "_defineVar").isEmpty())
+      variablesLocal.setVariable(getVariableName(child, "_defineVar"), "number_", "{localVariable}");
+    // new special variable defined? "variableName..."
+    if(!getVariableName(child, "_defineSpecialVar").isEmpty())
+    {
+      this->specialVariables += getVariableName(child, "_defineSpecialVar");
+      repeat = true;
     }
   }
-  catch(std::exception &e)
+
+  // special variables may have been used previously
+  if(repeat)
   {
-    GROOPS_RETHROW(e);
+    variablesLocal = this->variables;
+    for(auto &child : children())
+    {
+      QSet<QString> newLoopVariables = child->updateVariables(variablesLocal, this->specialVariables);
+      // new local variable defined? "variableName..."
+      if(!getVariableName(child, "_defineVar").isEmpty())
+        variablesLocal.setVariable(getVariableName(child, "_defineVar"), "number_", "{localVariable}");
+    }
   }
+
+  // active loop?: add loop variables
+  if(!isActiveLoop())
+    return QSet<QString>();
+  for(auto &child : children())
+    if(dynamic_cast<TreeElementSimple*>(child) && child->label().isEmpty() && !child->disabled())
+      if(!getVariableName(child, "_defineLoopVar").isEmpty())
+        loopVariables += getVariableName(child, "_defineLoopVar");
+  return loopVariables;
 }
 
 /***********************************************/
@@ -375,13 +398,9 @@ bool TreeElementComplex::renamedLink(const QString &oldLabel, const QString &new
   {
     if(!TreeElement::renamedLink(oldLabel, newLabel))
       return false;
-    labelTypes[newLabel] = labelTypes.value(oldLabel);
-    if(oldLabel != newLabel)
-      labelTypes.remove(oldLabel);
-    for(auto &childdrenAtIndex : children_)
-      for(auto &child : childdrenAtIndex)
-        if(!child->renamedLink(oldLabel, newLabel))
-          break;
+    for(auto child : children())
+      if(!child->renamedLink(oldLabel, newLabel))
+        break;
     return true;
   }
   catch(std::exception &e)
@@ -395,13 +414,15 @@ bool TreeElementComplex::renamedLink(const QString &oldLabel, const QString &new
 
 class TreeElementComplex::UndoCommandOverwriteChildren : public TreeElement::UndoCommand
 {
-  TreeElementComplex *treeElement;
-  XmlNodePtr          xmlNode;
+  TreeElementComplex    *elementComplex;
+  int                    index;    // selected choice
+  XmlNodePtr             xmlNode;  // new children, created at the first call of redo()
+  QVector<TreeElement*>  children; // children not inserted in the tree (owned by this command)
 
 public:
   UndoCommandOverwriteChildren(TreeElementComplex *treeElement, XmlNodePtr xmlNode)
-    : UndoCommand(treeElement, "overwrite"), treeElement(treeElement), xmlNode(xmlNode) {}
- ~UndoCommandOverwriteChildren() {}
+    : UndoCommand(treeElement, "overwrite"), elementComplex(treeElement), index(treeElement->selectedIndex()), xmlNode(xmlNode) {}
+ ~UndoCommandOverwriteChildren() {for(auto child : children) delete child;}
 
   void redo();
   void undo() {redo();}
@@ -413,19 +434,16 @@ void TreeElementComplex::UndoCommandOverwriteChildren::redo()
 {
   try
   {
-    XmlNodePtr xmlNodeOld = XmlNode::create("parent");
-    treeElement->createXmlChildren(xmlNodeOld);
-
-    treeElement->removeChildrenItems();
-    for(auto &child : treeElement->children_[treeElement->selectedIndex()])
-      delete child;
-    treeElement->children_[treeElement->selectedIndex()].clear();
-
-    treeElement->createChildrenElements(treeElement->selectedIndex(), xmlNode);
-    treeElement->createChildrenItems();
+    // the children are exchanged, not deleted: other undo commands may refer to them
+    elementComplex->removeChildrenItems();
+    std::swap(children, elementComplex->children_[index]);
+    if(xmlNode) // first call
+      elementComplex->createChildrenElements(index, xmlNode);
+    xmlNode = nullptr;
+    elementComplex->childSetPushAutoComments(true, index);
+    elementComplex->updateVariablesInScope();
+    elementComplex->createChildrenItems(elementComplex->item(), elementComplex->item()->isEditable());
     tree->treeChanged();
-
-    xmlNode = xmlNodeOld;
   }
   catch(std::exception &e)
   {
@@ -447,6 +465,8 @@ TreeElement *TreeElementComplex::skipCommentElements(TreeElement *targetElement,
 {
   if(index < 0)
     index = selectedIndex();
+  if((index < 0) || (index >= children_.size()) || !children_[index].size())
+    return nullptr;
   auto end  = children_[index].end();
   auto iter = std::find(children_[index].begin(), end, targetElement);
   while((iter != end) && (((*iter)->type() == "COMMENT") || !(*iter)->label().isEmpty())) // skip comment elements inbetween
@@ -460,11 +480,11 @@ void TreeElementComplex::childSetPushAutoComments(bool on, int index)
 {
   if(index < 0)
     index = selectedIndex();
-  if(!children_[index].size())
+  if((index< 0) || (index >= children_.size()) || !children_[index].size())
     return;
   TreeElement *child = skipCommentElements(children_[index][0], index);
   if(child)
-    child->setPushAutoComments(on && recieveAutoComments);
+    child->setPushAutoComments(on && receiveAutoComments);
 }
 
 /***********************************************/
@@ -476,7 +496,7 @@ void TreeElementComplex::UndoCommandRemoveAddChild::redo()
     // disable auto comment of the first element (temporary)
     parent->childSetPushAutoComments(false);
 
-    auto &children = parent->children_[parent->selectedIndex()];
+    auto &children = const_cast<QVector<TreeElement*>&>(parent->children());
     if(toAdd) // add child
     {
       // find element in the list and insert
@@ -494,7 +514,7 @@ void TreeElementComplex::UndoCommandRemoveAddChild::redo()
         for(int i=0; (i<children.size()) && (children[i] != treeElement); i++)
           if(children[i]->item())
             afterItem = children[i]->item();
-        tree->setSelectedItem(treeElement->createItem(parent->item(), afterItem));
+        tree->setSelectedItem(treeElement->createItem(parent->item(), afterItem, parent->item()->isEditable()));
       }
     }
     else // remove child
@@ -510,13 +530,11 @@ void TreeElementComplex::UndoCommandRemoveAddChild::redo()
         tree->setSelectedItem(targetElement->item());
     }
 
-    parent->updateParserResultsInScope();
-    parent->updateLinksInScope();
+    parent->updateVariablesInScope();
+    tree->treeChanged();
 
     // enable auto comment of the first element
     parent->childSetPushAutoComments(true);
-
-    tree->treeChanged();
 
     toAdd = !toAdd;
   }
@@ -534,14 +552,14 @@ bool TreeElementComplex::canAddChild(TreeElement *targetElement, const QString &
   {
     if(!targetElement || (targetElement->parentElement != this))
       throw(Exception("invalid call"));
-    if(type.isEmpty())
+    if(!isEditable() || type.isEmpty())
       return false;
     if(type == "COMMENT")
       return true;
     if(!label.isEmpty())
-      return (tree->xsdElement(type) != nullptr);
+      return (tree->schema().xsdElement(type) != nullptr);
     targetElement = skipCommentElements(targetElement);
-    return (targetElement->type() == type) && targetElement->unbounded();
+    return targetElement && (targetElement->type() == type) && targetElement->unbounded();
   }
   catch(std::exception &e)
   {
@@ -555,7 +573,7 @@ bool TreeElementComplex::canRemoveChild(TreeElement *element) const
 {
   try
   {
-    if(!element)
+    if(!element || !isEditable())
       return false;
     if(element->parentElement != this)
       throw(Exception("try to remove an external child"));
@@ -585,25 +603,20 @@ TreeElement *TreeElementComplex::addChild(TreeElement *targetElement, const QStr
     }
     else if(!label.isEmpty()) // add variable
     {
-      // check label
       QString newLabel = label;
-      QRegularExpression regex("^[a-zA-Z]([a-zA-Z0-9])*$");
-      if(!regex.match(newLabel).hasMatch())
-      {
-        if(xmlNode)
-          newLabel = xmlNode->getName(); // default name
-        if(!tree->getValidLabelDialog(tr("Add variable - GROOPS"), newLabel))
-          return nullptr;
-      }
-
-      newElement = TreeElement::newTreeElement(tree, this, tree->xsdElement(type), "", xmlNode, !xmlNode/*fillWithDefaults*/);
+      if(!tree->getValidLabelDialog(tr("Add variable - GROOPS"), (xmlNode) ? xmlNode->getName() : QString(), newLabel)) // check label
+        return nullptr;
+      QStringList fileNames;
+      if((xmlName() == "groops") || dynamic_cast<TreeElementGlobal*>(this))
+        fileNames<<tree->fileName();
+      newElement = TreeElement::newTreeElement(tree, this, tree->schema().xsdElement(type), "", xmlNode, !xmlNode/*fillWithDefaults*/, fileNames);
       newElement->_name  = newElement->_schemaName;
       newElement->_label = newLabel;
     }
     else
     {
       TreeElement *targetElement2 = skipCommentElements(targetElement);
-      newElement = TreeElement::newTreeElement(tree, this, targetElement2->xsdElement, targetElement2->defaultValue, xmlNode, !xmlNode/*fillWithDefaults*/);
+      newElement = TreeElement::newTreeElement(tree, this, targetElement2->xsdElement, targetElement2->defaultValue, xmlNode, !xmlNode/*fillWithDefaults*/, {});
       newElement->_name  = newElement->_schemaName;
       newElement->_label = "";
       newElement->setElementAdd(targetElement2->elementAdd());
@@ -628,12 +641,12 @@ bool TreeElementComplex::removeChild(TreeElement *element)
       return false;
 
     // find element in the list
-    auto &children = children_[selectedIndex()];
-    int index = std::distance(children.begin(), std::find(children.begin(), children.end(), element));
-    if(index+1 >= children_[selectedIndex()].size())
+    auto &childs = children();
+    int index = std::distance(childs.begin(), std::find(childs.begin(), childs.end(), element));
+    if(index+1 >= childs.size())
       throw(Exception("element not in the list or add element is missing"));
 
-    tree->undoStack->push(new UndoCommandRemoveAddChild(element, children[index+1], this, false/*isAdd*/));
+    tree->undoStack->push(new UndoCommandRemoveAddChild(element, childs[index+1], this, false/*isAdd*/));
     return true;
   }
   catch(std::exception &e)
@@ -669,7 +682,7 @@ void TreeElementComplex::UndoCommandMoveChild::redo()
     treeElement->removeItem();
 
     // find element in the list & remove
-    auto &children = parent->children_[parent->selectedIndex()];
+    auto &children = const_cast<QVector<TreeElement*>&>(parent->children());
     int index = std::distance(children.begin(), std::find(children.begin(), children.end(), treeElement));
     TreeElement *targetElementOld = children.at(index+1);
     children.remove(index);
@@ -677,8 +690,7 @@ void TreeElementComplex::UndoCommandMoveChild::redo()
     children.insert(index, treeElement);
     targetElement = targetElementOld;
 
-    parent->updateParserResultsInScope();
-    parent->updateLinksInScope();
+    parent->updateVariablesInScope();
     parent->childSetPushAutoComments(true); // enable auto comment of the first element
     tree->treeChanged();
 
@@ -697,7 +709,7 @@ void TreeElementComplex::UndoCommandMoveChild::redo()
         if(children[i]->item())
           after = children[i]->item();
       }
-      tree->setSelectedItem(treeElement->createItem(parent->item(), after));
+      tree->setSelectedItem(treeElement->createItem(parent->item(), after, parent->item()->isEditable()));
     }
   }
   catch(std::exception &e)
@@ -710,15 +722,14 @@ void TreeElementComplex::UndoCommandMoveChild::redo()
 
 bool TreeElementComplex::canMoveChild(TreeElement *targetElement, TreeElement *element) const
 {
-  if((targetElement == element) || (element->parentElement != this) || (targetElement->parentElement != this))
+  if(!targetElement || !element || (targetElement == element) || (element->parentElement != this) || (targetElement->parentElement != this))
     return false;
-  if(dynamic_cast<TreeElementAdd*>(element))
+  if(!isEditable() || dynamic_cast<TreeElementAdd*>(element))
     return false;
-  if(dynamic_cast<TreeElementComment*>(element))
+  if(dynamic_cast<TreeElementComment*>(element) || !element->label().isEmpty())
     return true;
-  if(!element->label().isEmpty())
-    return true;
-  return element->elementAdd() && (element->elementAdd() == skipCommentElements(targetElement)->elementAdd());
+  targetElement = skipCommentElements(targetElement);
+  return targetElement && element->elementAdd() && (element->elementAdd() == targetElement->elementAdd());
 }
 
 /***********************************************/
@@ -739,18 +750,19 @@ void TreeElementComplex::moveChild(TreeElement *targetElement, TreeElement *elem
 /***********************************************/
 /***********************************************/
 
-void TreeElementComplex::createChildrenItems()
+void TreeElementComplex::createChildrenItems(TreeItem *item, bool isEditable)
 {
   try
   {
-    TreeItem *after = (item()->childCount()) ? dynamic_cast<TreeItem*>(item()->child(item()->childCount()-1)) : nullptr;
-    if(item() && !isLinked())
-      for(auto &childElement : children_[selectedIndex()])
-      {
-        TreeItem *child = childElement->createItem(item(), after);
-        if(child)
-          after = child;
-      }
+    if(!item || isLinked())
+      return;
+    TreeItem *after = (item->childCount()) ? dynamic_cast<TreeItem*>(item->child(item->childCount()-1)) : nullptr;
+    for(auto childElement : children())
+    {
+      TreeItem *child = childElement->createItem(item, after, isEditable);
+      if(child)
+        after = child;
+    }
   }
   catch(std::exception &e)
   {
@@ -779,12 +791,12 @@ void TreeElementComplex::removeChildrenItems()
 
 /***********************************************/
 
-TreeItem *TreeElementComplex::createItem(TreeItem *parent, TreeItem *after)
+TreeItem *TreeElementComplex::createItem(TreeItem *parent, TreeItem *after, bool isEditable)
 {
   try
   {
-    TreeItem *item = TreeElement::createItem(parent, after);
-    createChildrenItems();
+    TreeItem *item = TreeElement::createItem(parent, after, isEditable);
+    createChildrenItems(item, isEditable);
     return item;
   }
   catch(std::exception &e)

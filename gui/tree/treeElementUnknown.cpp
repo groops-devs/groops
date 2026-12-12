@@ -25,7 +25,7 @@ TreeElementUnknown::TreeElementUnknown(Tree *tree, TreeElementComplex *parentEle
     if(!xmlNode)
       throw(Exception("no XML given"));
 
-    _isEditable = !(xmlNode->hasChildren());
+    _isValueEditable = !(xmlNode->hasChildren());
     addChoice(xmlNode->getText(), XsdElementPtr(nullptr), QJsonObject());
     createChildrenElements(0, xmlNode);
     setSelectedIndex(isLinked() ? selectedIndex() : 0);

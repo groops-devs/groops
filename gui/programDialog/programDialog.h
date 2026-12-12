@@ -57,7 +57,7 @@ class ProgramListWidget : public QWidget
   TreeWidget          *treeWidget;
   QLineEdit           *lineEdit;
   QList<XsdElementPtr> programList;
-  Tree                *tree;
+  Tree                *tree = nullptr;
 
 public:
   ProgramListWidget(QWidget *parent=nullptr);
@@ -90,7 +90,7 @@ class ProgramDialog : public QDialog
 {
   Q_OBJECT
 
-  Ui::ProgramDialog  *ui;
+  std::unique_ptr<Ui::ProgramDialog> ui;
   QSettings           settings;
   TreeElementProgram *treeElement;
   ProgramListWidget  *programListWidget;
@@ -102,9 +102,6 @@ public:
 public slots:
   void programSelected(int index);
   void accept();
-
-protected:
-  void changeEvent(QEvent *e);
 };
 
 /***********************************************/

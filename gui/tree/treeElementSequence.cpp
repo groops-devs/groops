@@ -19,8 +19,8 @@
 
 /***********************************************/
 
-TreeElementSequence::TreeElementSequence(Tree *tree, TreeElementComplex *parentElement, XsdElementPtr xsdElement,
-                                         const QString &defaultOverride, XmlNodePtr xmlNode, bool fillWithDefaults)
+TreeElementSequence::TreeElementSequence(Tree *tree, TreeElementComplex *parentElement, XsdElementPtr xsdElement, const QString &defaultOverride,
+                                         XmlNodePtr xmlNode, bool fillWithDefaults, const QStringList &parentFileNames)
   : TreeElementComplex(tree, parentElement, xsdElement, defaultOverride, xmlNode)
 {
   try
@@ -37,7 +37,7 @@ TreeElementSequence::TreeElementSequence(Tree *tree, TreeElementComplex *parentE
       index = addChoice("", xsdElement, defaultObject);
 
     if(xmlNode && !isLinked())
-      createChildrenElements(index, xmlNode);
+      createChildrenElements(index, xmlNode, parentFileNames);
     setSelectedIndex(isLinked() ? selectedIndex() : index);
   }
   catch(std::exception &e)

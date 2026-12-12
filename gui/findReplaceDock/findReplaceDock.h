@@ -13,10 +13,9 @@
 #ifndef __GROOPSGUI__FINDREPLACEDOCK__
 #define __GROOPSGUI__FINDREPLACEDOCK__
 
+#include <memory>
 #include <QDockWidget>
-#include "base/importGroops.h"
-#include "tree/tree.h"
-#include "tree/treeElementComplex.h"
+#include <QRegularExpression>
 
 /***** TYPES ***********************************/
 
@@ -33,21 +32,20 @@ class FindReplaceDock : public QDockWidget
 {
   Q_OBJECT
 
-  Ui::FindReplaceDock *ui;
-  MainWindow          *mainWindow;
-  Tree                *tree;
-  QSettings            settings;
+  std::unique_ptr<Ui::FindReplaceDock> ui;
+  MainWindow *mainWindow;
 
   void    messageNotFound();
-  QRegularExpression getExpression();
+  QRegularExpression getExpression() const;
+  bool    isValidExpression(const QRegularExpression &regExp);
   void    findNext(bool forwards);
 
 public:
   FindReplaceDock(MainWindow *parent);
- ~FindReplaceDock();
+ ~FindReplaceDock() override;
 
   void setFocusOnFind();
-  void setFindText(QString text);
+  void setFindText(const QString &text);
   QString getFindText() const;
 
 public slots:
@@ -56,11 +54,7 @@ public slots:
   void clickedReplace();
   void clickedReplaceAll();
   void editFindTextChanged(const QString &text);
-  void searchTypeChanged();
-
-protected:
-  void closeEvent(QCloseEvent *e);
-  void changeEvent(QEvent *e);
+  void searchNameChanged();
 };
 
 /***********************************************/

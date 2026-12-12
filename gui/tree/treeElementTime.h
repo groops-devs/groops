@@ -29,8 +29,6 @@ class TreeElementTime : public TreeElementSimple
 {
   Q_OBJECT
 
-  VariableListPtr varList;
-
 public:
   TreeElementTime(Tree *tree, TreeElementComplex *parentElement, XsdElementPtr xsdElement,
                   const QString &defaultOverride, XmlNodePtr xmlNode, bool fillWithDefaults)
@@ -42,9 +40,9 @@ public:
   void setSelectedIndex(int index) override;
 
   /** @brief inform this element about changed variables.
-  * recursively called for all children.
-  * If this element is a variable and @a addVariableInReturn an updated varList is returned. */
-  VariableListPtr updateParserResults(VariableListPtr varList, Bool addVariableInReturn) override {this->varList = varList; return TreeElementSimple::updateParserResults(varList, addVariableInReturn);}
+  * new variables/links are added.
+  * recursively called for all children. */
+  QSet<QString> updateVariables(Variables &variables, const QSet<QString> &specialVariables) override;
 
   /** @brief creates an editable combo box + dateTimeEdit. */
   QWidget *createEditor() override;
@@ -56,7 +54,7 @@ private:
   mutable Double          mjd; // updated by parseExpression
   QPointer<QComboBox>     comboBox;
   QPointer<QDateTimeEdit> dateTimeEdit;
-  bool changeNotComboBox, changeNotDateTime;
+  bool changeNotComboBox=false, changeNotDateTime=false;
 
   QString   date2mjd(const QDateTime &dateTime) const;
   QDateTime mjd2date(Double mjd) const;

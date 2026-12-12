@@ -9,13 +9,10 @@
 */
 /***********************************************/
 
-#ifndef __GROOPSGUI__ADDVARIABLELDIALOG__
-#define __GROOPSGUI__ADDVARIABLELDIALOG__
+#ifndef __GROOPSGUI__ADDVARIABLEDIALOG__
+#define __GROOPSGUI__ADDVARIABLEDIALOG__
 
-#include "base/importGroops.h"
-#include "tree/treeElementGlobal.h"
 #include <QDialog>
-#include <QRegularExpression>
 
 /***** TYPES ***********************************/
 
@@ -34,6 +31,7 @@ class AddVariableDialog : public QDialog
 {
   Q_OBJECT
 
+  std::unique_ptr<Ui::AddVariableDialog> ui;
   QString sourceType;
   bool    disableCreateLink;
 
@@ -43,15 +41,12 @@ public:
 
   QString type()     const;
   QString label()    const;
-  Bool    inGlobal() const;
-  Bool    setLink()  const;
+  bool    inGlobal() const;
+  bool    setLink()  const;
 
 private slots:
   void nameEdited(const QString &label);
   void typeChanged(int index);
-
-private:
-  Ui::AddVariableDialog *ui;
 };
 
 /***********************************************/

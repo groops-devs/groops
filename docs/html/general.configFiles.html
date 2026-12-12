@@ -139,7 +139,8 @@ file paths throughout many GROOPS programs. Since this variable is going to be n
 most config files, it is recommended to define it in a template file that is used when creating
 new config files in the GUI. See section <a class="groops-ref" href="general.gui.html">Graphical User Interface (GUI)</a>
 for details on how to set up a template file.
-In addition, the variables <strong class="groops-config-variable">groopsConfigFile</strong> and <strong class="groops-config-variable">workingDir</strong> are set automatically.</p><p>Global variables can be manipulated when running a config file by passing the argument <code>--global &lt;name>=&lt;value></code>.
+In addition, the variables <strong class="groops-config-variable">groopsConfigFile</strong> and <strong class="groops-config-variable">workingDir</strong> are set automatically.</p><p>Another <strong class="groops-config-variable">special variable</strong> is of type <code>inputfileVariable</code>. This reads another config file and includes all
+variables from and before the global section.</p><p>Global variables can be manipulated when running a config file by passing the argument <code>--global &lt;name>=&lt;value></code>.
 For example, running the command
 <pre>
   groops --global timeStart=58849 --global satellite=swarm config.xml

@@ -26,7 +26,5 @@
  </widget>
  <resources/>
  <connections/>
- <slots>
-  <slot>itemActivated(QTreeWidgetItem *, int)</slot>
- </slots>
+ <slots/>
 </ui>

@@ -12,7 +12,7 @@
 
 #include "base/importGroops.h"
 #include "tree/tree.h"
-#include "tree/treeElementComplex.h"
+#include "tree/treeElement.h"
 #include "tree/treeElementBool.h"
 
 /***********************************************/
@@ -28,12 +28,7 @@ TreeElementBool::TreeElementBool(Tree *tree, TreeElementComplex *parentElement, 
 
     int index=0;
     if(xmlNode)
-    {
-      if(xmlNode->getText()=="1")
-        index=1;
-      else if(!isLinked() && xmlNode->getText()!="0")
-        throw(Exception("xml node doesn't match with schema"));
-    }
+      index=indexOfText(xmlNode->getText());
     else if(defaultValue=="1")
       index=1;
 
@@ -47,13 +42,25 @@ TreeElementBool::TreeElementBool(Tree *tree, TreeElementComplex *parentElement, 
 
 /***********************************************/
 
+int TreeElementBool::indexOfText(const QString &text)
+{
+  const QString value = text.trimmed();
+  if(value == "1")
+    return findValueIndex("yes");
+  if(value.isEmpty() || (value == "0"))
+    return findValueIndex("no");
+  return insertNewValue(value); // expressions (e.g. {flag}) are evaluated by GROOPS: kept as text
+}
+
+/***********************************************/
+
 XmlNodePtr TreeElementBool::createXmlTree(bool /*createRootEvenIfEmpty*/) const
 {
   try
   {
     XmlNodePtr xmlNode = TreeElement::createXmlBaseNode();
     if(!isLinked())
-      xmlNode->setText(selectedValue()=="yes" ? "1" : "0");
+      xmlNode->setText((selectedValue() == "yes") ? "1" : ((selectedValue() == "no") ? "0" : selectedValue()));
     return xmlNode;
   }
   catch(std::exception &e)
@@ -73,7 +80,7 @@ bool TreeElementBool::overwrite(const QString &type, XmlNodePtr xmlNode, bool co
 
     tree->undoStack->beginMacro("overwrite "+name());
     if(baseOverwrite(xmlNode, contentOnly))
-      changeSelectedIndex(xmlNode->getText() == "1");
+      changeSelectedIndex(indexOfText(xmlNode->getText()));
     tree->undoStack->endMacro();
     return true;
   }

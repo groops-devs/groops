@@ -4,3 +4,4 @@
 groopsGui.pro.user*
 Makefile
 .qmake.stash
+build/

@@ -36,8 +36,7 @@ class SideBar : public QWidget
   int                   _lastWidth;
 
 public:
-  SideBar(QWidget *parent);
- ~SideBar();
+  explicit SideBar(QWidget *parent);
 
   /** @brief Adds a @a button to the side bar and a @a widget to the side bar widgets stack. */
   void addSideBarWidget(const QString &buttonLabel, QWidget *widget);
@@ -46,7 +45,10 @@ public:
   QStackedWidget *stackedWidget() const {return _stackedWidget;}
 
   /** @brief Returns the last set width of the widget. */
-  int lastWidth() {return _lastWidth;}
+  int lastWidth() const {return _lastWidth;}
+
+  /** @brief Saves width, visibility and selected widget in the settings. */
+  void saveSettings();
 
 public slots:
   /** @brief Updates the side bar selection and shows/hides the side bar widget. */
@@ -64,7 +66,7 @@ class PushButtonVertical : public QPushButton
   Q_OBJECT
 
 public:
-  PushButtonVertical(QString text, QWidget *parent=nullptr) : QPushButton(text, parent) {};
+  explicit PushButtonVertical(const QString &text, QWidget *parent=nullptr) : QPushButton(text, parent) {}
 
   QSize minimumSizeHint() const override {return QPushButton::minimumSizeHint().transposed();}
   QSize sizeHint() const override  {return QPushButton::sizeHint().transposed();}
@@ -82,10 +84,11 @@ class OpenFilesTreeWidget : public QTreeWidget
 
   ActionList      actionList;
   TabEnvironment *tabEnvironment;
+  bool            isChangingTab = false;
 
 public:
   /** @brief Initializes the widget and populates the tree with items from the @a tabEnvironment. */
-  OpenFilesTreeWidget(TabEnvironment *tabEnvironment, ActionList &actionList);
+  OpenFilesTreeWidget(TabEnvironment *tabEnvironment, const ActionList &actionList);
 
   /** @brief Populates the tree with items from the tabEnvironment. */
   void populateTree();
@@ -95,26 +98,22 @@ public:
   bool hasFileChild(const QTreeWidgetItem *item) const;
 
 public slots:
-  /** @brief Emits @a fileSelectionChanged(int) signal if another item is selected in the tree. */
-  void currentItemChanged(QTreeWidgetItem *current, QTreeWidgetItem *previous);
+  /** @brief Shows the tab of the selected file. */
+  void onCurrentItemChanged(QTreeWidgetItem *current, QTreeWidgetItem *previous);
 
   /** @brief Updates the tree if anything changes (file opened/changed/closed/...). */
   void fileChanged(const QString &caption, const QString &fileName, bool isClean);
 
 protected:
   /** @brief Catch clicks on "folders" to collapse/expand them instead of selecting them. */
-  void mousePressEvent(QMouseEvent *event);
+  void mousePressEvent(QMouseEvent *event) override;
 
   /** @brief Create context menu if a file is right-clicked. */
-  void contextMenuEvent(QContextMenuEvent *e);
+  void contextMenuEvent(QContextMenuEvent *e) override;
 
-  void dragEnterEvent (QDragEnterEvent *event);
-  void dragMoveEvent  (QDragMoveEvent  *event);
-  void dropEvent      (QDropEvent      *event);
-
-signals:
-  /** @brief This signal is emitted if another file is selected in the tree. */
-  void fileSelectionChanged(int index);
+  void dragEnterEvent (QDragEnterEvent *event) override;
+  void dragMoveEvent  (QDragMoveEvent  *event) override;
+  void dropEvent      (QDropEvent      *event) override;
 };
 
 /***********************************************/
@@ -123,8 +122,8 @@ signals:
 class TreeWidgetItem : public QTreeWidgetItem
 {
 public:
-  TreeWidgetItem(QTreeWidgetItem *parent=nullptr) : QTreeWidgetItem(parent) {}
-  virtual bool operator<(const QTreeWidgetItem &other) const;
+  explicit TreeWidgetItem(QTreeWidgetItem *parent=nullptr) : QTreeWidgetItem(parent) {}
+  bool operator<(const QTreeWidgetItem &other) const override;
 };
 
 /***********************************************/

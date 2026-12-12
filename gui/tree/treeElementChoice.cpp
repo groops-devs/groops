@@ -21,8 +21,8 @@
 /***********************************************/
 
 TreeElementChoice::TreeElementChoice(Tree *tree, TreeElementComplex *parentElement, XsdElementPtr xsdElement, const QString &defaultOverride,
-                                     XmlNodePtr xmlNode, bool fillWithDefaults, bool recieveAutoComments)
-  : TreeElementComplex(tree, parentElement, xsdElement, defaultOverride, xmlNode, recieveAutoComments)
+                                     XmlNodePtr xmlNode, bool fillWithDefaults, bool receiveAutoComments)
+  : TreeElementComplex(tree, parentElement, xsdElement, defaultOverride, xmlNode, receiveAutoComments)
 {
   try
   {
@@ -34,7 +34,7 @@ TreeElementChoice::TreeElementChoice(Tree *tree, TreeElementComplex *parentEleme
     }
 
     // create children list from XSD schema
-    for(auto &xsdElement : xsdElement->complex->elements)
+    for(auto &xsdElement : xsdElement->complex.lock()->elements)
     {
       addChoice(xsdElement->names.front(), xsdElement, defaultObject.value(xsdElement->names.front()).toObject());
       schemaNameList.push_back(xsdElement->names.front());
@@ -47,12 +47,14 @@ TreeElementChoice::TreeElementChoice(Tree *tree, TreeElementComplex *parentEleme
     else if(xmlNode) // values from XML
     {
       XmlNodePtr xmlNode2 = xmlNode->getNextChild();
+      while(xmlNode2 && (xmlNode2->getName() == "COMMENT"))
+        xmlNode2 = xmlNode->getNextChild();
       if(!xmlNode2)
         throw(Exception(xmlNode->getName().toStdString()+": xml node doesn't match with schema"));
-      XsdElementPtr xsdChoice = xsdElement->complex->getXsdElement(xmlNode2->getName()); // find also renamed
+      XsdElementPtr xsdChoice = xsdElement->complex.lock()->findXsdElement(xmlNode2->getName()); // find also renamed
       if(xsdChoice)
         index = findValueIndex(xsdChoice->names.front());
-      else // unkown element
+      else // unknown element
       {
         index = addChoice(xmlNode2->getName(), XsdElementPtr(nullptr), QJsonObject());
         schemaNameList.push_back("[unknown]");
@@ -154,17 +156,21 @@ bool TreeElementChoice::overwrite(const QString &type, XmlNodePtr xmlNode, bool 
       return true;
     }
 
-    if(!xmlNode || !xmlNode->hasChildren())
+    if(!xmlNode)
+      return false;
+    XmlNodePtr xmlNode2 = xmlNode->getNextChild();
+    while(xmlNode2 && (xmlNode2->getName() == "COMMENT"))
+      xmlNode2 = xmlNode->getNextChild();
+    if(!xmlNode2)
       return false;
 
     tree->undoStack->beginMacro("overwrite "+name());
     if(baseOverwrite(xmlNode, contentOnly))
     {
-      XmlNodePtr xmlNode2 = xmlNode->getNextChild();
       int index = findValueIndex(xmlNode2->getName());
       if(index < 0) // possible renamed
       {
-        XsdElementPtr xsdChoice = xsdElement->complex->getXsdElement(xmlNode2->getName()); // find also renamed
+        XsdElementPtr xsdChoice = xsdElement->complex.lock()->findXsdElement(xmlNode2->getName()); // find also renamed
         if(xsdChoice)
           for(auto &name : xsdChoice->names)
           {
@@ -176,7 +182,7 @@ bool TreeElementChoice::overwrite(const QString &type, XmlNodePtr xmlNode, bool 
       if(index < 0) // unknown element
       {
         index = addChoice(xmlNode2->getName(), XsdElementPtr(nullptr), QJsonObject());
-        schemaNameList.push_back(xmlNode2->getName());
+        schemaNameList.push_back("[unknown]");
         annotationList.push_back("");
       }
       changeSelectedIndex(index);
@@ -226,7 +232,7 @@ QWidget *TreeElementChoice::createEditor()
       else if(isSelectionDeprecated(i))
         comboBox->setItemIcon(i, QIcon(":/icons/scalable/warning.svg"));
     }
-    connect(comboBox, SIGNAL(highlighted(int)), this, SLOT(comboBoxHighlighted(int)));
+    connect(comboBox, qOverload<int>(&QComboBox::highlighted), this, &TreeElementChoice::comboBoxHighlighted);
 
     return comboBox;
   }

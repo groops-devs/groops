@@ -27,13 +27,13 @@ public:
                   const QString &defaultOverride, XmlNodePtr xmlNode, bool fillWithDefaults);
 
   /** @brief Values cannot be edited. */
-  bool isEditable() const override {return false;}
+  bool isValueEditable() const override {return false;}
 
   /** @brief Generate XML-tree. */
   XmlNodePtr createXmlTree(bool /*createRootEvenIfEmpty*/) const override;
 
   /** @brief Is it possible to overweite the element? */
-  bool canOverwrite(const QString &type) override {return (this->type() == type);}
+  bool canOverwrite(const QString &type) override {return isEditable() && (this->type() == type);}
 
   /** @brief Copy the content of @a xmlNode into this.
   * Is undoable.
@@ -42,6 +42,10 @@ public:
 
   /** @brief creates an uneditable combo box. */
   QWidget *createEditor() override {return createComboBox(false);}
+
+private:
+  /** @brief Index of the value for the XML text: "1" is yes, "0" is no, other expressions are added as value. */
+  int indexOfText(const QString &text);
 };
 
 /***********************************************/

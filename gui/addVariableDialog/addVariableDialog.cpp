@@ -11,17 +11,15 @@
 
 #include <QPushButton>
 #include <QScreen>
-#include "base/importGroops.h"
+#include <QRegularExpressionValidator>
 #include "tree/tree.h"
-#include "tree/treeElement.h"
-#include "tree/treeElementGlobal.h"
 #include "addVariableDialog.h"
 #include "ui_addVariableDialog.h"
 
 /***********************************************/
 
 AddVariableDialog::AddVariableDialog(Tree *tree, const QString &type, const QString &label, bool disablePlace, bool disableCreateLink, QWidget *parent)
-  : QDialog(parent), sourceType(type), disableCreateLink(disableCreateLink), ui(new Ui::AddVariableDialog)
+  : QDialog(parent), ui(std::make_unique<Ui::AddVariableDialog>()), sourceType(type), disableCreateLink(disableCreateLink)
 {
   try
   {
@@ -32,7 +30,7 @@ AddVariableDialog::AddVariableDialog(Tree *tree, const QString &type, const QStr
     resize(minimumSizeHint());
 
     // fill combo box with types
-    for(auto xsdElement : tree->xsdElements())
+    for(auto xsdElement : tree->schema().xsdElements())
       ui->comboBoxType->addItem(xsdElement->type);
     if(ui->comboBoxType->count() < 1)
       throw(Exception("no global element types found in schema"));
@@ -43,12 +41,13 @@ AddVariableDialog::AddVariableDialog(Tree *tree, const QString &type, const QStr
     if(fromTemplate)
       ui->lineEditName->setText(label);
     // only allow variable names with letters and numbers
-    QRegularExpressionValidator *validator = new QRegularExpressionValidator(QRegularExpression("[a-zA-Z]([a-zA-Z0-9])*"), this);
+    QRegularExpressionValidator *validator = new QRegularExpressionValidator(QRegularExpression("^[a-zA-Z]([_a-zA-Z0-9])*$"), this);
     ui->lineEditName->setValidator(validator);
 
-
     ui->radioButtonGlobal->setEnabled(!disablePlace);
+    ui->radioButtonGlobal->setChecked(!disablePlace && fromTemplate);
     ui->radioButtonLocal->setEnabled(!disablePlace);
+    ui->radioButtonLocal->setChecked(disablePlace || !fromTemplate);
 
     ui->checkBoxCreateLink->setEnabled(!disableCreateLink && fromTemplate);
     ui->checkBoxCreateLink->setChecked(!disableCreateLink && fromTemplate);
@@ -59,8 +58,8 @@ AddVariableDialog::AddVariableDialog(Tree *tree, const QString &type, const QStr
     ui->lineEditName->setFocus();
 
     // signal-slot connections
-    connect(ui->lineEditName, SIGNAL(textEdited(const QString &)), this, SLOT(nameEdited(const QString &)));
-    connect(ui->comboBoxType, SIGNAL(currentIndexChanged(int)),    this, SLOT(typeChanged(int)));
+    connect(ui->lineEditName, &QLineEdit::textEdited, this, &AddVariableDialog::nameEdited);
+    connect(ui->comboBoxType, qOverload<int>(&QComboBox::currentIndexChanged), this, &AddVariableDialog::typeChanged);
   }
   catch(std::exception &e)
   {
@@ -70,46 +69,27 @@ AddVariableDialog::AddVariableDialog(Tree *tree, const QString &type, const QStr
 
 /***********************************************/
 
-AddVariableDialog::~AddVariableDialog()
-{
-  delete ui;
-}
+AddVariableDialog::~AddVariableDialog() = default;
 
 /***********************************************/
 
 void AddVariableDialog::nameEdited(const QString &label)
 {
-  try
-  {
-    ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(!label.isEmpty());
-  }
-  catch(std::exception &e)
-  {
-    GROOPS_RETHROW(e);
-  }
+  ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(!label.isEmpty());
 }
-
 
 /***********************************************/
 
 void AddVariableDialog::typeChanged(int /*index*/)
 {
-  try
+  if(ui->comboBoxType->currentText() == sourceType)
+    ui->checkBoxCreateLink->setEnabled(!disableCreateLink);
+  else
   {
-    if(ui->comboBoxType->currentText() == sourceType)
-      ui->checkBoxCreateLink->setEnabled(!disableCreateLink);
-    else
-    {
-      ui->checkBoxCreateLink->setEnabled(false);
-      ui->checkBoxCreateLink->setChecked(false);
-    }
-  }
-  catch(std::exception &e)
-  {
-    GROOPS_RETHROW(e);
+    ui->checkBoxCreateLink->setEnabled(false);
+    ui->checkBoxCreateLink->setChecked(false);
   }
 }
-
 
 /***********************************************/
 
@@ -127,17 +107,16 @@ QString AddVariableDialog::type() const
 
 /***********************************************/
 
-Bool AddVariableDialog::inGlobal() const
+bool AddVariableDialog::inGlobal() const
 {
   return ui->radioButtonGlobal->isEnabled() && ui->radioButtonGlobal->isChecked();
 }
 
 /***********************************************/
 
-Bool AddVariableDialog::setLink() const
+bool AddVariableDialog::setLink() const
 {
   return ui->checkBoxCreateLink->isChecked();
 }
 
 /***********************************************/
-

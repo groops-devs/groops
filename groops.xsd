@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:simpleType name="inputfileVariables">
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
 	<xs:simpleType name="int">
 		<xs:restriction base="xs:string"/>
 	</xs:simpleType>
@@ -851,16 +854,19 @@
 						<xs:element name="index" type="expression" minOccurs="0" default="data0">
 							<xs:annotation>
 								<xs:documentation>index of coefficients (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="bn" type="expression" minOccurs="0" default="data1">
 							<xs:annotation>
 								<xs:documentation>MA coefficients (moving average) (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="an" type="expression" minOccurs="0" default="data2">
 							<xs:annotation>
 								<xs:documentation>AR coefficients (autoregressive) (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="backwardDirection" type="boolean" minOccurs="0" default="0">
@@ -1398,6 +1404,8 @@
 									<xs:element name="values" type="expression" minOccurs="0" default="0">
 										<xs:annotation>
 											<xs:documentation>[m] expression, variables: zenith, azimuth</xs:documentation>
+											<xs:appinfo>var: zenith</xs:appinfo>
+											<xs:appinfo>var: azimuth</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 								</xs:sequence>
@@ -1519,6 +1527,8 @@
 									<xs:element name="values" type="expression" minOccurs="0" default="0">
 										<xs:annotation>
 											<xs:documentation>[m] expression, variables: zenith, azimuth</xs:documentation>
+											<xs:appinfo>var: zenith</xs:appinfo>
+											<xs:appinfo>var: azimuth</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 								</xs:sequence>
@@ -1644,6 +1654,7 @@
 						<xs:element name="sigmaSTEC" type="expression" minOccurs="0" default="0">
 							<xs:annotation>
 								<xs:documentation>expr. for sigma [TECU] for STEC constraint, variable: E (elevation)</xs:documentation>
+								<xs:appinfo>var: E</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -1660,6 +1671,7 @@
 						<xs:element name="outputfileVTEC" type="filename" minOccurs="0" default="output/vtec_{loopTime:%D}.{station}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}, columns: MJD, VTEC, north gradient, east gradient</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="mapR" type="double" minOccurs="0" default="6371e3">
@@ -1755,11 +1767,13 @@
 						<xs:element name="outputfileClockTransmitter" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>loop variable: {prn}</xs:documentation>
+								<xs:appinfo>var: prn</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outputfileClockReceiver" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="nameConstraint" type="string" minOccurs="0" default="constraintEpoch.clocks">
@@ -1793,11 +1807,13 @@
 						<xs:element name="outputfileClockTransmitter" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>loop variable: {prn}</xs:documentation>
+								<xs:appinfo>var: prn</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outputfileClockReceiver" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="huber" type="double" minOccurs="0" default="4">
@@ -1849,21 +1865,25 @@
 						<xs:element name="outputfileSignalBiasTransmitter" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>loop variable: {prn}</xs:documentation>
+								<xs:appinfo>var: prn</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outputfileSignalBiasReceiver" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileSignalBiasTransmitter" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>loop variable: {prn}</xs:documentation>
+								<xs:appinfo>var: prn</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileSignalBiasReceiver" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -1972,11 +1992,13 @@
 						<xs:element name="outputfileBiasTimeSeries" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>loop variable: {prn}</xs:documentation>
+								<xs:appinfo>var: prn</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileBiasTimeSeries" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>loop variable: {prn}</xs:documentation>
+								<xs:appinfo>var: prn</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="type" type="gnssType" default="L5*G"/>
@@ -2014,6 +2036,7 @@
 						<xs:element name="outputfilePosition" type="filename" minOccurs="0" default="output/stationPosition_{loopTime:%D}.{station}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}, full estimated coordinates (in TRF)</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="nameConstraint" type="string" minOccurs="0" default="constraint.staticPositions">
@@ -2025,6 +2048,7 @@
 						<xs:element name="inputfileNoNetPositions" type="filename" minOccurs="0" default="{groopsDataDir}/gnss/receiverStation/position/igs/igs20/stationPosition.{station}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}, precise coordinates used for no-net constraints (in TRF)</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="noNetTranslationSigma" type="double" minOccurs="0" default="0.01">
@@ -2070,11 +2094,13 @@
 						<xs:element name="outputfilePositions" type="filename" minOccurs="0" default="output/positions_{loopTime:%D}.{station}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}, estimated kinematic positions/orbit</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outputfileCovarianceEpoch" type="filename" minOccurs="0" default="output/covariance3x3Epoch_{loopTime:%D}.{station}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}, 3x3 epoch covariances</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -2095,16 +2121,19 @@
 						<xs:element name="outputfileOrbit" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outputfileParameters" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileVariational" type="filename" default="variational_{loopTime:%D}.{station}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="stochasticPulse" type="timeSeriesType" minOccurs="0" maxOccurs="unbounded">
@@ -2151,16 +2180,19 @@
 						<xs:element name="outputfileOrbit" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>loop variable: {prn}</xs:documentation>
+								<xs:appinfo>var: prn</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outputfileParameters" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>loop variable: {prn}</xs:documentation>
+								<xs:appinfo>var: prn</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileVariational" type="filename" default="variational_{loopTime:%D}.{prn}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable: {prn}</xs:documentation>
+								<xs:appinfo>var: prn</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="stochasticPulse" type="timeSeriesType" minOccurs="0" maxOccurs="unbounded">
@@ -2207,6 +2239,7 @@
 						<xs:element name="outputfileTroposphere" type="filename" minOccurs="0" default="output/troposphere_{loopTime:%D}.{station}.txt">
 							<xs:annotation>
 								<xs:documentation>loop variable {station}, columns: MJD, ZHD, ZWD, dry north gradient, wet north gradient, dry east gradient, wet east gradient, ...</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="troposphere" type="troposphereType">
@@ -2590,6 +2623,7 @@
 						<xs:element name="outputfileResiduals" type="filename" default="output/residuals_{loopTime:%D}.{station}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -2753,6 +2787,7 @@
 						<xs:element name="variableReceiver" type="string" minOccurs="0" default="station">
 							<xs:annotation>
 								<xs:documentation>variable is set for each receiver</xs:documentation>
+								<xs:appinfo>var: _defineVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="processingStep" type="gnssProcessingStepType" maxOccurs="unbounded">
@@ -2823,6 +2858,7 @@
 						<xs:element name="inputfileStationInfo" type="filename" default="{groopsDataDir}/gnss/receiverStation/stationInfo/igs/stationInfo.{station}.xml">
 							<xs:annotation>
 								<xs:documentation>platform file, loop variable: {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileAntennaDefinition" type="filename" default="{groopsDataDir}/gnss/receiverStation/antennaDefinition/igs/igs20/antennaDefinition_igs20.dat">
@@ -2867,6 +2903,7 @@
 						<xs:element name="inputfileStationPosition" type="filename" minOccurs="0" default="{groopsDataDir}/gnss/receiverStation/position/igs/igs20/stationPosition.{station}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}.</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="disableStationWithoutPosition" type="boolean" minOccurs="0" default="0">
@@ -2877,11 +2914,13 @@
 						<xs:element name="inputfileClock" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileObservations" type="filename" minOccurs="0" default="gnssReceiver_{loopTime:%D}.{station}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="loadingDisplacement" type="gravityfieldType" minOccurs="0" maxOccurs="unbounded">
@@ -2979,11 +3018,21 @@
 									<xs:element name="outputfileTrackBefore" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>variables: {station}, {prn}, {trackTimeStart}, {trackTimeEnd}, {types}, TEC and MW-like combinations in cycles for each track before cycle slip detection</xs:documentation>
+											<xs:appinfo>var: station</xs:appinfo>
+											<xs:appinfo>var: prn</xs:appinfo>
+											<xs:appinfo>var: trackTimeStart</xs:appinfo>
+											<xs:appinfo>var: trackTimeEnd</xs:appinfo>
+											<xs:appinfo>var: types</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileTrackAfter" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>variables: {station}, {prn}, {trackTimeStart}, {trackTimeEnd}, {types}, TEC and MW-like combinations in cycles for each track after cycle slip detection</xs:documentation>
+											<xs:appinfo>var: station</xs:appinfo>
+											<xs:appinfo>var: prn</xs:appinfo>
+											<xs:appinfo>var: trackTimeStart</xs:appinfo>
+											<xs:appinfo>var: trackTimeEnd</xs:appinfo>
+											<xs:appinfo>var: types</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 								</xs:sequence>
@@ -3053,11 +3102,17 @@
 						<xs:element name="sigmaFactorPhase" type="expression" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>PHASE: factor = f(FREQ, SNR, ROTI)</xs:documentation>
+								<xs:appinfo>var: FREQ</xs:appinfo>
+								<xs:appinfo>var: SNR</xs:appinfo>
+								<xs:appinfo>var: ROTI</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="sigmaFactorCode" type="expression" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>CODE: factor = f(FREQ, SNR, ROTI)</xs:documentation>
+								<xs:appinfo>var: FREQ</xs:appinfo>
+								<xs:appinfo>var: SNR</xs:appinfo>
+								<xs:appinfo>var: ROTI</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="supportsIntegerAmbiguities" type="boolean" minOccurs="0" default="1">
@@ -3134,11 +3189,21 @@
 									<xs:element name="outputfileTrackBefore" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>variables: {station}, {prn}, {trackTimeStart}, {trackTimeEnd}, {types}, TEC and MW-like combinations in cycles for each track before cycle slip detection</xs:documentation>
+											<xs:appinfo>var: station</xs:appinfo>
+											<xs:appinfo>var: prn</xs:appinfo>
+											<xs:appinfo>var: trackTimeStart</xs:appinfo>
+											<xs:appinfo>var: trackTimeEnd</xs:appinfo>
+											<xs:appinfo>var: types</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileTrackAfter" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>variables: {station}, {prn}, {trackTimeStart}, {trackTimeEnd}, {types}, TEC and MW-like combinations in cycles for each track after cycle slip detection</xs:documentation>
+											<xs:appinfo>var: station</xs:appinfo>
+											<xs:appinfo>var: prn</xs:appinfo>
+											<xs:appinfo>var: trackTimeStart</xs:appinfo>
+											<xs:appinfo>var: trackTimeEnd</xs:appinfo>
+											<xs:appinfo>var: types</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 								</xs:sequence>
@@ -3166,6 +3231,7 @@
 						<xs:element name="inputfileTransmitterInfo" type="filename" default="{groopsDataDir}/gnss/transmitter/transmitterInfo/igs/igs20/transmitterInfo_igs20.{prn}.xml">
 							<xs:annotation>
 								<xs:documentation>platform file, loop variable {prn}</xs:documentation>
+								<xs:appinfo>var: prn</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileAntennaDefinition" type="filename" default="{groopsDataDir}/gnss/transmitter/antennaDefinition/igs/igs20/antennaDefinition_igs20.dat">
@@ -3205,21 +3271,25 @@
 						<xs:element name="inputfileClockFrequencyScale" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>loop variable: {prn}</xs:documentation>
+								<xs:appinfo>var: prn</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileOrbit" type="filename" default="orbit_{loopTime:%D}.{prn}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable: {prn}</xs:documentation>
+								<xs:appinfo>var: prn</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileAttitude" type="filename" default="attitude_{loopTime:%D}.{prn}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable: {prn}</xs:documentation>
+								<xs:appinfo>var: prn</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileClock" type="filename" default="clock_{loopTime:%D}.{prn}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable: {prn}</xs:documentation>
+								<xs:appinfo>var: prn</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="interpolateClock" type="boolean" minOccurs="0" default="1">
@@ -3436,16 +3506,19 @@
 						<xs:element name="density" type="expression" minOccurs="0" default="2670">
 							<xs:annotation>
 								<xs:documentation>expression [kg/m**3] (variables: gridded data...)</xs:documentation>
+								<xs:appinfo>var: _gridVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="radialUpperBound" type="expression" minOccurs="0" default="data0">
 							<xs:annotation>
 								<xs:documentation>expression (variables: gridded data...)</xs:documentation>
+								<xs:appinfo>var: _gridVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="radialLowerBound" type="expression" minOccurs="0" default="0">
 							<xs:annotation>
 								<xs:documentation>expression (variables: gridded data...)</xs:documentation>
+								<xs:appinfo>var: _gridVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="distanceMin" type="double" minOccurs="0" default="0">
@@ -4146,16 +4219,19 @@
 						<xs:element name="variableLoopTime" type="string" minOccurs="0" default="loopTime">
 							<xs:annotation>
 								<xs:documentation>variable with time of each loop</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopIndex" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with index of current iteration (starts with zero)</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopCount" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with total number of iterations</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="condition" type="conditionType" minOccurs="0">
@@ -4180,21 +4256,25 @@
 						<xs:element name="variableLoopTimeStart" type="string" minOccurs="0" default="loopTime">
 							<xs:annotation>
 								<xs:documentation>variable with starting time of each interval</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopTimeEnd" type="string" minOccurs="0" default="loopTimeEnd">
 							<xs:annotation>
 								<xs:documentation>variable with ending time of each interval</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopIndex" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with index of current iteration (starts with zero)</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopCount" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with total number of iterations</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="condition" type="conditionType" minOccurs="0">
@@ -4219,16 +4299,19 @@
 						<xs:element name="variableLoopString" type="string" minOccurs="0" default="loopString">
 							<xs:annotation>
 								<xs:documentation>name of the variable to be replaced</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopIndex" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with index of current iteration (starts with zero)</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopCount" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with total number of iterations</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="condition" type="conditionType" minOccurs="0">
@@ -4267,16 +4350,19 @@
 						<xs:element name="variableLoopString" type="string" default="loopString" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>1. variable name for the 1. column, next variable name for the 2. column, ... </xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopIndex" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with index of current iteration (starts with zero)</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopCount" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with total number of iterations</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="condition" type="conditionType" minOccurs="0">
@@ -4301,16 +4387,19 @@
 						<xs:element name="variableLoopString" type="string" minOccurs="0" default="loopString">
 							<xs:annotation>
 								<xs:documentation>name of the variable to be replaced</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopIndex" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with index of current iteration (starts with zero)</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopCount" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with total number of iterations</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="condition" type="conditionType" minOccurs="0">
@@ -4340,16 +4429,19 @@
 						<xs:element name="variableLoopString" type="string" default="loopString" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>1. variable name for the 1. column, next variable name for the 2. column, ... </xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopIndex" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with index of current iteration (starts with zero)</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopCount" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with total number of iterations</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="condition" type="conditionType" minOccurs="0">
@@ -4384,16 +4476,19 @@
 						<xs:element name="variableLoopLine" type="string" minOccurs="0" default="loopLine">
 							<xs:annotation>
 								<xs:documentation>name of the variable to be replaced</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopIndex" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with index of current iteration (starts with zero)</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopCount" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with total number of iterations</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="condition" type="conditionType" minOccurs="0">
@@ -4419,26 +4514,32 @@
 						<xs:element name="startRow" type="expression" minOccurs="0" default="0">
 							<xs:annotation>
 								<xs:documentation>start at this row (variable: rows)</xs:documentation>
+								<xs:appinfo>var: rows</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="countRows" type="expression" minOccurs="0" default="rows">
 							<xs:annotation>
 								<xs:documentation>use this many rows (variable: rows)</xs:documentation>
+								<xs:appinfo>var: rows</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoop" type="expression" default="loopNumber=data0" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>define a variable by name = expression (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopIndex" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with index of current iteration (starts with zero)</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopCount" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with total number of iterations</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="condition" type="conditionType" minOccurs="0">
@@ -4473,16 +4574,19 @@
 						<xs:element name="variableLoopNumber" type="string" minOccurs="0" default="loopNumber">
 							<xs:annotation>
 								<xs:documentation>name of the variable to be replaced</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopIndex" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with index of current iteration (starts with zero)</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopCount" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with total number of iterations</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="condition" type="conditionType" minOccurs="0">
@@ -4517,16 +4621,19 @@
 						<xs:element name="variableLoopFile" type="string" minOccurs="0" default="loopFile">
 							<xs:annotation>
 								<xs:documentation>name of the variable to be replaced</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopIndex" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with index of current iteration (starts with zero)</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopCount" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with total number of iterations</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="condition" type="conditionType" minOccurs="0">
@@ -4556,16 +4663,19 @@
 						<xs:element name="variableLoopString" type="string" minOccurs="0" default="loopCommand">
 							<xs:annotation>
 								<xs:documentation>name of the variable to be replaced</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopIndex" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with index of current iteration (starts with zero)</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopCount" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with total number of iterations</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="condition" type="conditionType" minOccurs="0">
@@ -4634,51 +4744,61 @@
 						<xs:element name="variableLoopName" type="string" minOccurs="0" default="loopName">
 							<xs:annotation>
 								<xs:documentation>variable with name</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopSerial" type="string" minOccurs="0" default="loopSerial">
 							<xs:annotation>
 								<xs:documentation>variable with serial</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopInfo" type="string" minOccurs="0" default="loopInfo">
 							<xs:annotation>
 								<xs:documentation>variable with radome (antenna) or version (receiver)</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopTimeStart" type="string" minOccurs="0" default="loopTimeStart">
 							<xs:annotation>
 								<xs:documentation>variable with start time</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopTimeEnd" type="string" minOccurs="0" default="loopTimeEnd">
 							<xs:annotation>
 								<xs:documentation>variable with end time</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopPositionX" type="string" minOccurs="0" default="loopPositionX">
 							<xs:annotation>
 								<xs:documentation>variable with position x</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopPositionY" type="string" minOccurs="0" default="loopPositionY">
 							<xs:annotation>
 								<xs:documentation>variable with position y</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopPositionZ" type="string" minOccurs="0" default="loopPositionZ">
 							<xs:annotation>
 								<xs:documentation>variable with position z</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopIndex" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with index of current iteration (starts with zero)</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopCount" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with total number of iterations</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="condition" type="conditionType" minOccurs="0">
@@ -4703,6 +4823,7 @@
 						<xs:element name="variableLoopIndex" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with index of current iteration (starts with zero)</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="condition" type="conditionType" minOccurs="0">
@@ -4738,11 +4859,13 @@
 						<xs:element name="variableLoopIndex" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with index of current iteration (starts with zero)</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopCount" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with total number of iterations</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="condition" type="conditionType" minOccurs="0">
@@ -4817,16 +4940,19 @@
 						<xs:element name="variableLoopString" type="string" default="loopString" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>1. variable name for the 1. column, next variable name for the 2. column, ... </xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopIndex" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with index of current iteration (starts with zero)</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopCount" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with total number of iterations</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="condition" type="conditionType" minOccurs="0">
@@ -4870,36 +4996,43 @@
 						<xs:element name="variableLoopName" type="string" minOccurs="0" default="loopName">
 							<xs:annotation>
 								<xs:documentation>variable with antenna/receiver name</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopSerial" type="string" minOccurs="0" default="loopSerial">
 							<xs:annotation>
 								<xs:documentation>variable with antenna/receiver serial</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopInfo" type="string" minOccurs="0" default="loopInfo">
 							<xs:annotation>
 								<xs:documentation>variable with radome (antenna) or version (receiver)</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopTimeStart" type="string" minOccurs="0" default="loopTimeStart">
 							<xs:annotation>
 								<xs:documentation>variable with antenna/receiver start time</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopTimeEnd" type="string" minOccurs="0" default="loopTimeEnd">
 							<xs:annotation>
 								<xs:documentation>variable with antenna/receiver end time</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopIndex" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with index of current iteration (starts with zero)</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopCount" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with total number of iterations</xs:documentation>
+								<xs:appinfo>var: _defineLoopVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="condition" type="conditionType" minOccurs="0">
@@ -4980,16 +5113,26 @@
 						<xs:element name="rows" type="expression">
 							<xs:annotation>
 								<xs:documentation>(variables: rowsBefore, columnsBefore)</xs:documentation>
+								<xs:appinfo>var: rowsBefore</xs:appinfo>
+								<xs:appinfo>var: columnsBefore</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="columns" type="expression">
 							<xs:annotation>
 								<xs:documentation>(variables: rowsBefore, columnsBefore)</xs:documentation>
+								<xs:appinfo>var: rowsBefore</xs:appinfo>
+								<xs:appinfo>var: columnsBefore</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="element" type="expression" default="if(row==column,1,0)">
 							<xs:annotation>
 								<xs:documentation>for each element of matrix (variables: row, column, rows, columns, rowsBefore, columnsBefore)</xs:documentation>
+								<xs:appinfo>var: row</xs:appinfo>
+								<xs:appinfo>var: column</xs:appinfo>
+								<xs:appinfo>var: rows</xs:appinfo>
+								<xs:appinfo>var: columns</xs:appinfo>
+								<xs:appinfo>var: rowsBefore</xs:appinfo>
+								<xs:appinfo>var: columnsBefore</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -5005,6 +5148,14 @@
 						<xs:element name="element" type="expression" default="data">
 							<xs:annotation>
 								<xs:documentation>for each element of matrix (variables: data, data..., row, column, rows, columns, rowsBefore, columnsBefore)</xs:documentation>
+								<xs:appinfo>var: data</xs:appinfo>
+								<xs:appinfo>var: row</xs:appinfo>
+								<xs:appinfo>var: column</xs:appinfo>
+								<xs:appinfo>var: rows</xs:appinfo>
+								<xs:appinfo>var: columns</xs:appinfo>
+								<xs:appinfo>var: rowsBefore</xs:appinfo>
+								<xs:appinfo>var: columnsBefore</xs:appinfo>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -5021,6 +5172,14 @@
 						<xs:element name="expression" type="expression" minOccurs="0" default="data0*data1">
 							<xs:annotation>
 								<xs:documentation>for each element of matrix (variables: data0, data1, row, column, rows, columns, rowsBefore, columnsBefore)</xs:documentation>
+								<xs:appinfo>var: data0</xs:appinfo>
+								<xs:appinfo>var: data1</xs:appinfo>
+								<xs:appinfo>var: row</xs:appinfo>
+								<xs:appinfo>var: column</xs:appinfo>
+								<xs:appinfo>var: rows</xs:appinfo>
+								<xs:appinfo>var: columns</xs:appinfo>
+								<xs:appinfo>var: rowsBefore</xs:appinfo>
+								<xs:appinfo>var: columnsBefore</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -5055,11 +5214,19 @@
 						<xs:element name="startRow" type="expression" minOccurs="0" default="0">
 							<xs:annotation>
 								<xs:documentation>start row (variables: rowsBefore, columnsBefore, rows, columns)</xs:documentation>
+								<xs:appinfo>var: rows</xs:appinfo>
+								<xs:appinfo>var: columns</xs:appinfo>
+								<xs:appinfo>var: rowsBefore</xs:appinfo>
+								<xs:appinfo>var: columnsBefore</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="startColumn" type="expression" minOccurs="0" default="0">
 							<xs:annotation>
 								<xs:documentation>start column (variables: rowsBefore, columnsBefore, rows, columns)</xs:documentation>
+								<xs:appinfo>var: rows</xs:appinfo>
+								<xs:appinfo>var: columns</xs:appinfo>
+								<xs:appinfo>var: rowsBefore</xs:appinfo>
+								<xs:appinfo>var: columnsBefore</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -5075,21 +5242,37 @@
 						<xs:element name="startRow" type="expression" minOccurs="0" default="0">
 							<xs:annotation>
 								<xs:documentation>start row of matrix (variables: rowsBefore, columnsBefore, rows, columns)</xs:documentation>
+								<xs:appinfo>var: rows</xs:appinfo>
+								<xs:appinfo>var: columns</xs:appinfo>
+								<xs:appinfo>var: rowsBefore</xs:appinfo>
+								<xs:appinfo>var: columnsBefore</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="startColumn" type="expression" minOccurs="0" default="0">
 							<xs:annotation>
 								<xs:documentation>start column of matrix (variables: rowsBefore, columnsBefore, rows, columns)</xs:documentation>
+								<xs:appinfo>var: rows</xs:appinfo>
+								<xs:appinfo>var: columns</xs:appinfo>
+								<xs:appinfo>var: rowsBefore</xs:appinfo>
+								<xs:appinfo>var: columnsBefore</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="rows" type="expression" minOccurs="0" default="0">
 							<xs:annotation>
 								<xs:documentation>0: until end (variables: rowsBefore, columnsBefore, rows, columns)</xs:documentation>
+								<xs:appinfo>var: rows</xs:appinfo>
+								<xs:appinfo>var: columns</xs:appinfo>
+								<xs:appinfo>var: rowsBefore</xs:appinfo>
+								<xs:appinfo>var: columnsBefore</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="columns" type="expression" minOccurs="0" default="0">
 							<xs:annotation>
 								<xs:documentation>0: until end (variables: rowsBefore, columnsBefore, rows, columns)</xs:documentation>
+								<xs:appinfo>var: rows</xs:appinfo>
+								<xs:appinfo>var: columns</xs:appinfo>
+								<xs:appinfo>var: rowsBefore</xs:appinfo>
+								<xs:appinfo>var: columnsBefore</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -5105,11 +5288,19 @@
 						<xs:element name="rows" type="expression" default="0">
 							<xs:annotation>
 								<xs:documentation>0: auto-determine rows, (variables: rowsBefore, columnsBefore)</xs:documentation>
+								<xs:appinfo>var: rows</xs:appinfo>
+								<xs:appinfo>var: columns</xs:appinfo>
+								<xs:appinfo>var: rowsBefore</xs:appinfo>
+								<xs:appinfo>var: columnsBefore</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="columns" type="expression" default="0">
 							<xs:annotation>
 								<xs:documentation>0: auto-determine columns (variables: rowsBefore, columnsBefore</xs:documentation>
+								<xs:appinfo>var: rows</xs:appinfo>
+								<xs:appinfo>var: columns</xs:appinfo>
+								<xs:appinfo>var: rowsBefore</xs:appinfo>
+								<xs:appinfo>var: columnsBefore</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -5566,6 +5757,7 @@
 						<xs:element name="psd" type="expression" default="1">
 							<xs:annotation>
 								<xs:documentation>one sided PSD (variable: freq [Hz]) [unit^2/Hz]</xs:documentation>
+								<xs:appinfo>var: freq</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="sampling" type="double" default="1">
@@ -6391,11 +6583,13 @@
 									<xs:element name="observation" type="expression" default="data0">
 										<xs:annotation>
 											<xs:documentation>[SI units] (variables: gridded data...)</xs:documentation>
+											<xs:appinfo>var: _gridVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="sigma" type="expression" minOccurs="0" default="sqrt(4*PI/area)">
 										<xs:annotation>
 											<xs:documentation>accuracy, 1/sigma used as weighting (variables: gridded data...)</xs:documentation>
+											<xs:appinfo>var: _gridVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="referencefield" type="gravityfieldType" minOccurs="0" maxOccurs="unbounded"/>
@@ -6438,21 +6632,25 @@
 									<xs:element name="observationXi" type="expression" default="data0">
 										<xs:annotation>
 											<xs:documentation>North-South Deflections of the Vertical [rad] (variables: gridded data...)</xs:documentation>
+											<xs:appinfo>var: _gridVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="observationEta" type="expression" default="data1">
 										<xs:annotation>
 											<xs:documentation>East-West Deflections of the Vertical  [rad] (variables: gridded data...)</xs:documentation>
+											<xs:appinfo>var: _gridVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="sigmaXi" type="expression" minOccurs="0" default="sqrt(4*PI/area)">
 										<xs:annotation>
 											<xs:documentation>accuracy, 1/sigma used as weighting (variables: gridded data...)</xs:documentation>
+											<xs:appinfo>var: _gridVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="sigmaEta" type="expression" minOccurs="0" default="sqrt(4*PI/area)">
 										<xs:annotation>
 											<xs:documentation>accuracy, 1/sigma used as weighting (variables: gridded data...)</xs:documentation>
+											<xs:appinfo>var: _gridVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="referencefield" type="gravityfieldType" minOccurs="0" maxOccurs="unbounded"/>
@@ -6504,31 +6702,37 @@
 									<xs:element name="observationNorth" type="expression" default="data0">
 										<xs:annotation>
 											<xs:documentation>displacement [m] (variables: gridded data...)</xs:documentation>
+											<xs:appinfo>var: _gridVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="observationEast" type="expression" default="data1">
 										<xs:annotation>
 											<xs:documentation>displacement [m] (variables: gridded data...)</xs:documentation>
+											<xs:appinfo>var: _gridVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="observationUp" type="expression" default="data2">
 										<xs:annotation>
 											<xs:documentation>displacement [m] (variables: gridded data...)</xs:documentation>
+											<xs:appinfo>var: _gridVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="sigmaNorth" type="expression" minOccurs="0" default="data3">
 										<xs:annotation>
 											<xs:documentation>accuracy, 1/sigma used as weighting (variables: gridded data...)</xs:documentation>
+											<xs:appinfo>var: _gridVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="sigmaEast" type="expression" minOccurs="0" default="data4">
 										<xs:annotation>
 											<xs:documentation>accuracy, 1/sigma used as weighting (variables: gridded data...)</xs:documentation>
+											<xs:appinfo>var: _gridVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="sigmaUp" type="expression" minOccurs="0" default="data5">
 										<xs:annotation>
 											<xs:documentation>accuracy, 1/sigma used as weighting (variables: gridded data...)</xs:documentation>
+											<xs:appinfo>var: _gridVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="inGlobalFrame" type="boolean" minOccurs="0" default="0">
@@ -6955,11 +7159,13 @@
 						<xs:element name="start" type="expression" default="0">
 							<xs:annotation>
 								<xs:documentation>start at this index (variable: length)</xs:documentation>
+								<xs:appinfo>var: length</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="count" type="expression" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>count of parameters, default: all parameters to the end (variable: length)</xs:documentation>
+								<xs:appinfo>var: length</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -6979,16 +7185,22 @@
 						<xs:element name="column" type="expression" minOccurs="0" default="0">
 							<xs:annotation>
 								<xs:documentation>use this column (counting from 0), variables: rows, columns)</xs:documentation>
+								<xs:appinfo>var: rows</xs:appinfo>
+								<xs:appinfo>var: columns</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="startRow" type="expression" minOccurs="0" default="0">
 							<xs:annotation>
 								<xs:documentation>start at this row (counting from 0), variables: rows, columns)</xs:documentation>
+								<xs:appinfo>var: rows</xs:appinfo>
+								<xs:appinfo>var: columns</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="countRows" type="expression" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>use these many rows (default: use all) variables: rows, columns)</xs:documentation>
+								<xs:appinfo>var: rows</xs:appinfo>
+								<xs:appinfo>var: columns</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -7003,6 +7215,7 @@
 						<xs:element name="count" type="expression">
 							<xs:annotation>
 								<xs:documentation>count of zero parameters (variable: length)</xs:documentation>
+								<xs:appinfo>var: length</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -8050,26 +8263,31 @@
 						<xs:element name="min" type="expression" minOccurs="0" default="0">
 							<xs:annotation>
 								<xs:documentation>minimum value of the axis, variable labelCount</xs:documentation>
+								<xs:appinfo>var: labelCount</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="max" type="expression" minOccurs="0" default="labelCount-1">
 							<xs:annotation>
 								<xs:documentation>maximum values of the axis, variable labelCount</xs:documentation>
+								<xs:appinfo>var: labelCount</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="majorTickSpacing" type="expression" minOccurs="0" default="1">
 							<xs:annotation>
 								<xs:documentation>The boundary annotation, variable labelCount</xs:documentation>
+								<xs:appinfo>var: labelCount</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="minorTickSpacing" type="expression" minOccurs="0" default="1">
 							<xs:annotation>
 								<xs:documentation>The spacing of the frame tick intervals, variable labelCount</xs:documentation>
+								<xs:appinfo>var: labelCount</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="gridLineSpacing" type="expression" minOccurs="0" default="1">
 							<xs:annotation>
 								<xs:documentation>The spacing of the grid line intervals, variable labelCount</xs:documentation>
+								<xs:appinfo>var: labelCount</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="gridLine" type="plotLineType" minOccurs="0" default="{&quot;solid&quot;: {&quot;width&quot;:&quot;0.25&quot;, &quot;color&quot;:&quot;gray&quot;}}">
@@ -8250,26 +8468,31 @@
 						<xs:element name="valueX" type="expression" minOccurs="0" default="data0">
 							<xs:annotation>
 								<xs:documentation>expression for x-values (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="valueY" type="expression" default="data1">
 							<xs:annotation>
 								<xs:documentation>expression for y-values (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="valueZ" type="expression" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>expression for the colorbar (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="valueErrorBar" type="expression" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>expression for error bars (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="description" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>text of the legend (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="line" type="plotLineType" minOccurs="0" default="solid"/>
@@ -8296,21 +8519,25 @@
 						<xs:element name="valueX" type="expression" minOccurs="0" default="data0">
 							<xs:annotation>
 								<xs:documentation>expression for x-values (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="valueY" type="expression" default="data1">
 							<xs:annotation>
 								<xs:documentation>expression for y-values (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="valueErrors" type="expression" default="data2">
 							<xs:annotation>
 								<xs:documentation>expression for error values (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="description" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>text of the legend (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="fillColor" type="plotColorType" minOccurs="0" default="gray">
@@ -8345,26 +8572,31 @@
 						<xs:element name="valueX" type="expression" minOccurs="0" default="data0">
 							<xs:annotation>
 								<xs:documentation>expression for x-values (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="valueY" type="expression" default="data1">
 							<xs:annotation>
 								<xs:documentation>expression for y-values (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="valueZ" type="expression" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>expression for the colorbar (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="valueBase" type="expression" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>base value of bars (default: minimum y-value) (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="width" type="expression" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>width of bars (default: minimum x-gap) (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="horizontal" type="boolean" minOccurs="0">
@@ -8375,6 +8607,7 @@
 						<xs:element name="description" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>text of the legend (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="color" type="plotColorType" minOccurs="0" default="black"/>
@@ -8405,16 +8638,19 @@
 						<xs:element name="valueX" type="expression" minOccurs="0" default="data0">
 							<xs:annotation>
 								<xs:documentation>expression for x-values (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="valueY" type="expression" default="data1">
 							<xs:annotation>
 								<xs:documentation>expression for y-values (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="valueZ" type="expression" default="data2">
 							<xs:annotation>
 								<xs:documentation>expression for the colorbar (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="incrementX" type="double" minOccurs="0">
@@ -8533,21 +8769,25 @@
 						<xs:element name="valueDegree" type="expression" minOccurs="0" default="data0">
 							<xs:annotation>
 								<xs:documentation>expression for x-values (degrees) (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="valueSignal" type="expression" minOccurs="0" default="data1">
 							<xs:annotation>
 								<xs:documentation>expression for y-values (signal) (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="valueErrors" type="expression" minOccurs="0" default="data2">
 							<xs:annotation>
 								<xs:documentation>expression for y-values (formal errors) (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="description" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>text of the legend (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="lineSignal" type="plotLineType" minOccurs="0" default="solid"/>
@@ -8756,6 +8996,7 @@
 						<xs:element name="value" type="expression" default="data0">
 							<xs:annotation>
 								<xs:documentation>expression (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="increment" type="angle" minOccurs="0">
@@ -8831,6 +9072,7 @@
 						<xs:element name="value" type="expression" minOccurs="0" default="data0">
 							<xs:annotation>
 								<xs:documentation>expression to compute color (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="symbol" type="plotSymbolType" minOccurs="0" default="1"/>
@@ -8861,16 +9103,19 @@
 						<xs:element name="valueNorth" type="expression" default="data0">
 							<xs:annotation>
 								<xs:documentation>expression to compute north values (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="valueEast" type="expression" default="data1">
 							<xs:annotation>
 								<xs:documentation>expression to compute east values (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="value" type="expression" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>expression to compute arrow color (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="scale" type="double" minOccurs="0" default="50">
@@ -9518,6 +9763,7 @@
 						<xs:element name="outputfileTroposphere" type="filename" minOccurs="0" default="output/troposphere_{loopTime:%D}.{station}.txt">
 							<xs:annotation>
 								<xs:documentation>columns: MJD, ZHD, ZWD, dry north gradient, wet north gradient, dry east gradient, wet east gradient, loop variable {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="troposphere" type="troposphereType" default="{&quot;mendesAndPavlis&quot;:{}}">
@@ -9548,16 +9794,19 @@
 						<xs:element name="outputfileOrbit" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>loop variable {satellite}</xs:documentation>
+								<xs:appinfo>var: satellite</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outputfileParameters" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>loop variable {satellite}</xs:documentation>
+								<xs:appinfo>var: satellite</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileVariational" type="filename" default="variational_{loopTime:%D}.{satellite}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable {satellite}</xs:documentation>
+								<xs:appinfo>var: satellite</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="stochasticPulse" type="timeSeriesType" minOccurs="0" maxOccurs="unbounded">
@@ -9619,6 +9868,7 @@
 						<xs:element name="outputfilePosition" type="filename" minOccurs="0" default="output/stationPosition_{loopTime:%D}.{station}.dat">
 							<xs:annotation>
 								<xs:documentation>full estimated coordinates (TRF), loop variable {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="nameConstraint" type="string" minOccurs="0" default="constraint.staticPositions">
@@ -9630,6 +9880,7 @@
 						<xs:element name="inputfileNoNetPositions" type="filename" minOccurs="0" default="{groopsDataDir}/slr/stations/position/slrf2020_CM/stationPosition.{station}.dat">
 							<xs:annotation>
 								<xs:documentation>precise coordinates used for no-net constraints (TRF), loop variable {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="noNetTranslationSigma" type="double" minOccurs="0" default="0">
@@ -9704,6 +9955,7 @@
 						<xs:element name="inputfileRangeBias" type="filename" default="{groopsDataDir}/slr/stations/rangeBias/rangeBias.{station}.txt">
 							<xs:annotation>
 								<xs:documentation>loop variable {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -9724,6 +9976,7 @@
 						<xs:element name="outputfileRangeBias" type="filename" default="rangeBias_{station}.txt">
 							<xs:annotation>
 								<xs:documentation>loop variable {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -9739,6 +9992,7 @@
 						<xs:element name="inputfileRangeBias" type="filename">
 							<xs:annotation>
 								<xs:documentation>loop variable {satellite}</xs:documentation>
+								<xs:appinfo>var: satellite</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -9759,6 +10013,7 @@
 						<xs:element name="outputfileRangeBias" type="filename" default="rangeBias_{satellite}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable {satellite}</xs:documentation>
+								<xs:appinfo>var: satellite</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -9775,6 +10030,8 @@
 						<xs:element name="inputfileRangeBias" type="filename" default="{groopsDataDir}/slr/rangeBiasStationSatellite/modelRodriguez/rangeBias.{station}.{satellite}.txt">
 							<xs:annotation>
 								<xs:documentation>loop variables {station}, {satellite}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
+								<xs:appinfo>var: saetllite</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -9796,6 +10053,8 @@
 						<xs:element name="outputfileRangeBias" type="filename" default="rangeBias_{station}_{satellite}.txt">
 							<xs:annotation>
 								<xs:documentation>loop variables {station}, {satellite}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
+								<xs:appinfo>var: satellite</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -9811,6 +10070,7 @@
 						<xs:element name="inputfileTimeBias" type="filename" default="{groopsDataDir}/slr/stations/timeBias/timeBias.{station}.txt">
 							<xs:annotation>
 								<xs:documentation>loop variable {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -10006,6 +10266,8 @@
 						<xs:element name="outputfileResiduals" type="filename" default="output/residuals_{loopTime:%D}.{station}.{satellite}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variables {station}, {satellite}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
+								<xs:appinfo>var: satellite</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -10140,16 +10402,19 @@
 						<xs:element name="inputfileSatelliteInfo" type="filename" default="{groopsDataDir}/slr/satellites/satelliteInfo/satelliteInfo.{satellite}.xml">
 							<xs:annotation>
 								<xs:documentation>loop variable {satellite}</xs:documentation>
+								<xs:appinfo>var: satellite</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileOrbit" type="filename" default="{satellite}_orbit_{loopTime:%D}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable {satellite}</xs:documentation>
+								<xs:appinfo>var: satellite</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileAttitude" type="filename" minOccurs="0" default="{satellite}_attitude_{loopTime:%D}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable {satellite}</xs:documentation>
+								<xs:appinfo>var: satellite</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="interpolationDegree" type="uint" minOccurs="0" default="7">
@@ -10175,11 +10440,13 @@
 						<xs:element name="inputfileStationInfo" type="filename" default="{groopsDataDir}/slr/stations/stationInfo/stationInfo.{station}.xml">
 							<xs:annotation>
 								<xs:documentation>platform file, loop variable {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileStationPosition" type="filename" minOccurs="0" default="{groopsDataDir}/slr/stations/position/slrf2020_CM/stationPosition.{station}.dat">
 							<xs:annotation>
 								<xs:documentation>station position, loop variable {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="disableStationWithoutPosition" type="boolean" minOccurs="0" default="0">
@@ -10190,11 +10457,19 @@
 						<xs:element name="inputfileObservations" type="filename" minOccurs="0" default="normalPoints_{satellite}_{station}_{loopTime:%D}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variables {station} {satellite}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
+								<xs:appinfo>var: satellite</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="accuracy" type="expression" default="if(abs(residual)&gt;30, NAN, accuracy)">
 							<xs:annotation>
 								<xs:documentation>[m] used for weighting, variables: {residual}, {accuracy}, {redundancy}, {laserWavelength}, {azimut}, {elevation}</xs:documentation>
+								<xs:appinfo>var: residual</xs:appinfo>
+								<xs:appinfo>var: accuracy</xs:appinfo>
+								<xs:appinfo>var: redundancy</xs:appinfo>
+								<xs:appinfo>var: laserWavelength</xs:appinfo>
+								<xs:appinfo>var: azimut</xs:appinfo>
+								<xs:appinfo>var: elevation</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="loadingDisplacement" type="gravityfieldType" minOccurs="0" maxOccurs="unbounded">
@@ -10843,6 +11118,7 @@
 						<xs:element name="variableLoopTime" type="string" minOccurs="0" default="loopTime">
 							<xs:annotation>
 								<xs:documentation>variable with time of each loop</xs:documentation>
+								<xs:appinfo>var: _defineVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="condition" type="conditionType">
@@ -10951,6 +11227,7 @@
 						<xs:element name="inputfileStationMeteorology" type="filename" default="meteorology_{loopTime:%y}.{station}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -11279,31 +11556,37 @@
 						<xs:element name="outputfilePotentialCoefficients" type="filename" default="coeff_{doodson}_{name}_{cossin}.gfc">
 							<xs:annotation>
 								<xs:documentation>loop variables: &lt;nameName&gt;, &lt;nameDoodson&gt;, &lt;nameCosSin&gt;, &lt;nameIndex&gt;, &lt;nameCount&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopName" type="string" minOccurs="0" default="name">
 							<xs:annotation>
 								<xs:documentation>variable with darwins&apos;s name of each constituent</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopDoodson" type="string" minOccurs="0" default="doodson">
 							<xs:annotation>
 								<xs:documentation>variable with doodson code of each constituent</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopCosSin" type="string" minOccurs="0" default="cossin">
 							<xs:annotation>
 								<xs:documentation>variable with &apos;cos&apos; or &apos;sin&apos; of each constituent</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopIndex" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with index of each constituent (starts with zero)</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopCount" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with total number of constituents</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileDoodsonHarmonics" type="filename"/>
@@ -12070,11 +12353,13 @@
 						<xs:element name="outputfileTransmitterInfo" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>loop variable &lt;variableNamePrn&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileTransmitterInfo" type="filename">
 							<xs:annotation>
 								<xs:documentation>loop variable &lt;variableNamePrn&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfilePrn2FrequencyNumber" type="filename" default="{groopsDataDir}/gnss/transmitter/glonassPrnSvn2FrequencyNumber.txt">
@@ -12090,6 +12375,7 @@
 						<xs:element name="variableNamePrn" type="string" minOccurs="0" default="prn">
 							<xs:annotation>
 								<xs:documentation>variable name for PRN in transmitter info files</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -12286,6 +12572,7 @@
 						<xs:element name="inputfileTransmitterInfo" type="filename" default="{groopsDataDir}/gnss/transmitter/transmitterInfo/igs/igs20/transmitterInfo_igs20.{prn}.xml">
 							<xs:annotation>
 								<xs:documentation>platform file to assign residuals to antennas, variable: {prn}</xs:documentation>
+								<xs:appinfo>var: prn</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="minRedundancy" type="double" minOccurs="0" default="3">
@@ -12344,11 +12631,13 @@
 						<xs:element name="outputfileGnssReceiver" type="filename" default="gnssReceiver_{loopTime:%D}.{station}.dat.gz">
 							<xs:annotation>
 								<xs:documentation>simulated observations, loop variable {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outputfileClock" type="filename" minOccurs="0" default="clock_{loopTime:%D}.{station}.dat">
 							<xs:annotation>
 								<xs:documentation>simulated receiver clock errors, loop variable {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="timeSeries" type="timeSeriesType" maxOccurs="unbounded">
@@ -14011,6 +14300,7 @@
 						<xs:element name="outColumn" type="expression" minOccurs="0" default="[&quot;longitude&quot;, &quot;latitude&quot;, &quot;height&quot;, &quot;data0&quot;]" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>expression (variables: gridded data...)</xs:documentation>
+								<xs:appinfo>var: _gridVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -14033,11 +14323,13 @@
 						<xs:element name="value" type="expression" default="data0" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>expression (variables: gridded data...)</xs:documentation>
+								<xs:appinfo>var: _gridVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="weight" type="expression" default="area">
 							<xs:annotation>
 								<xs:documentation>expression (variables: gridded data...)</xs:documentation>
+								<xs:appinfo>var: _gridVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="kernel" type="kernelType">
@@ -14122,46 +14414,62 @@
 						<xs:element name="constant" type="expression" minOccurs="0" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>define a constant by name=value</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="parameter" type="expression" minOccurs="0" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>define a parameter by name[=value]</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="leastSquares" type="expression" minOccurs="0" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>try to minimize the expression by adjustment of the parameters (variables: gridded data..., &lt;constant&gt;, &lt;parameter&gt;)</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
+								<xs:appinfo>var: _gridVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="removalCriteria" type="expression" minOccurs="0" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>points are removed if one criterion evaluates true (variables: gridded data..., &lt;constant&gt;, &lt;parameter&gt;)</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
+								<xs:appinfo>var: _gridVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="longitude" type="expression" default="longitude">
 							<xs:annotation>
 								<xs:documentation>expression (variables: gridded data..., &lt;constant&gt;, &lt;parameter&gt;)</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
+								<xs:appinfo>var: _gridVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="latitude" type="expression" default="latitude">
 							<xs:annotation>
 								<xs:documentation>expression (variables: gridded data..., &lt;constant&gt;, &lt;parameter&gt;)</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
+								<xs:appinfo>var: _gridVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="height" type="expression" default="height">
 							<xs:annotation>
 								<xs:documentation>expression (variables: gridded data..., &lt;constant&gt;, &lt;parameter&gt;)</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
+								<xs:appinfo>var: _gridVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="area" type="expression" minOccurs="0" default="area">
 							<xs:annotation>
 								<xs:documentation>expression: e.g. deltaL * 2.0 * sin(deltaB/2.0) * cos(latitude/rho) (variables: gridded data..., &lt;constant&gt;, &lt;parameter&gt;)</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
+								<xs:appinfo>var: _gridVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="value" type="expression" minOccurs="0" default="[&quot;data0&quot;]" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>expression (variables: gridded data..., &lt;constant&gt;, &lt;parameter&gt;)</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
+								<xs:appinfo>var: _gridVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="computeArea" type="boolean" minOccurs="0" default="0">
@@ -14180,7 +14488,9 @@
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="statistics" minOccurs="0">
-							<xs:annotation/>
+							<xs:annotation>
+								<xs:appinfo>var: _passSpecialVars</xs:appinfo>
+							</xs:annotation>
 							<xs:complexType>
 								<xs:sequence>
 									<xs:element name="outputfile" type="filename">
@@ -14191,6 +14501,8 @@
 									<xs:element name="outColumn" type="expression" default="data0rms" maxOccurs="unbounded">
 										<xs:annotation>
 											<xs:documentation>expression to compute statistics columns (variables: gridded data... of outputColumns, &lt;constant&gt;, &lt;parameter&gt;)</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
+											<xs:appinfo>var: _gridVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 								</xs:sequence>
@@ -14286,6 +14598,7 @@
 						<xs:element name="value" type="expression" minOccurs="0" default="0.0" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>expression (variables: gridded data...)</xs:documentation>
+								<xs:appinfo>var: _gridVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -14366,21 +14679,25 @@
 						<xs:element name="outputfilesGriddedData" type="filename" default="grid_{loopTime:%y-%m}.dat">
 							<xs:annotation>
 								<xs:documentation>for each epoch, variables: &lt;variableLoopTime&gt;, &lt;variableLoopIndex&gt;, &lt;variableLoopCount&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopTime" type="string" minOccurs="0" default="loopTime">
 							<xs:annotation>
 								<xs:documentation>variable with time of each epoch</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopIndex" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with index of current epoch (starts with zero)</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopCount" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with total number of epochs</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileGriddedDataTimeSeries" type="filename"/>
@@ -14403,21 +14720,25 @@
 						<xs:element name="outputfilesPotentialCoefficients" type="filename" default="coeff_{loopTime:%D}.gfc" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>for each epoch, variables: &lt;variableLoopTime&gt;, &lt;variableLoopIndex&gt;, &lt;variableLoopCount&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopTime" type="string" minOccurs="0" default="loopTime">
 							<xs:annotation>
 								<xs:documentation>variable with time of each epoch</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopIndex" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with index of current epoch (starts with zero)</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopCount" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with total number of epochs</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileGriddedDataTimeSeries" type="filename"/>
@@ -14429,11 +14750,13 @@
 						<xs:element name="value" type="expression" default="data0" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>expression  (variables: gridded data...)</xs:documentation>
+								<xs:appinfo>var: _gridVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="weight" type="expression" default="area">
 							<xs:annotation>
 								<xs:documentation>expression  (variables: gridded data...)</xs:documentation>
+								<xs:appinfo>var: _gridVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="kernel" type="kernelType">
@@ -14489,6 +14812,7 @@
 						<xs:element name="radialLowerBound" type="expression" minOccurs="0" default="data0">
 							<xs:annotation>
 								<xs:documentation>expression (variables: gridded data...)</xs:documentation>
+								<xs:appinfo>var: _gridVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="upperAtmosphericBoundary" type="double" minOccurs="0" default="11000">
@@ -14534,16 +14858,19 @@
 						<xs:element name="density" type="expression" minOccurs="0" default="2670">
 							<xs:annotation>
 								<xs:documentation>expression [kg/m^3] (variables: gridded data...)</xs:documentation>
+								<xs:appinfo>var: _gridVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="radialUpperBound" type="expression" minOccurs="0" default="data0">
 							<xs:annotation>
 								<xs:documentation>expression (variables: gridded data...)</xs:documentation>
+								<xs:appinfo>var: _gridVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="radialLowerBound" type="expression" minOccurs="0" default="0">
 							<xs:annotation>
 								<xs:documentation>expression (variables: gridded data...)</xs:documentation>
+								<xs:appinfo>var: _gridVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="factor" type="double" minOccurs="0" default="1.0">
@@ -14601,16 +14928,19 @@
 												<xs:element name="longitude" type="expression" default="data0">
 													<xs:annotation>
 														<xs:documentation>[deg] expression (variables: data...)</xs:documentation>
+														<xs:appinfo>var: _dataVars</xs:appinfo>
 													</xs:annotation>
 												</xs:element>
 												<xs:element name="latitude" type="expression" default="data1">
 													<xs:annotation>
 														<xs:documentation>[deg] expression (variables: data...)</xs:documentation>
+														<xs:appinfo>var: _dataVars</xs:appinfo>
 													</xs:annotation>
 												</xs:element>
 												<xs:element name="height" type="expression" default="data2">
 													<xs:annotation>
 														<xs:documentation>[deg] expression (variables: data...)</xs:documentation>
+														<xs:appinfo>var: _dataVars</xs:appinfo>
 													</xs:annotation>
 												</xs:element>
 											</xs:sequence>
@@ -14622,16 +14952,19 @@
 												<xs:element name="x" type="expression" default="data0">
 													<xs:annotation>
 														<xs:documentation>[m] expression (variables: data...)</xs:documentation>
+														<xs:appinfo>var: _dataVars</xs:appinfo>
 													</xs:annotation>
 												</xs:element>
 												<xs:element name="y" type="expression" default="data1">
 													<xs:annotation>
 														<xs:documentation>[m] expression (variables: data...)</xs:documentation>
+														<xs:appinfo>var: _dataVars</xs:appinfo>
 													</xs:annotation>
 												</xs:element>
 												<xs:element name="z" type="expression" default="data2">
 													<xs:annotation>
 														<xs:documentation>[m] expression (variables: data...)</xs:documentation>
+														<xs:appinfo>var: _dataVars</xs:appinfo>
 													</xs:annotation>
 												</xs:element>
 											</xs:sequence>
@@ -14643,11 +14976,13 @@
 						<xs:element name="area" type="expression" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>expression (e.g. deltaL*2*sin(deltaB/2)*cos(data1/RHO)) (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="value" type="expression" minOccurs="0" default="[&quot;data3&quot;]" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>expression (variables: data...)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="sortPoints" type="boolean" minOccurs="0" default="0">
@@ -14732,21 +15067,25 @@
 						<xs:element name="outputfilesGriddedData" type="filename" default="grid_{loopTime:%y-%m}.dat">
 							<xs:annotation>
 								<xs:documentation>for each epoch, variables: &lt;variableLoopTime&gt;, &lt;variableLoopIndex&gt;, &lt;variableLoopCount&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopTime" type="string" minOccurs="0" default="loopTime">
 							<xs:annotation>
 								<xs:documentation>variable with time of each epoch</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopIndex" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with index of current epoch (starts with zero)</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopCount" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with total number of epochs</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileTimeSeries" type="filename">
@@ -14892,11 +15231,15 @@
 						<xs:element name="lowerBound" type="expression" minOccurs="0" default="dataMin">
 							<xs:annotation>
 								<xs:documentation>lower bound for bins , data values outside are ignored), variables: dataMin, dataMax</xs:documentation>
+								<xs:appinfo>var: dataMin</xs:appinfo>
+								<xs:appinfo>var: dataMax</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="upperBound" type="expression" minOccurs="0" default="dataMax">
 							<xs:annotation>
 								<xs:documentation>upper bound for bins , data values outside are ignored), variables: dataMin, dataMax</xs:documentation>
+								<xs:appinfo>var: dataMin</xs:appinfo>
+								<xs:appinfo>var: dataMax</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="relative" type="boolean" minOccurs="0" default="1">
@@ -14952,11 +15295,19 @@
 						<xs:element name="inputfileInstrument" type="filename" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>one file per satellite/station, variables: {index}, {loopTime}, {loopTimeStart}, {loopTimeEnd}</xs:documentation>
+								<xs:appinfo>var: index</xs:appinfo>
+								<xs:appinfo>var: loopTime</xs:appinfo>
+								<xs:appinfo>var: loopTimeStart</xs:appinfo>
+								<xs:appinfo>var: loopTimeEnd</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileInstrumentReference" type="filename" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>one file per satellite/station, same order as above, variables: {index}, {loopTime}, {loopTimeStart}, {loopTimeEnd}</xs:documentation>
+								<xs:appinfo>var: index</xs:appinfo>
+								<xs:appinfo>var: loopTime</xs:appinfo>
+								<xs:appinfo>var: loopTimeStart</xs:appinfo>
+								<xs:appinfo>var: loopTimeEnd</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="timeIntervals" type="timeSeriesType" minOccurs="0" maxOccurs="unbounded">
@@ -15373,31 +15724,44 @@
 						<xs:element name="constant" type="expression" minOccurs="0" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>define a constant by name=value</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="parameter" type="expression" minOccurs="0" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>define a parameter by name[=value]</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="leastSquares" type="expression" minOccurs="0" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>try to minimize the expression by adjustment of the parameters (variables: epoch..., data..., &lt;constant&gt;, &lt;parameter&gt;)</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
+								<xs:appinfo>var: _epochVars</xs:appinfo>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="removalCriteria" type="expression" minOccurs="0" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>row is removed if one criterion evaluates true (variables: epoch..., data..., &lt;constant&gt;, &lt;parameter&gt;)</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
+								<xs:appinfo>var: _epochVars</xs:appinfo>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outType" type="instrumentTypeType" minOccurs="0"/>
 						<xs:element name="outColumn" type="expression" minOccurs="0" default="[&quot;data0&quot;]" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>expression of output columns (variables: epoch..., data..., &lt;constant&gt;, &lt;parameter&gt;)</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
+								<xs:appinfo>var: _epochVars</xs:appinfo>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="statistics" minOccurs="0">
-							<xs:annotation/>
+							<xs:annotation>
+								<xs:appinfo>var: _passSpecialVars</xs:appinfo>
+							</xs:annotation>
 							<xs:complexType>
 								<xs:sequence>
 									<xs:element name="outputfileInstrument" type="filename">
@@ -15408,6 +15772,8 @@
 									<xs:element name="outColumn" type="expression" default="data0rms" maxOccurs="unbounded">
 										<xs:annotation>
 											<xs:documentation>expression to compute statistics columns (variables: data.. from outColumn, &lt;constant&gt;, &lt;parameter&gt;)</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
+											<xs:appinfo>var: _dataVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 								</xs:sequence>
@@ -15899,6 +16265,8 @@
 						<xs:element name="removalCriteria" type="expression" default="abs(data0-data0median) &gt; 3*1.4826*data0mad" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>epochs are removed if one criterion evaluates true (variables: epoch..., data..)</xs:documentation>
+								<xs:appinfo>var: _epochVars</xs:appinfo>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="margin" type="double" minOccurs="0" default="1e-5">
@@ -16337,6 +16705,10 @@
 						<xs:element name="outputfileNormalEquation" type="filename" default="normals/normals_{loopTime:%D}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variables: {index}, {loopTime}, {loopTimeStart}, {loopTimeEnd}</xs:documentation>
+								<xs:appinfo>var: index</xs:appinfo>
+								<xs:appinfo>var: loopTime</xs:appinfo>
+								<xs:appinfo>var: loopTimeStart</xs:appinfo>
+								<xs:appinfo>var: loopTimeEnd</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="observation" type="observationType"/>
@@ -16615,6 +16987,7 @@
 						<xs:element name="value" type="expression" default="data0">
 							<xs:annotation>
 								<xs:documentation>expression to compute the window function (variables: gridded data...)</xs:documentation>
+								<xs:appinfo>var: _gridVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="kernel" type="kernelType">
@@ -16656,30 +17029,40 @@
 						<xs:element name="constant" type="expression" minOccurs="0" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>define a constant by name=value</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="parameter" type="expression" minOccurs="0" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>define a parameter by name[=value]</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="leastSquares" type="expression" minOccurs="0" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>try to minimize the expression by adjustment of the parameters (variables: data..., &lt;constant&gt;, &lt;parameter&gt;)</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="removalCriteria" type="expression" minOccurs="0" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>row is removed if one criterion evaluates true (variables: data..., &lt;constant&gt;, &lt;parameter&gt;)</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outColumn" type="expression" minOccurs="0" default="[&quot;data0&quot;]" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>expression to compute output columns (variables: data..., &lt;constant&gt;, &lt;parameter&gt;)</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="statistics" minOccurs="0">
-							<xs:annotation/>
+							<xs:annotation>
+								<xs:appinfo>var: _passSpecialVars</xs:appinfo>
+							</xs:annotation>
 							<xs:complexType>
 								<xs:sequence>
 									<xs:element name="outputfile" type="filename">
@@ -16690,6 +17073,8 @@
 									<xs:element name="outColumn" type="expression" default="data0rms" maxOccurs="unbounded">
 										<xs:annotation>
 											<xs:documentation>expression to compute statistics columns (variables: data.. of outputColumns, &lt;constant&gt;, &lt;parameter&gt;)</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
+											<xs:appinfo>var: _dataVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 								</xs:sequence>
@@ -16931,21 +17316,25 @@
 						<xs:element name="outputfileObservationVector" type="filename" minOccurs="0" default="l_{arc:%03i}.dat">
 							<xs:annotation>
 								<xs:documentation>one file for each arc, variable &lt;variableArc&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outputfileDesignMatrix" type="filename" minOccurs="0" default="A_{arc:%03i}.dat">
 							<xs:annotation>
 								<xs:documentation>one file for each arc (without arc related parameters), variable &lt;variableArc&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outputfileDesignMatrixArc" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>one file for each arc (arc related parameters), variable &lt;variableArc&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableArc" type="string" minOccurs="0" default="arc">
 							<xs:annotation>
 								<xs:documentation>variable with arc number</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outputfileParameterNames" type="filename" minOccurs="0" default="parameterNames.txt">
@@ -17467,61 +17856,73 @@
 												<xs:element name="type" type="expression" default="0">
 													<xs:annotation>
 														<xs:documentation>0: plate, 1: sphere, 2: cylinder, variables: data...</xs:documentation>
+														<xs:appinfo>var: _dataVars</xs:appinfo>
 													</xs:annotation>
 												</xs:element>
 												<xs:element name="area" type="expression" default="data0">
 													<xs:annotation>
 														<xs:documentation>[m^2] variables: data...</xs:documentation>
+														<xs:appinfo>var: _dataVars</xs:appinfo>
 													</xs:annotation>
 												</xs:element>
 												<xs:element name="normalX" type="expression" default="data1">
 													<xs:annotation>
 														<xs:documentation>variables: data...</xs:documentation>
+														<xs:appinfo>var: _dataVars</xs:appinfo>
 													</xs:annotation>
 												</xs:element>
 												<xs:element name="normalY" type="expression" default="data2">
 													<xs:annotation>
 														<xs:documentation>variables: data...</xs:documentation>
+														<xs:appinfo>var: _dataVars</xs:appinfo>
 													</xs:annotation>
 												</xs:element>
 												<xs:element name="normalZ" type="expression" default="data3">
 													<xs:annotation>
 														<xs:documentation>variables: data...</xs:documentation>
+														<xs:appinfo>var: _dataVars</xs:appinfo>
 													</xs:annotation>
 												</xs:element>
 												<xs:element name="reflectionVisible" type="expression" default="data4">
 													<xs:annotation>
 														<xs:documentation>variables: data...</xs:documentation>
+														<xs:appinfo>var: _dataVars</xs:appinfo>
 													</xs:annotation>
 												</xs:element>
 												<xs:element name="diffusionVisible" type="expression" default="data5">
 													<xs:annotation>
 														<xs:documentation>variables: data...</xs:documentation>
+														<xs:appinfo>var: _dataVars</xs:appinfo>
 													</xs:annotation>
 												</xs:element>
 												<xs:element name="absorptionVisible" type="expression" default="data6">
 													<xs:annotation>
 														<xs:documentation>variables: data...</xs:documentation>
+														<xs:appinfo>var: _dataVars</xs:appinfo>
 													</xs:annotation>
 												</xs:element>
 												<xs:element name="reflectionInfrared" type="expression" default="data7">
 													<xs:annotation>
 														<xs:documentation>variables: data...</xs:documentation>
+														<xs:appinfo>var: _dataVars</xs:appinfo>
 													</xs:annotation>
 												</xs:element>
 												<xs:element name="diffusionInfrared" type="expression" default="data8">
 													<xs:annotation>
 														<xs:documentation>variables: data...</xs:documentation>
+														<xs:appinfo>var: _dataVars</xs:appinfo>
 													</xs:annotation>
 												</xs:element>
 												<xs:element name="absorptionInfrared" type="expression" default="data9">
 													<xs:annotation>
 														<xs:documentation>variables: data...</xs:documentation>
+														<xs:appinfo>var: _dataVars</xs:appinfo>
 													</xs:annotation>
 												</xs:element>
 												<xs:element name="specificHeatCapacity" type="expression" default="data10">
 													<xs:annotation>
 														<xs:documentation>0: no thermal radiation, -1: direct reemission [Ws/K/m^2] (variables: data...)</xs:documentation>
+														<xs:appinfo>var: _dataVars</xs:appinfo>
 													</xs:annotation>
 												</xs:element>
 											</xs:sequence>
@@ -17709,21 +18110,25 @@
 						<xs:element name="outputfilesPotentialCoefficients" type="filename" default="coeff_{loopTime:%y-%m}.gfc">
 							<xs:annotation>
 								<xs:documentation>for each epoch, variables: &lt;variableLoopTime&gt;, &lt;variableLoopIndex&gt;, &lt;variableLoopCount&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopTime" type="string" minOccurs="0" default="loopTime">
 							<xs:annotation>
 								<xs:documentation>variable with time of each epoch</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopIndex" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with index of current epoch (starts with zero)</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopCount" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>variable with total number of epochs</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileTimeSeries" type="filename">
@@ -17786,6 +18191,7 @@
 						<xs:element name="data" type="expression" minOccurs="0" maxOccurs="unbounded">
 							<xs:annotation>
 								<xs:documentation>expression (variable: epoch...)</xs:documentation>
+								<xs:appinfo>var: _epochVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -17955,6 +18361,9 @@
 						<xs:element name="observationCount" type="expression" default="observationCount">
 							<xs:annotation>
 								<xs:documentation>(variables: rows, columns (rhs), observationCount)</xs:documentation>
+								<xs:appinfo>var: rows</xs:appinfo>
+								<xs:appinfo>var: columns</xs:appinfo>
+								<xs:appinfo>var: observationCount</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 					</xs:sequence>
@@ -19124,141 +19533,172 @@
 						<xs:element name="outputfileSolution" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>estimated parameter vector (static part only), variable: &lt;variableNameIterations&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outputfileSigmax" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>standard deviations of the parameters (sqrt of the diagonal of the inverse normal equation), variable: &lt;variableNameIterations&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outputfileParameterName" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>estimated signal parameters (index is appended), variable: &lt;variableNameIterations&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="estimateArcSigmas" minOccurs="0">
-							<xs:annotation/>
+							<xs:annotation>
+								<xs:appinfo>var: _passSpecialVars</xs:appinfo>
+							</xs:annotation>
 							<xs:complexType>
 								<xs:sequence>
 									<xs:element name="outputfileSigmasPerArcSst1" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>accuracies of each arc (SST1), variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileSigmasPerArcSst2" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>accuracies of each arc (SST2), variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileSigmasPerArcAcc" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>accuracies of each arc (ACC),  variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileSigmasPerArcPod1" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>accuracies of each arc (POD1), variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileSigmasPerArcPod2" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>accuracies of each arc (POD2), variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 								</xs:sequence>
 							</xs:complexType>
 						</xs:element>
 						<xs:element name="estimateEpochSigmas" minOccurs="0">
-							<xs:annotation/>
+							<xs:annotation>
+								<xs:appinfo>var: _passSpecialVars</xs:appinfo>
+							</xs:annotation>
 							<xs:complexType>
 								<xs:sequence>
 									<xs:element name="outputfileSigmasPerEpochSst1" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>accuracies of each epoch (SST1), variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileSigmasPerEpochSst2" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>accuracies of each epoch (SST2), variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileSigmasPerEpochAcc" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>accuracies of each epoch (ACC), variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileSigmasPerEpochPod1" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>accuracies of each epoch (POD1), variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileSigmasPerEpochPod2" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>accuracies of each epoch (POD2), variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 								</xs:sequence>
 							</xs:complexType>
 						</xs:element>
 						<xs:element name="estimateCovarianceFunctions" minOccurs="0">
-							<xs:annotation/>
+							<xs:annotation>
+								<xs:appinfo>var: _passSpecialVars</xs:appinfo>
+							</xs:annotation>
 							<xs:complexType>
 								<xs:sequence>
 									<xs:element name="outputfileCovarianceFunctionSst1" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>covariance function, variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileCovarianceFunctionSst2" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>covariance function, variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileCovarianceFunctionAcc" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>covariance function, variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileCovarianceFunctionPod1" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>covariance functions for along, cross, radial direction, variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileCovarianceFunctionPod2" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>covariance functions for along, cross, radial direction, variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 								</xs:sequence>
 							</xs:complexType>
 						</xs:element>
 						<xs:element name="computeResiduals" minOccurs="0">
-							<xs:annotation/>
+							<xs:annotation>
+								<xs:appinfo>var: _passSpecialVars</xs:appinfo>
+							</xs:annotation>
 							<xs:complexType>
 								<xs:sequence>
 									<xs:element name="outputfileSst1Residuals" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileSst2Residuals" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileAccResiduals" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfilePod1Residuals" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfilePod2Residuals" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 								</xs:sequence>
@@ -19603,6 +20043,7 @@
 						<xs:element name="variableNameIterations" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>All output fileNames in preprocessing iteration are expanded with this variable prior to writing to disk</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="defaultBlockSize" type="uint" minOccurs="0" default="2048">
@@ -19916,113 +20357,139 @@
 						<xs:element name="outputfileSolution" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>estimated parameter vector (static part only), variable: &lt;variableNameIterations&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outputfileSigmax" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>standard deviations of the parameters (sqrt of the diagonal of the inverse normal equation), variable: &lt;variableNameIterations&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outputfileParameterName" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>estimated signal parameters (index is appended), variable: &lt;variableNameIterations&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="estimateArcSigmas" minOccurs="0">
-							<xs:annotation/>
+							<xs:annotation>
+								<xs:appinfo>var: _passSpecialVars</xs:appinfo>
+							</xs:annotation>
 							<xs:complexType>
 								<xs:sequence>
 									<xs:element name="outputfileSigmasPerArcSst" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>accuracies of each arc (SST), variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileSigmasPerArcPod1" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>accuracies of each arc (POD1), variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileSigmasPerArcPod2" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>accuracies of each arc (POD2), variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 								</xs:sequence>
 							</xs:complexType>
 						</xs:element>
 						<xs:element name="estimateEpochSigmas" minOccurs="0">
-							<xs:annotation/>
+							<xs:annotation>
+								<xs:appinfo>var: _passSpecialVars</xs:appinfo>
+							</xs:annotation>
 							<xs:complexType>
 								<xs:sequence>
 									<xs:element name="outputfileSigmasPerEpochSst" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>accuracies of each epoch (SST), variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileSigmasPerEpochPod1" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>accuracies of each epoch (POD1), variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileSigmasPerEpochPod2" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>accuracies of each epoch (POD2), variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 								</xs:sequence>
 							</xs:complexType>
 						</xs:element>
 						<xs:element name="estimateCovarianceFunctions" minOccurs="0">
-							<xs:annotation/>
+							<xs:annotation>
+								<xs:appinfo>var: _passSpecialVars</xs:appinfo>
+							</xs:annotation>
 							<xs:complexType>
 								<xs:sequence>
 									<xs:element name="outputfileCovarianceFunctionSst" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>covariance function, variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileCovarianceFunctionPod1" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>covariance functions for along, cross, radial direction, variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfileCovarianceFunctionPod2" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>covariance functions for along, cross, radial direction, variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 								</xs:sequence>
 							</xs:complexType>
 						</xs:element>
 						<xs:element name="estimateSstArcCovarianceSigmas" minOccurs="0">
-							<xs:annotation/>
+							<xs:annotation>
+								<xs:appinfo>var: _passSpecialVars</xs:appinfo>
+							</xs:annotation>
 							<xs:complexType>
 								<xs:sequence>
 									<xs:element name="outputfileSigmasCovarianceMatrixArc" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>one variance factor per matrix, variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 								</xs:sequence>
 							</xs:complexType>
 						</xs:element>
 						<xs:element name="computeResiduals" minOccurs="0">
-							<xs:annotation/>
+							<xs:annotation>
+								<xs:appinfo>var: _passSpecialVars</xs:appinfo>
+							</xs:annotation>
 							<xs:complexType>
 								<xs:sequence>
 									<xs:element name="outputfileSstResiduals" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfilePod1Residuals" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="outputfilePod2Residuals" type="filename" minOccurs="0">
 										<xs:annotation>
 											<xs:documentation>variable: &lt;variableNameIterations&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 								</xs:sequence>
@@ -20373,6 +20840,7 @@
 						<xs:element name="variableNameIterations" type="string" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>All output fileNames in preprocessing iteration are expanded with this variable prior to writing to disk</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="defaultBlockSize" type="uint" minOccurs="0" default="2048">
@@ -21827,11 +22295,13 @@
 						<xs:element name="outputfileNormalPoints" type="filename" default="output/normalsPoints_{station}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outputfileMeteorological" type="filename" default="output/meteorological_{station}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileSlrData" type="filename">
@@ -21854,11 +22324,13 @@
 						<xs:element name="outputfileNormalPoints" type="filename" default="output/normalsPoints_{station}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outputfileMeteorological" type="filename" default="output/meteorological_{station}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileSlrData" type="filename">
@@ -22237,6 +22709,7 @@
 						<xs:element name="value" type="expression" default="data0">
 							<xs:annotation>
 								<xs:documentation>expression (e.g. data column)</xs:documentation>
+								<xs:appinfo>var: _dataVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="timeSeries" type="timeSeriesType" minOccurs="0" maxOccurs="unbounded">
@@ -22365,11 +22838,13 @@
 									<xs:element name="variablePrn" type="string" minOccurs="0" default="prn">
 										<xs:annotation>
 											<xs:documentation>loop variable for PRNs from transmitter list</xs:documentation>
+											<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="inputfileTransmitterInfo" type="filename" default="{groopsDataDir}/gnss/transmitter/transmitterInfo/igs/igs20/transmitterInfo_igs20.{prn}.xml">
 										<xs:annotation>
 											<xs:documentation>platform file, loop variable &lt;variablePrn&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="inputfileAntennaDefinition" type="filename" default="{groopsDataDir}/gnss/transmitter/antennaDefinition/igs/igs20/antennaDefinition_igs20.dat">
@@ -22391,11 +22866,13 @@
 									<xs:element name="variableStationName" type="string" minOccurs="0" default="station">
 										<xs:annotation>
 											<xs:documentation>loop variable for station names from station list</xs:documentation>
+											<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="inputfileStationInfo" type="filename" default="{groopsDataDir}/gnss/receiverStation/stationInfo/igs/stationInfo.{station}.xml">
 										<xs:annotation>
 											<xs:documentation>platform file, loop variable &lt;variableStationName&gt;</xs:documentation>
+											<xs:appinfo>var: _specialVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="inputfileAntennaDefinition" type="filename" default="{groopsDataDir}/gnss/receiverStation/antennaDefinition/igs/igs20/antennaDefinition_igs20.dat">
@@ -23981,6 +24458,7 @@
 									<xs:element name="value" type="expression" minOccurs="0" default="data0">
 										<xs:annotation>
 											<xs:documentation>expression (variables: gridded data...)</xs:documentation>
+											<xs:appinfo>var: _gridVars</xs:appinfo>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="dataType">
@@ -24527,11 +25005,13 @@
 						<xs:element name="outputfileNormalPoints" type="filename" default="output/normalsPoints_{station}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outputfileMeteorological" type="filename" default="output/meteorological_{station}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileSlrData" type="filename">
@@ -24554,11 +25034,13 @@
 						<xs:element name="outputfileNormalPoints" type="filename" default="output/normalsPoints_{station}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outputfileMeteorological" type="filename" default="output/meteorological_{station}.dat">
 							<xs:annotation>
 								<xs:documentation>loop variable: {station}</xs:documentation>
+								<xs:appinfo>var: station</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileSlrData" type="filename">
@@ -25240,6 +25722,7 @@
 						<xs:element name="outputfileInstrument" type="filename">
 							<xs:annotation>
 								<xs:documentation>time series of discontinuities (MISCVALUE), loop variable &lt;variableLoopStation&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileDiscontinuities" type="filename">
@@ -25250,6 +25733,7 @@
 						<xs:element name="variableLoopStation" type="string" minOccurs="0" default="station">
 							<xs:annotation>
 								<xs:documentation>variable name for station loop</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="stationName" type="string" minOccurs="0" maxOccurs="unbounded">
@@ -25272,11 +25756,13 @@
 						<xs:element name="outputfileInstrument" type="filename" default="stationPosition.{station}.dat">
 							<xs:annotation>
 								<xs:documentation>time series of positions (VECTOR3D) for each station, loop variable &lt;variableLoopStation&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopStation" type="string" minOccurs="0" default="station">
 							<xs:annotation>
 								<xs:documentation>variable name for station loop</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileSinexSolution" type="filename" default="ITRF2020-IGS-TRF.SSC">
@@ -25333,11 +25819,13 @@
 						<xs:element name="outputfileStationInfo" type="filename">
 							<xs:annotation>
 								<xs:documentation>platform files, loop variable: &lt;variableLoopStation&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopStation" type="string" minOccurs="0" default="station">
 							<xs:annotation>
 								<xs:documentation>variable name for station loop</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileSinex" type="filename">
@@ -25412,11 +25900,13 @@
 						<xs:element name="outputfileRangeBias" type="filename" default="rangeBias.{station}.{satellite}.txt">
 							<xs:annotation>
 								<xs:documentation>MISCVALUE, loop variable: &lt;variableLoopStation&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopStation" type="string" minOccurs="0" default="station">
 							<xs:annotation>
 								<xs:documentation>variable name for station loop</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileSatelliteInfo" type="filename" default="{groopsDataDir}/slr/satellites/satelliteInfo/satelliteInfo.{satellite}.xml">
@@ -25448,26 +25938,31 @@
 						<xs:element name="outputfileRangeBiasStation" type="filename" minOccurs="0" default="rangeBias.{station}.txt">
 							<xs:annotation>
 								<xs:documentation>MISCVALUE [m], loop variable: &lt;variableLoopStation&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outputfileRangeBiasStationSatellite" type="filename" minOccurs="0" default="rangeBias.{station}.{satellite}.txt">
 							<xs:annotation>
 								<xs:documentation>MISCVALUE [m], loop variables: &lt;variableLoopStation&gt;, &lt;variableLoopSatellite&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="outputfileTimeBias" type="filename" minOccurs="0" default="timeBias.{station}.txt">
 							<xs:annotation>
 								<xs:documentation>MISCVALUES(bias [s], drift [s/d]), loop variable: &lt;variableLoopStation&gt;</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopStation" type="string" minOccurs="0" default="station">
 							<xs:annotation>
 								<xs:documentation>variable name for station loop</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopSatellite" type="string" minOccurs="0" default="satellite">
 							<xs:annotation>
 								<xs:documentation>variable name for satellite loop</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileSinex" type="filename" default="ILRS_Data_Handling_File.snx">
@@ -25762,7 +26257,9 @@
 					<xs:sequence>
 						<xs:element name="outputfileVmfCoefficients" type="filename" minOccurs="0"/>
 						<xs:element name="inputfileStationInfo" type="filename" default="{groopsDataDir}/gnss/receiverStation/stationInfo/igs/stationInfo.{station}.xml">
-							<xs:annotation/>
+							<xs:annotation>
+								<xs:appinfo>var: station</xs:appinfo>
+							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileStation" type="filename"/>
 						<xs:element name="inputfileVmf" type="filename"/>
@@ -25789,11 +26286,13 @@
 						<xs:element name="inputfileAttitude" type="filename" default="attitude.{prn}.dat">
 							<xs:annotation>
 								<xs:documentation>instrument file containing attitude</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variablePrn" type="string" minOccurs="0" default="prn">
 							<xs:annotation>
 								<xs:documentation>loop variable for PRNs from transmitter list</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="timeSeries" type="timeSeriesType" minOccurs="0" maxOccurs="unbounded">
@@ -26156,6 +26655,7 @@
 						<xs:element name="outputfileInstrument" type="filename">
 							<xs:annotation>
 								<xs:documentation>loop variable is replaced with station name (e.g. wtzz)</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="inputfileSinex" type="filename">
@@ -26166,11 +26666,13 @@
 						<xs:element name="inputfileDiscontinuities" type="filename" minOccurs="0">
 							<xs:annotation>
 								<xs:documentation>discontinuities file per station; loop variable is replaced with station name (e.g. wtzz)</xs:documentation>
+								<xs:appinfo>var: _specialVars</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="variableLoopStation" type="string" minOccurs="0" default="station">
 							<xs:annotation>
 								<xs:documentation>variable name for station loop</xs:documentation>
+								<xs:appinfo>var: _defineSpecialVar</xs:appinfo>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="stationName" type="string" minOccurs="0" maxOccurs="unbounded">
@@ -26248,6 +26750,7 @@
 					</xs:annotation>
 					<xs:complexType>
 						<xs:sequence>
+							<xs:element name="inputfileVariables" type="inputfileVariables" minOccurs="0" maxOccurs="unbounded"/>
 							<xs:element name="int" type="int" minOccurs="0" maxOccurs="unbounded"/>
 							<xs:element name="uint" type="uint" minOccurs="0" maxOccurs="unbounded"/>
 							<xs:element name="double" type="double" minOccurs="0" maxOccurs="unbounded"/>

@@ -49,7 +49,7 @@ public:
   bool canComment()      const override {return false;}
 
   /** @brief creates visual element (if visible). */
-  TreeItem *createItem(TreeItem *parent, TreeItem *after) override;
+  TreeItem *createItem(TreeItem *parent, TreeItem *after, bool isEditable=true) override;
 
   /** @brief creates a push button. */
   QWidget *createEditor() override;

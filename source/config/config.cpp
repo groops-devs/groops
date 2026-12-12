@@ -517,6 +517,7 @@ void Config::writeSchema(const std::string &fileName)
     config.stack.top().type = Config::COMPLEXTYPE;
 
     // all types are string types as they can contain expressions
+    config.xssimpleType("inputfileVariables", "xs:string");
     config.xssimpleType("int",                "xs:string");
     config.xssimpleType("uint",               "xs:string");
     config.xssimpleType("double",             "xs:string");
@@ -646,8 +647,8 @@ void Config::xselement(const std::string &name, const std::string &type, Config:
     {
       XmlNodePtr xmlAnnotation = createXmlNode(xmlNode, "xs:annotation");
       if(!annotation.empty()) writeXml(xmlAnnotation, "xs:documentation", annotation);
-      // for(auto &name : variables)
-      //   writeXml(xmlAnnotation, "xs:appinfo", "var: "+name);
+      for(auto &name : variables)
+        writeXml(xmlAnnotation, "xs:appinfo", "var: "+name);
     }
   }
   catch(std::exception &e)
@@ -669,8 +670,8 @@ void Config::xscomplexElement(const std::string &name, Config::ComplexType type,
     {
       XmlNodePtr xmlAnnotation = createXmlNode(xmlNode, "xs:annotation");
       if(!annotation.empty()) writeXml(xmlAnnotation, "xs:documentation", annotation);
-      // for(auto &name : variables)
-      //   writeXml(xmlAnnotation, "xs:appinfo", "var: "+name);
+      for(auto &name : variables)
+        writeXml(xmlAnnotation, "xs:appinfo", "var: "+name);
     }
 
     if(stack.top().type != Config::COMPLEXTYPE) // is not root level?

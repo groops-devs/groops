@@ -28,32 +28,32 @@ typedef std::shared_ptr<XsdComplex> XsdComplexPtr;
 
 class XsdElement
 {
-public:
-  XsdElement() : optional(true), unbounded(false), complex(nullptr) {}
+  XsdComplexPtr complexOwner;
+  friend class Schema;
 
+public:
   QStringList   names; // with possible renames
-  QString       type;
-  QString       annotation;
-  QString       defaultValue;
-  QStringList   tags;
-  bool          optional;
-  bool          unbounded;
-  XsdComplexPtr complex;
+  QString       type, annotation, defaultValue;
+  QString       version, gitHash;
+  QStringList   tags, variables;
+  bool          optional  = true;;
+  bool          unbounded = true;;
+  std::weak_ptr<XsdComplex> complex;
 };
 
 /***** CLASS ***********************************/
 
 class XsdComplex
 {
-public:
-  XsdComplex() : isReady(false) {}
+  bool isReady = false; // internal: complex pointer is set for all children?
+  friend class Schema;
 
+public:
   QString                    type;    // "choice" or "sequence"
   std::vector<XsdElementPtr> elements;
-  bool                       isReady; // internal: complex pointer is set for all children?
 
   /** @brief Return type for @p name from schema considering renames, or nullptr if not found. */
-  XsdElementPtr getXsdElement(QString name) const;
+  XsdElementPtr findXsdElement(QString name) const;
 };
 
 /***** CLASS ***********************************/
@@ -61,17 +61,22 @@ public:
 /** @brief XSD (XML schema) tree. */
 class Schema
 {
-  XsdElementPtr readElement(XmlNodePtr xmlNode, const std::map<QString, QString> &renames, bool isComplexType);
+  std::vector<XsdElementPtr> complexTypes;
+  XsdElementPtr              programType;
+
+  XsdElementPtr readElement(XmlNodePtr xmlNode, const std::map<QString, QString> &renames);
   XsdComplexPtr readComplex(XmlNodePtr xmlNode, const std::map<QString, QString> &renames);
-  void          setComplexPointer(XsdElementPtr element);
 
 public:
-  std::vector<XsdElementPtr> complexType;
-  XsdElementPtr rootElement;
+  XsdElementPtr root, loop, condition;
+  QList<XsdElementPtr> programList;
+
+  XsdElementPtr xsdElement(const QString &type)   const;
+  const std::vector<XsdElementPtr> &xsdElements() const {return complexTypes;}
 
   /** @brief reads a GROOPS XML schema.
   * @return is a valid GROOPS XML schema. */
-  bool readFile(QString fileName);
+  bool readFile(const QString &fileName, QString &errorMessage);
 };
 
 /***********************************************/

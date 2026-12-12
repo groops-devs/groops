@@ -25,22 +25,26 @@ class TreeElementAdd;
 
 class TreeElementComplex : public TreeElement
 {
+  Q_OBJECT
+
   friend class TreeElementGlobal;
 
   QVector<QVector<TreeElement*>> children_;              // list of children for each choice
   QVector<XsdElementPtr>         xsdElementList;         // xsd for each choice
   QVector<QJsonObject>           overrideDefaultObjects; // defaultValue for each choice
-  bool                           recieveAutoComments;
+  bool                           receiveAutoComments;
 
 protected:
   QJsonObject defaultObject;
 
 public:
   TreeElementComplex(Tree *tree, TreeElementComplex *parentElement, XsdElementPtr xsdElement, const QString &defaultOverride,
-                     XmlNodePtr xmlNode, bool recieveAutoComments=false);
+                     XmlNodePtr xmlNode, bool receiveAutoComments=false);
  ~TreeElementComplex();
 
 protected:
+  virtual bool isActiveLoop() const {return !disabled() && label().isEmpty() && (type() == "loopType");}
+
   /** @brief add XML-nodes of the children to @a xmlNode. */
   void createXmlChildren(XmlNodePtr xmlNode, bool createRootEvenIfEmpty=false) const;
 
@@ -50,7 +54,7 @@ protected:
   int addChoice(const QString &value, XsdElementPtr xsdComplex, const QJsonObject &overrideDefaultObject);
 
   /** @brief create elements for a choice with @a index. */
-  void createChildrenElements(int index, XmlNodePtr xmlNode);
+  void createChildrenElements(int index, XmlNodePtr xmlNode, const QStringList &parentFileNames=QStringList());
 
   /** @brief changes the current index.
   * calls TreeElement::selectIndex
@@ -69,25 +73,17 @@ public:
   // Inform about changes in variables
   // ---------------------------------
 private:
-  bool                   initializedVariables;
-  VariableListPtr        varList;
-  QMap<QString, QString> labelTypes;
+  QSet<QString> specialVariables;
 
 public:
-  /** @brief must be called if a variable is changed within this scope. */
-  virtual void updateParserResultsInScope();
-
-  /** @brief must be called if a variable is added/removed/renamed within this scope.
-   * recursively called for all children. */
-  virtual void updateLinksInScope();
-
-  /** @brief inform this element about changed variables.
-  * recursively called for all children. Returns the input @a varList. */
-  VariableListPtr updateParserResults(VariableListPtr varList, Bool /*addVariableInReturn*/) override;
-
-  /** @brief inform this element about changed variables.
+  /** @brief must be called if a variable is changed/added/removed/renamed within this scope.
   * recursively called for all children. */
-  void updateLinks(QMap<QString, QString> &labelTypes) override;
+  virtual void updateVariablesInScope();
+
+  /** @brief inform this element about changed variables.
+  * new variables/links are added.
+  * recursively called for all children. */
+  QSet<QString> updateVariables(Variables &variables, const QSet<QString> &specialVariables) override;
 
   /** @brief must be called if a variable is renamed.
    * recursively called for all children.
@@ -174,13 +170,15 @@ public:
   // TreeItem: visual element (one line in the tree widget)
   // ------------------------------------------------------
 private:
-  void createChildrenItems();
+  void createChildrenItems(TreeItem *item, bool isEditable);
   void removeChildrenItems();
+
+  friend class TreeElementInputfileVariables;
 
 public:
   /** @brief create visual element.
   * Recursively for all children. */
-  TreeItem *createItem(TreeItem *parent, TreeItem *after) override;
+  TreeItem *createItem(TreeItem *parent, TreeItem *after, bool isEditable) override;
 
   /** @brief remove visual element.
   * Recursively for all children. */

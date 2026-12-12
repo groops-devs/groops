@@ -12,10 +12,14 @@
 /***********************************************/
 
 #include "ui_mainWindow.h"
-#include <QtDebug>
-#include <QDesktopServices>
-#include <QtWidgets>
-#include <QFontDialog>
+#include <QComboBox>
+#include <QFileInfo>
+#include <QHBoxLayout>
+#include <QLineEdit>
+#include <QMessageBox>
+#include <QScreen>
+#include <QShortcut>
+#include <QSplitter>
 #include <QUndoGroup>
 #include <QUndoView>
 #include "base/importGroops.h"
@@ -24,21 +28,17 @@
 #include "programDialog/programDialog.h"
 #include "settingsDialog/settingsCommandDialog.h"
 #include "settingsDialog/settingsPathDialog.h"
-#include "mainWindow/schemaSelector.h"
 #include "mainWindow/sideBar.h"
 #include "mainWindow/tabs.h"
 #include "mainWindow.h"
 
 /***********************************************/
 
-MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWindow)
+MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(std::make_unique<Ui::MainWindow>())
 {
   try
   {
     ui->setupUi(this);
-    ui->statusBar->setHidden(true);
-    tabEnvironment = nullptr;
-    undoView  = nullptr;
     undoGroup = new QUndoGroup(this);
 
     // Undo/Redo actions
@@ -57,22 +57,20 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     ui->mainToolBar->addAction(editRedoAction);
     ui->menuEdit->insertSeparator(ui->editCutAction);
 
-    schemaSelector = new SchemaSelector(ui->mainToolBar);
-    schemaSelector->setAction(ui->mainToolBar->addWidget(schemaSelector));
-
     // signal slot connections
     // -----------------------
-    connect(ui->fileNewAction,         SIGNAL(triggered(bool)), this, SLOT(fileNew()));
-    connect(ui->fileOpenAction,        SIGNAL(triggered(bool)), this, SLOT(fileOpen()));
-    connect(ui->fileReOpenAction,      SIGNAL(triggered(bool)), this, SLOT(fileReOpen()));
-    connect(ui->fileCloseAction,       SIGNAL(triggered(bool)), this, SLOT(fileClose()));
-    connect(ui->fileCloseOtherAction,  SIGNAL(triggered(bool)), this, SLOT(fileCloseOther()));
-    connect(ui->fileExitAction,        SIGNAL(triggered(bool)), this, SLOT(fileExit()));
-    connect(ui->editFindReplaceAction, SIGNAL(triggered(bool)), this, SLOT(editFindReplace()));
-    connect(ui->settingsCommandAction, SIGNAL(triggered(bool)), this, SLOT(settingsCommand()));
-    connect(ui->settingsPathAction,    SIGNAL(triggered(bool)), this, SLOT(settingsPath()));
-    connect(ui->settingsFontAction,    SIGNAL(triggered(bool)), this, SLOT(settingsFont()));
-    connect(ui->helpAboutAction,       SIGNAL(triggered(bool)), this, SLOT(helpAbout()));
+    connect(ui->fileNewAction,         &QAction::triggered, this, &MainWindow::fileNew);
+    connect(ui->fileOpenAction,        &QAction::triggered, this, [this]() {fileOpen();});
+    connect(ui->fileReOpenAction,      &QAction::triggered, this, &MainWindow::fileReOpen);
+    connect(ui->fileCloseAction,       &QAction::triggered, this, &MainWindow::fileClose);
+    connect(ui->fileCloseOtherAction,  &QAction::triggered, this, &MainWindow::fileCloseOther);
+    connect(ui->fileExitAction,        &QAction::triggered, this, &MainWindow::fileExit);
+    connect(ui->editFindReplaceAction, &QAction::triggered, this, &MainWindow::editFindReplace);
+    connect(ui->settingsCommandAction, &QAction::triggered, this, &MainWindow::settingsCommand);
+    connect(ui->settingsPathAction,    &QAction::triggered, this, &MainWindow::settingsPath);
+    connect(ui->helpAboutAction,       &QAction::triggered, this, &MainWindow::helpAbout);
+    connect(ui->seetingsEnabledVariableCompleterAction, &QAction::triggered, this, [this](bool state){settings.setValue("misc/enabledVariableCompleter", state);});
+    ui->seetingsEnabledVariableCompleterAction->setChecked(settings.value("misc/enabledVariableCompleter", true).toBool());
 
     // additional keyboard shortcuts
     // -----------------------------
@@ -81,32 +79,21 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
 
     // restore window
     // --------------
-    setMinimumSize(QGuiApplication::primaryScreen()->size()/3);
     if(settings.contains("mainWindow/geometry"))
       restoreGeometry(settings.value("mainWindow/geometry").toByteArray());
-    else
+    else if(screen())
     {
-      resize(minimumSizeHint());
-      move(QStyle::alignedRect(Qt::LeftToRight, Qt::AlignCenter, size(), QGuiApplication::primaryScreen()->geometry()).topLeft());
+      const QRect available = screen()->availableGeometry();
+      resize(available.size()*2/3);
+      move(available.center()-rect().center());
     }
-    restoreState(settings.value("mainWindow/state").toByteArray());
-/*    QApplication::setFont(settings.value("misc/font", QApplication::font()).toString());*/
-// qWarning()<<settings.value("misc/font", QApplication::font()).toString();
 
     // fill 'Open Recent' menu
     // ------------------------------------
-    QStringList recentFileList = settings.value("recentFiles").toStringList();
     menuFileLastOpened = new QMenu(this);
-    ui->fileOpenRecentAction->setEnabled(recentFileList.size()>0);
-    connect(menuFileLastOpened,   SIGNAL(triggered(QAction*)), this, SLOT(fileLastOpened(QAction *)));
-    for(int i=0; i<recentFileList.size(); i++)
-      menuFileLastOpened->addAction(recentFileList[i])->setData(recentFileList[i]);
+    connect(menuFileLastOpened, &QMenu::triggered, this, &MainWindow::fileLastOpened);
     ui->fileOpenRecentAction->setMenu(menuFileLastOpened);
-
-    // ShowDescriptions status
-    // -----------------------
-    ui->helpShowDescriptionsAction->setCheckable(true);
-    ui->helpShowResultsAction->setCheckable(true);
+    updateRecentFilesMenu(settings.value("recentFiles").toStringList());
 
     // ActionList
     // ----------
@@ -137,6 +124,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     actionList.editAddCommentAction        = ui->editAddCommentAction;
     actionList.editCollapseAllAction       = ui->editCollapseAllAction;
     actionList.editOpenExternallyAction    = ui->editOpenExternallyAction;
+    actionList.editShowInManagerAction     = ui->editShowInManagerAction;
     actionList.settingsPathAction          = ui->settingsPathAction;
     actionList.helpShowDescriptionsAction  = ui->helpShowDescriptionsAction;
     actionList.helpShowResultsAction       = ui->helpShowResultsAction;
@@ -144,9 +132,8 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
 
     // TabEnvironment
     // --------------
-    show();
-    tabEnvironment = new TabEnvironment(this, &actionList, undoGroup);
-    connect(tabEnvironment, SIGNAL(fileChanged(const QString&, const QString&, bool)), this, SLOT(fileChanged(const QString&, const QString&, bool)));
+    tabEnvironment = new TabEnvironment(this, actionList, undoGroup);
+    connect(tabEnvironment, &TabEnvironment::fileChanged, this, &MainWindow::fileChanged);
 
     // Side bar and side bar widgets
     // -----------------------------
@@ -159,6 +146,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
 
     // Program List widget
     programListWidget = new ProgramListWidget();
+    connect(programListWidget, &ProgramListWidget::addProgram, this, [this](const QString &name) {if(getCurrentTree()) getCurrentTree()->addProgram(name);});
 
     // Add widgets to side bar
     sideBar = new SideBar(this);
@@ -176,21 +164,16 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     splitter->setChildrenCollapsible(false);
     splitter->setStretchFactor(0, 0);
     splitter->setStretchFactor(1, 1);
-    splitter->setSizes({sideBar->lastWidth()});
-    connect(splitter, SIGNAL(splitterMoved(int, int)), sideBar, SLOT(widthChanged(int, int)));
+    splitter->setSizes({sideBar->lastWidth(), std::max(1, width()-sideBar->lastWidth())});
+    connect(splitter, &QSplitter::splitterMoved, sideBar, &SideBar::widthChanged);
 
-    // Set layout (side bar | splitter)
-    QHBoxLayout *layout = new QHBoxLayout;
+    // Set layout (side bar | splitter) as central widget
+    QHBoxLayout *layout = new QHBoxLayout(ui->centralWidget);
     layout->addWidget(sideBar);
     layout->addWidget(splitter);
     layout->setAlignment(sideBar, Qt::AlignTop);
     layout->setContentsMargins(0,0,0,0);
     layout->setSpacing(0);
-
-    // Set layout as central widget
-    QWidget *window = new QWidget;
-    window->setLayout(layout);
-    setCentralWidget(window);
     tabEnvironment->setFocus();
 
     // Find/Replace Dock
@@ -199,6 +182,14 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     findReplaceDock->setAllowedAreas(Qt::TopDockWidgetArea | Qt::BottomDockWidgetArea);
     addDockWidget(Qt::BottomDockWidgetArea, findReplaceDock);
     findReplaceDock->hide();
+    findReplaceDock->addAction(ui->editFindNextAction);     // shortcuts also active in the floating dock
+    findReplaceDock->addAction(ui->editFindPreviousAction);
+    connect(ui->editFindNextAction,     &QAction::triggered, this, [this]() {if(!findReplaceDock->getFindText().isEmpty()) findReplaceDock->clickedNext();});
+    connect(ui->editFindPreviousAction, &QAction::triggered, this, [this]() {if(!findReplaceDock->getFindText().isEmpty()) findReplaceDock->clickedPrevious();});
+    new QShortcut(QKeySequence::Cancel, findReplaceDock, this, [this]() {findReplaceDock->hide(); if(getCurrentTree()) getCurrentTree()->setFocus();}, Qt::WidgetWithChildrenShortcut);
+
+    // restore position of tool bar and dock (all of them must exist)
+    restoreState(settings.value("mainWindow/state").toByteArray());
   }
   catch(std::exception &e)
   {
@@ -208,11 +199,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
 
 /***********************************************/
 
-MainWindow::~MainWindow()
-{
-  delete ui;
-  delete undoView;
-}
+MainWindow::~MainWindow() = default;
 
 /***********************************************/
 
@@ -226,31 +213,41 @@ Tree *MainWindow::getCurrentTree() const
 bool MainWindow::fileNew()                            {return tabEnvironment->fileNew();}
 bool MainWindow::fileOpen(const QString &fileName)    {return tabEnvironment->fileOpen(fileName);}
 bool MainWindow::fileReOpen()                         {return tabEnvironment->fileReOpen();}
-void MainWindow::fileLastOpened(QAction *whichAction) {tabEnvironment->fileOpen(whichAction->data().toString());}
 bool MainWindow::fileClose()                          {return tabEnvironment->fileClose();}
 void MainWindow::fileCloseOther()                     {tabEnvironment->fileCloseOther();}
 void MainWindow::fileExit()                           {close();}
 
 /***********************************************/
 
+void MainWindow::fileLastOpened(QAction *whichAction)
+{
+  const QString fileName = whichAction->data().toString();
+  if(!QFileInfo::exists(fileName))
+  {
+    QMessageBox::warning(this, tr("Open Recent - GROOPS"), tr("File '%1' does not exist anymore.").arg(fileName));
+    QStringList fileNames = settings.value("recentFiles").toStringList();
+    fileNames.removeAll(fileName);
+    settings.setValue("recentFiles", fileNames);
+    updateRecentFilesMenu(fileNames);
+    return;
+  }
+  tabEnvironment->fileOpen(fileName);
+}
+
+/***********************************************/
+
 void MainWindow::editFindReplace()
 {
-  QString oldFindText = findReplaceDock->getFindText();
-
   auto widget = QApplication::focusWidget();
-  QLineEdit *lineEdit = dynamic_cast<QLineEdit*>(widget);
-  if(!lineEdit && dynamic_cast<QComboBox*>(widget))
-    lineEdit = dynamic_cast<QComboBox*>(widget)->lineEdit();
+  QLineEdit *lineEdit = qobject_cast<QLineEdit*>(widget);
+  if(!lineEdit && qobject_cast<QComboBox*>(widget))
+    lineEdit = qobject_cast<QComboBox*>(widget)->lineEdit();
   if(lineEdit && !lineEdit->selectedText().isEmpty())
     findReplaceDock->setFindText(lineEdit->selectedText());
 
-  if(!findReplaceDock->isVisible())
-    findReplaceDock->setVisible(true);
-  else if(findReplaceDock->getFindText() == oldFindText)
-    findReplaceDock->setVisible(false);
-
-  if(findReplaceDock->isVisible())
-    findReplaceDock->setFocusOnFind();
+  findReplaceDock->show();
+  findReplaceDock->raise();
+  findReplaceDock->setFocusOnFind();
 }
 
 /***********************************************/
@@ -266,20 +263,7 @@ void MainWindow::settingsCommand()
 void MainWindow::settingsPath()
 {
   SettingsPathDialog dialog(this);
-  if(dialog.exec() == QDialog::Accepted)
-    schemaSelector->updateList();
-}
-
-/***********************************************/
-
-void MainWindow::settingsFont()
-{
-  bool ok;
-  QFont font = QFontDialog::getFont(&ok, QApplication::font());
-  if(!ok)
-    return;
-  settings.setValue("misc/font", font);
-  QApplication::setFont(font);
+  dialog.exec();
 }
 
 /***********************************************/
@@ -308,38 +292,23 @@ void MainWindow::fileChanged(const QString &caption, const QString &fileName, bo
       return;
 
     // adapt window title
-    // ------------------
-    QString capt = caption;
-    if(!isClean)
-      capt += tr(" [changed]");
-    capt += tr(" - GROOPS");
-    this->setWindowTitle(capt);
+    setWindowTitle(caption+" [*] - GROOPS");
+    setWindowModified(!isClean);
 
     // update Program List widget with programs from current schema
-    // ----------------------------------------------------------------
-    disconnect(programListWidget, SIGNAL(addProgram(const QString &)), nullptr, nullptr);
     programListWidget->init(tree);
-    connect(programListWidget, SIGNAL(addProgram(const QString &)), tree, SLOT(addProgram(const QString &)));
 
-    schemaSelector->setCurrentTreeSchema(tree->fileNameSchema());
-
-    // update recentFiles list
-    // -----------------------
-    if(!fileName.isEmpty() && isClean) // !isClean cannot be a new file
+    // add recent file
+    if(!fileName.isEmpty() && isClean)
     {
+      const int maxRecentFiles = 10;
       QStringList fileNames = settings.value("recentFiles").toStringList();
-      fileNames.removeOne(fileName); // is the name in the list? -> remove
+      fileNames.removeAll(fileName);
       fileNames.prepend(fileName);
-      while(fileNames.size() > 10)   // Maximum of 10 entries
+      while(fileNames.size() > maxRecentFiles)
         fileNames.removeLast();
       settings.setValue("recentFiles", fileNames);
-
-      // update 'recently openend files' menu
-      // ------------------------------------
-      menuFileLastOpened->clear();
-      for(auto &fileName : fileNames)
-        menuFileLastOpened->addAction(fileName)->setData(fileName);
-      menuFileLastOpened->setEnabled(fileNames.size());
+      updateRecentFilesMenu(fileNames);
     }
   }
   catch(std::exception &e)
@@ -350,7 +319,17 @@ void MainWindow::fileChanged(const QString &caption, const QString &fileName, bo
 
 /***********************************************/
 
-void MainWindow::closeEvent(QCloseEvent *e)
+void MainWindow::updateRecentFilesMenu(const QStringList &fileNames)
+{
+  menuFileLastOpened->clear();
+  for(const QString &name : fileNames)
+    menuFileLastOpened->addAction(QString(name).replace("&", "&&"))->setData(name); // '&' would be a keyboard shortcut
+  ui->fileOpenRecentAction->setEnabled(!fileNames.isEmpty());
+}
+
+/***********************************************/
+
+void MainWindow::closeEvent(QCloseEvent *event)
 {
   try
   {
@@ -358,29 +337,18 @@ void MainWindow::closeEvent(QCloseEvent *e)
     {
       settings.setValue("mainWindow/geometry", saveGeometry());
       settings.setValue("mainWindow/state",    saveState());
-      e->accept();
+      if(sideBar)
+        sideBar->saveSettings();
+      if(tabEnvironment)
+        tabEnvironment->saveSettings();
+      event->accept();
     }
     else
-      e->ignore();
+      event->ignore();
   }
   catch(std::exception &e)
   {
     GROOPS_RETHROW(e);
-  }
-}
-
-/***********************************************/
-
-void MainWindow::changeEvent(QEvent *e)
-{
-  QMainWindow::changeEvent(e);
-  switch(e->type())
-  {
-    case QEvent::LanguageChange:
-      ui->retranslateUi(this);
-      break;
-    default:
-      break;
   }
 }
 

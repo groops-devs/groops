@@ -56,6 +56,8 @@
     <addaction name="editPasteOverwriteAction"/>
     <addaction name="separator"/>
     <addaction name="editFindReplaceAction"/>
+    <addaction name="editFindNextAction"/>
+    <addaction name="editFindPreviousAction"/>
     <addaction name="editCollapseAllAction"/>
     <addaction name="separator"/>
     <addaction name="editEnabledAction"/>
@@ -72,14 +74,16 @@
     <addaction name="editRenameAction"/>
     <addaction name="editUpdateNameAction"/>
     <addaction name="editOpenExternallyAction"/>
+    <addaction name="editShowInManagerAction"/>
    </widget>
    <widget class="QMenu" name="menuSettings">
     <property name="title">
      <string>&amp;Settings</string>
     </property>
+    <addaction name="seetingsEnabledVariableCompleterAction"/>
+    <addaction name="separator"/>
     <addaction name="settingsCommandAction"/>
     <addaction name="settingsPathAction"/>
-    <addaction name="settingsFontAction"/>
    </widget>
    <widget class="QMenu" name="menuHelp">
     <property name="title">
@@ -121,7 +125,6 @@
    <addaction name="editDisableAllAction"/>
    <addaction name="editCollapseAllAction"/>
   </widget>
-  <widget class="QStatusBar" name="statusBar"/>
   <action name="fileNewAction">
    <property name="icon">
     <iconset resource="../resources/icons.qrc">
@@ -177,6 +180,9 @@
    </property>
    <property name="text">
     <string>Save As ...</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+Shift+S</string>
    </property>
    <property name="toolTip">
     <string>Save As</string>
@@ -302,6 +308,22 @@
     <string>Ctrl+F</string>
    </property>
   </action>
+  <action name="editFindNextAction">
+   <property name="text">
+    <string>Find Next</string>
+   </property>
+   <property name="shortcut">
+    <string>F3</string>
+   </property>
+  </action>
+  <action name="editFindPreviousAction">
+   <property name="text">
+    <string>Find Previous</string>
+   </property>
+   <property name="shortcut">
+    <string>Shift+F3</string>
+   </property>
+  </action>
   <action name="editAddAction">
    <property name="enabled">
     <bool>false</bool>
@@ -382,6 +404,24 @@
     <string>F4</string>
    </property>
   </action>
+  <action name="seetingsEnabledVariableCompleterAction">
+    <property name="checkable">
+      <bool>true</bool>
+    </property>
+    <property name="checked">
+      <bool>true</bool>
+    </property>
+    <property name="icon">
+      <iconset resource="../resources/icons.qrc">
+        <normaloff>:/icons/scalable/settings-autocomplete.svg</normaloff>:/icons/scalable/settings-autocomplete.svg</iconset>
+    </property>
+    <property name="text">
+      <string>Auto-complete Variables</string>
+    </property>
+    <property name="toolTip">
+      <string>Suggest variable names as you type</string>
+    </property>
+  </action>
   <action name="settingsCommandAction">
    <property name="icon">
     <iconset resource="../resources/icons.qrc">
@@ -401,21 +441,6 @@
    </property>
    <property name="toolTip">
     <string>Default Paths and Files</string>
-   </property>
-  </action>
-  <action name="settingsFontAction">
-   <property name="enabled">
-    <bool>false</bool>
-   </property>
-   <property name="icon">
-    <iconset resource="../resources/icons.qrc">
-     <normaloff>:/icons/scalable/settings.svg</normaloff>:/icons/scalable/settings.svg</iconset>
-   </property>
-   <property name="text">
-    <string>Font</string>
-   </property>
-   <property name="visible">
-    <bool>false</bool>
    </property>
   </action>
   <action name="helpShowDescriptionsAction">
@@ -600,6 +625,18 @@
    <property name="text">
     <string>Open Externally</string>
    </property>
+  </action>
+  <action name="editShowInManagerAction">
+    <property name="enabled">
+      <bool>false</bool>
+    </property>
+    <property name="icon">
+      <iconset resource="../resources/icons.qrc">
+        <normaloff>:/icons/scalable/open-externally.svg</normaloff>:/icons/scalable/open-externally.svg</iconset>
+    </property>
+    <property name="text">
+      <string>Show in File Manager</string>
+    </property>
   </action>
   <action name="fileShowInManagerAction">
    <property name="icon">

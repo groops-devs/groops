@@ -16,30 +16,24 @@
 #include "base/importGroops.h"
 #include "tree/tree.h"
 #include "tree/treeElement.h"
-#include "tree/treeElementSimple.h"
 #include "tree/treeElementAdd.h"
 #include "tree/treeElementComplex.h"
-#include "tree/treeElementComment.h"
-#include "tree/treeElementUnknown.h"
-#include "tree/treeItem.h"
 #include "tree/treeElementGlobal.h"
 
 /***********************************************/
 
-TreeElementGlobal::TreeElementGlobal(Tree *tree, TreeElementComplex *parentElement,
-                                     XsdElementPtr xsdElement, XmlNodePtr xmlNode)
-  : TreeElementComplex(tree, parentElement, xsdElement, "", xmlNode, false/*recieveAutoComments*/)
+TreeElementGlobal::TreeElementGlobal(Tree *tree, TreeElementComplex *parentElement, XsdElementPtr xsdElement,
+                                     XmlNodePtr xmlNode, const QStringList &parentFileNames)
+  : TreeElementComplex(tree, parentElement, xsdElement, "", xmlNode, false/*receiveAutoComments*/)
 {
   try
   {
     if(isLinked())
       throw(Exception("global cannot be linked"));
 
-    tree->elementGlobal = this;
-
     addChoice("", nullptr/*xsdElement*/, QJsonObject());
     if(xmlNode)
-      createChildrenElements(0, xmlNode);     // add children
+      createChildrenElements(0, xmlNode, parentFileNames);     // add children
     // the add element
     children_[0].push_back(new TreeElementAdd(tree, this, xsdElement, "", true/*visible*/));
     setSelectedIndex(0);
@@ -48,13 +42,6 @@ TreeElementGlobal::TreeElementGlobal(Tree *tree, TreeElementComplex *parentEleme
   {
     GROOPS_RETHROW(e);
   }
-}
-
-/***********************************************/
-
-TreeElementGlobal::~TreeElementGlobal()
-{
-  tree->elementGlobal = nullptr;
 }
 
 /***********************************************/
@@ -77,12 +64,12 @@ XmlNodePtr TreeElementGlobal::createXmlTree(bool /*createRootEvenIfEmpty*/) cons
 /***********************************************/
 /***********************************************/
 
-void TreeElementGlobal::updateParserResultsInScope()
+void TreeElementGlobal::updateVariablesInScope()
 {
   try
   {
     if(parentElement)
-      parentElement->updateParserResultsInScope(); // global variables are valid globally
+      parentElement->updateVariablesInScope(); // global variables are valid globally
   }
   catch(std::exception &e)
   {
@@ -92,53 +79,25 @@ void TreeElementGlobal::updateParserResultsInScope()
 
 /***********************************************/
 
-VariableListPtr TreeElementGlobal::updateParserResults(VariableListPtr varListOld, Bool /*addVariableInReturn*/)
+QSet<QString> TreeElementGlobal::updateVariables(Variables &variables, const QSet<QString> &/*specialVariables*/)
 {
   try
   {
-    varList = std::make_shared<const VariableList>(*varListOld); // make copy
-    // as the order is irrelevant -> add all variables before
+    TreeElement::updateVariables(variables, {});
+
+    // as the order is irrelevant -> add all variables/links before updates
     for(auto child : children())
       if(!child->label().isEmpty() && !child->disabled())
-        std::const_pointer_cast<VariableList>(varList)->setVariable(child->label().toStdString(), (child->isLinked() ? "{"+child->selectedValue()+"}" : child->selectedValue()).toStdString());
-    for(auto child : children_[selectedIndex()])
-      child->updateParserResults(varList, false);
-    return varList;
-  }
-  catch(std::exception &e)
-  {
-    GROOPS_RETHROW(e);
-  }
-}
+      {
+        variables.linkTypes[child->label()] = getLinkType(child->type());
+        if(!dynamic_cast<TreeElementComplex*>(child))
+          variables.setVariable(child->label(), getLinkType(child->type()), child->isLinked() ? "{"+child->selectedValue()+"}" : child->selectedValue());
+      }
 
-/***********************************************/
-
-void TreeElementGlobal::updateLinksInScope()
-{
-  try
-  {
-    if(parentElement)
-      parentElement->updateLinksInScope(); // global variables are valid globally
-  }
-  catch(std::exception &e)
-  {
-    GROOPS_RETHROW(e);
-  }
-}
-
-/***********************************************/
-
-void TreeElementGlobal::updateLinks(QMap<QString, QString> &labelTypes)
-{
-  try
-  {
-    // as the order is irrelevant -> add all links before
     for(auto child : children())
-      if(!child->label().isEmpty() && !child->disabled())
-        labelTypes[child->label()] = getLinkType(child->type());
-    this->labelTypes = labelTypes;
-    for(auto child : children_[selectedIndex()])
-      child->updateLinks(labelTypes);
+      child->updateVariables(variables, {});
+
+    return QSet<QString>();
   }
   catch(std::exception &e)
   {
@@ -151,7 +110,7 @@ void TreeElementGlobal::updateLinks(QMap<QString, QString> &labelTypes)
 
 bool TreeElementGlobal::canAddChild(TreeElement */*targetElement*/, const QString &type, const QString &/*label*/) const
 {
-  return type.isEmpty() || (type == "COMMENT") || tree->xsdElement(type);
+  return isEditable() && (type.isEmpty() || (type == "COMMENT") || tree->schema().xsdElement(type));
 }
 
 /***********************************************/
@@ -176,16 +135,8 @@ TreeElement *TreeElementGlobal::addChild(TreeElement *targetElement, const QStri
       newLabel = dialog.label();
       newType  = dialog.type();
     }
-
-    // check label
-    QRegularExpression regex("^[a-zA-Z]([a-zA-Z0-9])*$");
-    if(!regex.match(newLabel).hasMatch())
-    {
-      if(xmlNode)
-        newLabel = xmlNode->getName(); // default name
-      if(!tree->getValidLabelDialog(tr("Add global element - GROOPS"), newLabel))
-        return nullptr;
-    }
+    if(!tree->getValidLabelDialog(tr("Add global element - GROOPS"), newLabel, newLabel)) // check label
+      return nullptr;
 
     if(xmlNode)
     {

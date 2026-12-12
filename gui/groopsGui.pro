@@ -1,8 +1,11 @@
 #-------------------------------------------------
 #
-# Project created by QtCreator 2011-02-19T14:42:42
+# qmake project for deprecated Qt 5 (>= 5.15).
+# We recommend building the GUI with QT 6 using CMake (CMakeLists.txt).
 #
 #-------------------------------------------------
+
+!versionAtLeast(QT_VERSION, 5.15.1): error("GROOPS GUI requires Qt 5.15.1 or newer (found Qt $$QT_VERSION).")
 
 !defined(GROOPS_DIR, var) {
   GROOPS_DIR = ../
@@ -20,10 +23,9 @@
   TARGET=groopsGui
 }
 
-QT += xml
 QT += widgets
 
-CONFIG += c++14
+CONFIG += c++17
 
 win32:RC_ICONS += resources/groops.ico
 
@@ -54,6 +56,8 @@ SOURCES += main.cpp \
            tree/treeElementProgram.cpp \
            tree/treeElementComment.cpp \
            tree/treeElementUnknown.cpp \
+           tree/treeElementInputfileVariables.cpp \
+           tree/variableCompleter.cpp \
            executeDialog/executeDialog.cpp \
            findReplaceDock/findReplaceDock.cpp \
            programDialog/programDialog.cpp \
@@ -63,12 +67,11 @@ SOURCES += main.cpp \
            mainWindow/mainWindow.cpp \
            mainWindow/sideBar.cpp \
            addVariableDialog/addVariableDialog.cpp \
-           mainWindow/schemaSelector.cpp \
            $$GROOPS_DIR/source/parser/expressionParser.cpp \
            $$GROOPS_DIR/source/parser/stringParser.cpp \
            $$GROOPS_DIR/source/base/format.cpp \
            $$GROOPS_DIR/source/base/time.cpp \
-           $$GROOPS_DIR/source/base/constants.cpp \
+           $$GROOPS_DIR/source/base/constants.cpp
 
 HEADERS  += \
             base/xml.h \
@@ -89,6 +92,8 @@ HEADERS  += \
             tree/treeElementLoopCondition.h \
             tree/treeElementComment.h \
             tree/treeElementUnknown.h \
+            tree/treeElementInputfileVariables.h \
+            tree/variableCompleter.h \
             executeDialog/executeDialog.h \
             findReplaceDock/findReplaceDock.h \
             programDialog/programDialog.h \
@@ -98,7 +103,6 @@ HEADERS  += \
             mainWindow/mainWindow.h \
             mainWindow/sideBar.h \
             addVariableDialog/addVariableDialog.h \
-            mainWindow/schemaSelector.h \
             base/importGroops.h \
             $$GROOPS_DIR/source/parser/expressionParser.h \
             $$GROOPS_DIR/source/parser/stringParser.h \
@@ -107,7 +111,7 @@ HEADERS  += \
             $$GROOPS_DIR/source/base/importStd.h \
             $$GROOPS_DIR/source/base/time.h \
             $$GROOPS_DIR/source/base/portable.h \
-            $$GROOPS_DIR/source/base/constants.h \
+            $$GROOPS_DIR/source/base/constants.h
 
 FORMS += mainWindow/mainWindow.ui \
          executeDialog/executeDialog.ui \
@@ -115,7 +119,6 @@ FORMS += mainWindow/mainWindow.ui \
          findReplaceDock/findReplaceDock.ui \
          programDialog/programDialog.ui \
          settingsDialog/settingsPathDialog.ui \
-         addVariableDialog/addVariableDialog.ui \
-         mainWindow/schemaSelector.ui \
+         addVariableDialog/addVariableDialog.ui
 
 RESOURCES += resources/icons.qrc

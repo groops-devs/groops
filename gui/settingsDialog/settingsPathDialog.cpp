@@ -11,7 +11,6 @@
 /***********************************************/
 
 #include "ui_settingsPathDialog.h"
-#include <QtDebug>
 #include <QSettings>
 #include <QFileDialog>
 #include <QMessageBox>
@@ -23,25 +22,18 @@
 
 /***********************************************/
 
-SettingsPathDialog::SettingsPathDialog(QWidget *parent) : QDialog(parent), ui(new Ui::SettingsPathDialog)
+SettingsPathDialog::SettingsPathDialog(QWidget *parent) : QDialog(parent), ui(std::make_unique<Ui::SettingsPathDialog>())
 {
   try
   {
     ui->setupUi(this);
 
-    // restore size of window
-    // ----------------------
-    setMinimumSize(QGuiApplication::primaryScreen()->size()/4);
-    QRect parentRect(parentWidget()->mapToGlobal(QPoint(0, 0)), parentWidget()->size());
-    resize(settings.value("settingsPathDialog/size", minimumSizeHint()).toSize());
-    move(settings.value("settingsPathDialog/position", QStyle::alignedRect(Qt::LeftToRight, Qt::AlignCenter, size(), parentRect).topLeft()).toPoint());
-
-    connect(ui->listSchema->model(), SIGNAL(rowsInserted(QModelIndex,int,int)), this, SLOT(schemaListChanged()));
-    connect(ui->listSchema->model(), SIGNAL(rowsRemoved (QModelIndex,int,int)), this, SLOT(schemaListChanged()));
+    setMinimumWidth(QGuiApplication::primaryScreen()->size().width()/4);
+    if(!restoreGeometry(settings.value("settingsPathDialog/geometry").toByteArray()))
+      resize(minimumSizeHint()); // QDialog centers the window over its parent
 
     const QString baseDir(QSysInfo::productType() == "windows" ? "C:" : QDir::homePath());
-    const QString schemaFile = settings.value("files/schemaFile", QFileInfo(baseDir+"/groops/groops.xsd").absoluteFilePath()).toString();
-    ui->listSchema->addItems(settings.value("files/schemaFiles", QStringList(schemaFile)).toStringList());
+    ui->editSchemaFile->setText(settings.value("files/schemaFile", QFileInfo(baseDir+"/groops/groops.xsd").absoluteFilePath()).toString());
     ui->editTemplateFile->setText(settings.value("files/templateFile").toString());
     ui->editWorkingDir->setText(settings.value("files/workingDirectory", QDir(baseDir+"/groops/scenario").absolutePath()).toString());
     ui->editDocumentationDir->setText(settings.value("files/documentationDirectory", QDir(baseDir+"/groops/docs/html").absolutePath()).toString());
@@ -54,90 +46,42 @@ SettingsPathDialog::SettingsPathDialog(QWidget *parent) : QDialog(parent), ui(ne
 
 /***********************************************/
 
-SettingsPathDialog::~SettingsPathDialog()
+SettingsPathDialog::~SettingsPathDialog() = default;
+
+/***********************************************/
+
+bool SettingsPathDialog::isSchemaValid(const QString filename)
 {
-  delete ui;
+  Schema schema;
+  QString errorMessage;
+  if(schema.readFile(filename, errorMessage))
+    return true;
+
+  QMessageBox::StandardButton button =
+  QMessageBox::critical(this , tr("Choose Schema File - GROOPS"),
+                        tr("File '%1' seems not to be a valid XSD schema:\n%2\nTry another file?").arg(filename, errorMessage),
+                        QMessageBox::Ok | QMessageBox::Cancel);
+  if(button == QMessageBox::Ok)
+    clickedSchemaFile();
+  return false;
 }
 
 /***********************************************/
 
-void SettingsPathDialog::schemaListChanged()
+void SettingsPathDialog::clickedSchemaFile()
 {
-   ui->buttonSchemaChange->setEnabled(ui->listSchema->count() > 0);
-   ui->buttonSchemaRemove->setEnabled(ui->listSchema->count() > 1);
-}
-
-/***********************************************/
-
-void SettingsPathDialog::clickedSchemaChange()
-{
-  QListWidgetItem *item = ui->listSchema->currentItem();
-  if(!item)
+  QString name = QFileDialog::getOpenFileName(this, tr("Choose Schema File - GROOPS"), ui->editSchemaFile->text(), tr("XML Schema files (*.xsd)"));
+  if(name.isEmpty())
     return;
-
-  QString name = QFileDialog::getOpenFileName(this, tr("Change Schema File - GROOPS"),
-                                              item->text(), tr("XML Schema files (*.xsd)"));
-  if(!name.isEmpty() && !ui->listSchema->findItems(name, Qt::MatchFixedString|Qt::MatchCaseSensitive).size())
-  {
-    // validate XSD schema file
-    Schema schema;
-    if(!schema.readFile(name))
-    {
-      QMessageBox::StandardButton button =
-        QMessageBox::critical(this , tr("Change Schema File - GROOPS"),
-                              tr("File '%1' seems not to be a valid XSD schema. Try another file?").arg(name),
-                              QMessageBox::Ok | QMessageBox::Cancel);
-      if(button == QMessageBox::Ok)
-        clickedSchemaChange();
-      return;
-    }
-
-    item->setText(name);
-    ui->listSchema->sortItems();
-    item->setSelected(true);
-  }
-}
-
-
-/***********************************************/
-
-void SettingsPathDialog::clickedSchemaAdd()
-{
-  QString name = QFileDialog::getOpenFileName(this, tr("Add Schema File - GROOPS"),
-                                              ui->listSchema->currentItem() ? ui->listSchema->currentItem()->text() : "groops.xsd", tr("XML Schema files (*.xsd)"));
-  if(!name.isEmpty() && !ui->listSchema->findItems(name, Qt::MatchFixedString|Qt::MatchCaseSensitive).size())
-  {
-    // validate XSD schema file
-    Schema schema;
-    if(!schema.readFile(name))
-    {
-      QMessageBox::StandardButton button =
-        QMessageBox::critical(this , tr("Add Schema File - GROOPS"),
-                              tr("File '%1' seems not to be a valid XSD schema. Try another file?").arg(name),
-                              QMessageBox::Ok | QMessageBox::Cancel);
-      if(button == QMessageBox::Ok)
-        clickedSchemaAdd();
-      return;
-    }
-
-    ui->listSchema->addItem(name);
-    ui->listSchema->sortItems();
-    ui->listSchema->findItems(name, Qt::MatchFixedString|Qt::MatchCaseSensitive).at(0)->setSelected(true);
-  }
-}
-
-/***********************************************/
-
-void SettingsPathDialog::clickedSchemaRemove()
-{
-  qDeleteAll(ui->listSchema->selectedItems());
+  if(isSchemaValid(name))
+    ui->editSchemaFile->setText(name);
 }
 
 /***********************************************/
 
 void SettingsPathDialog::clickedTemplateFile()
 {
-  QString name = QFileDialog::getOpenFileName(this, tr("Choose System Directory - GROOPS"), ui->editTemplateFile->text(), tr("XML files (*.xml)"));
+  QString name = QFileDialog::getOpenFileName(this, tr("Choose Template File - GROOPS"), ui->editTemplateFile->text(), tr("XML files (*.xml)"));
   if(!name.isEmpty())
     ui->editTemplateFile->setText(name);
 }
@@ -165,45 +109,22 @@ void SettingsPathDialog::clickedDocumentationDir()
 
 void SettingsPathDialog::clickedOk()
 {
-  try
-  {
-    QStringList schemaFiles;
-    for(int i=0; i<ui->listSchema->count(); i++)
-      schemaFiles.append(ui->listSchema->item(i)->text());
-    if(!schemaFiles.size())
-    {
-      QMessageBox::warning(this , tr("Path Settings - GROOPS"), tr("No XML Schema Files specified. At least one schema is required."), QMessageBox::Ok);
-      return;
-    }
+  if(!isSchemaValid(ui->editSchemaFile->text()))
+    return;
 
-    settings.setValue("files/schemaFile",             schemaFiles.at(0));
-    settings.setValue("files/schemaFiles",            schemaFiles);
-    settings.setValue("files/templateFile",           ui->editTemplateFile->text());
-    settings.setValue("files/workingDirectory",       ui->editWorkingDir->text());
-    settings.setValue("files/documentationDirectory", ui->editDocumentationDir->text());
-    settings.setValue("settingsPathDialog/position",  pos());
-    settings.setValue("settingsPathDialog/size",      size());
-    accept();
-  }
-  catch(std::exception &e)
-  {
-    GROOPS_RETHROW(e);
-  }
+  settings.setValue("files/schemaFile",             ui->editSchemaFile->text());
+  settings.setValue("files/templateFile",           ui->editTemplateFile->text());
+  settings.setValue("files/workingDirectory",       ui->editWorkingDir->text());
+  settings.setValue("files/documentationDirectory", ui->editDocumentationDir->text());
+  accept();
 }
 
 /***********************************************/
 
-void SettingsPathDialog::changeEvent(QEvent *e)
+void SettingsPathDialog::done(int result)
 {
-  QDialog::changeEvent(e);
-  switch(e->type())
-  {
-    case QEvent::LanguageChange:
-      ui->retranslateUi(this);
-      break;
-    default:
-      break;
-  }
+  settings.setValue("settingsPathDialog/geometry", saveGeometry());
+  QDialog::done(result);
 }
 
 /***********************************************/

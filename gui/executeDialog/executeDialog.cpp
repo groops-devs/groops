@@ -28,40 +28,36 @@
 /***********************************************/
 
 ExecuteDialog::ExecuteDialog(Tree *tree, QWidget *parent)
-  : QDialog(parent), ui(new Ui::ExecuteDialog)
+  : QDialog(parent), ui(std::make_unique<Ui::ExecuteDialog>()), tree(tree)
 {
   try
   {
     ui->setupUi(this);
-    this->tree = tree;
 
-    // restore size of window
-    // ----------------------
+    // restore size and position of window
+    // -----------------------------------
     setMinimumSize(QGuiApplication::primaryScreen()->size()/4);
-    QRect parentRect(parentWidget()->mapToGlobal(QPoint(0, 0)), parentWidget()->size());
-    resize(settings.value("executeDialog/size", minimumSizeHint()).toSize());
-    move(settings.value("executeDialog/position", QStyle::alignedRect(Qt::LeftToRight, Qt::AlignCenter, size(), parentRect).topLeft()).toPoint());
+    if(!restoreGeometry(settings.value("executeDialog/geometry").toByteArray()))
+      resize(minimumSizeHint()); // QDialog centers the window over its parent
 
     // init table
     // ----------
-    QStringList headerLable;
-    ui->tableWidget->setHeaderLabels(headerLable << "Program" << "Comment");
+    ui->tableWidget->setHeaderLabels({"Program", "Comment"});
     ui->tableWidget->setColumnWidth(0, settings.value("executeDialog/columnWidth", 350).toInt());
     ui->tableWidget->setAlternatingRowColors(true);
     ui->tableWidget->setSelectionMode(QAbstractItemView::SingleSelection);
 
     // set rectangular icon size
     // -------------------------
-    QCheckBox *checkBox = new QCheckBox(this);
-    int height = checkBox->sizeHint().height();
+    const int height = QCheckBox().sizeHint().height();
     ui->tableWidget->setIconSize(QSize(2*height, height));
-    delete checkBox;
 
     // fill list
     // ---------
-    addChildren(ui->tableWidget->invisibleRootItem(), tree->rootElement);
+    if(tree->rootElement)
+      addChildren(ui->tableWidget->invisibleRootItem(), tree->rootElement);
 
-    QStringList labelList, commandList;
+    QStringList labelList;
     SettingsCommandDialog::readCommandList(labelList, commandList);
 
     ui->comboBoxCommand->addItems( labelList );
@@ -79,9 +75,23 @@ ExecuteDialog::ExecuteDialog(Tree *tree, QWidget *parent)
 
 /***********************************************/
 
-ExecuteDialog::~ExecuteDialog()
+ExecuteDialog::~ExecuteDialog() = default;
+
+/***********************************************/
+
+void ExecuteDialog::commandIndexChanged(int index)
 {
-  delete ui;
+  const bool enabled = ((0 <= index) && (index < commandList.size()) && (commandList.at(index).contains("%n")));
+  ui->spinBoxProcesses->setEnabled(enabled);
+  ui->spinBoxProcesses->setValue(enabled ? settings.value("execute/processes", int(4)).toInt() : int(0));
+}
+
+/***********************************************/
+
+void ExecuteDialog::processesChanged(int i)
+{
+  if(ui->spinBoxProcesses->isEnabled())
+    settings.setValue("execute/processes", i);
 }
 
 /***********************************************/
@@ -94,9 +104,11 @@ void ExecuteDialog::editCommand()
 
     SettingsCommandDialog dialog(this);
     dialog.exec();
+    QStringList labelList;
+    SettingsCommandDialog::readCommandList(labelList, commandList);
 
     ui->comboBoxCommand->clear();
-    ui->comboBoxCommand->addItems( settings.value("execute/commandLabels").toStringList() );
+    ui->comboBoxCommand->addItems( labelList );
     ui->comboBoxCommand->setCurrentIndex( settings.value("execute/commandIndex", int(0)).toInt() );
   }
   catch(std::exception &e)
@@ -147,7 +159,6 @@ void ExecuteDialog::clickedAll()
     for(int i=0; i<itemList.size(); i++)
       if(!itemList[i]->parent()) // only top level items
         itemList[i]->setCheckState(0, Qt::Checked);
-    ui->tableWidget->update();
   }
   catch(std::exception &e)
   {
@@ -164,7 +175,6 @@ void ExecuteDialog::clickedNone()
     for(int i=0; i<itemList.size(); i++)
       if(!itemList[i]->parent()) // only top level items
         itemList[i]->setCheckState(0, Qt::Unchecked);
-    ui->tableWidget->update();
   }
   catch(std::exception &e)
   {
@@ -174,21 +184,32 @@ void ExecuteDialog::clickedNone()
 
 /***********************************************/
 
-void ExecuteDialog::clickedApply()
+bool ExecuteDialog::clickedApply()
 {
   try
   {
+    // enable/disable programs, all changes as one undo step
+    bool changed = false;
     for(int i=0; i<programList.size(); i++)
-      programList[i]->setDisabled( (itemList[i]->checkState(0)==Qt::Unchecked) );
-    tree->fileSave();
+    {
+      const bool disabled = (itemList[i]->checkState(0) == Qt::Unchecked);
+      if((programList[i]->disabled() != disabled) && programList[i]->canDisabled())
+      {
+        if(!changed)
+          tree->undoStack->beginMacro("enable/disable programs");
+        changed = true;
+        programList[i]->setDisabled(disabled);
+      }
+    }
+    if(changed)
+      tree->undoStack->endMacro();
+    if(!tree->fileSave())
+      return false;
 
     settings.setValue("execute/useLogFile",   ui->checkBoxLogFile->isChecked());
     settings.setValue("execute/logFile",      ui->editorLogfile->text());
     settings.setValue("execute/commandIndex", ui->comboBoxCommand->currentIndex());
-
-    settings.setValue("executeDialog/position",    pos());
-    settings.setValue("executeDialog/size",        size());
-    settings.setValue("executeDialog/columnWidth", ui->tableWidget->columnWidth(0));
+    return true;
   }
   catch(std::exception &e)
   {
@@ -205,8 +226,8 @@ void ExecuteDialog::clickedStdBox(QAbstractButton *button)
     switch(ui->stdButtonBox->standardButton(button))
     {
       case QDialogButtonBox::Ok:
-        clickedApply();
-        accept();
+        if(clickedApply()) // not saved: do not run
+          accept();
         break;
       case QDialogButtonBox::Apply:
         clickedApply();
@@ -226,28 +247,20 @@ void ExecuteDialog::clickedStdBox(QAbstractButton *button)
 
 /***********************************************/
 
-void ExecuteDialog::changeEvent(QEvent *e)
+void ExecuteDialog::done(int result)
 {
-  QDialog::changeEvent(e);
-  switch(e->type())
-  {
-    case QEvent::LanguageChange:
-      ui->retranslateUi(this);
-      break;
-    default:
-      break;
-  }
+  settings.setValue("executeDialog/geometry",    saveGeometry());
+  settings.setValue("executeDialog/columnWidth", ui->tableWidget->columnWidth(0));
+  QDialog::done(result);
 }
 
 /***********************************************/
 
-void ExecuteDialog::addChildren(QTreeWidgetItem *parentItem, TreeElement *parentElement)
+void ExecuteDialog::addChildren(QTreeWidgetItem *parentItem, TreeElementComplex *parentElement)
 {
   try
   {
-    TreeElementComplex *parent = dynamic_cast<TreeElementComplex*>(parentElement);
-
-    for(auto &element : parent->children())
+    for(auto &element : parentElement->children())
       if(dynamic_cast<TreeElementProgram*>(element))
       {
         QTreeWidgetItem *item = new QTreeWidgetItem();
@@ -261,7 +274,7 @@ void ExecuteDialog::addChildren(QTreeWidgetItem *parentItem, TreeElement *parent
         parentItem->addChild(item);
 
         // recursively add children
-        addChildren(item, element);
+        addChildren(item, dynamic_cast<TreeElementComplex*>(element));
       }
   }
   catch(std::exception &e)

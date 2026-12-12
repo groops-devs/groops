@@ -29,6 +29,7 @@ class QTreeWidgetItem;
 class QAbstractButton;
 class Tree;
 class TreeElement;
+class TreeElementComplex;
 
 /***** CLASS ***********************************/
 
@@ -36,9 +37,10 @@ class ExecuteDialog : public QDialog
 {
   Q_OBJECT
 
-  Ui::ExecuteDialog      *ui;
-  QSettings               settings;
+  std::unique_ptr<Ui::ExecuteDialog> ui;
   Tree                   *tree;
+  QSettings               settings;
+  QStringList             commandList;
   QList<TreeElement*>     programList;
   QList<QTreeWidgetItem*> itemList;
 
@@ -46,20 +48,22 @@ public:
   ExecuteDialog(Tree *tree, QWidget *parent=nullptr);
  ~ExecuteDialog();
 
+  /** @brief Saves size and position of the window, called by accept() and reject(). */
+  void done(int result) override;
+
 public slots:
+  void commandIndexChanged(int index);
+  void processesChanged(int i);
   void editCommand();
   void toggleLogfile();
   void browseLogfile();
   void clickedAll();
   void clickedNone();
-  void clickedApply();
+  bool clickedApply();
   void clickedStdBox(QAbstractButton *button);
 
-protected:
-  void changeEvent(QEvent *e);
-
 private:
-  void addChildren(QTreeWidgetItem *parentItem, TreeElement *parentElement);
+  void addChildren(QTreeWidgetItem *parentItem, TreeElementComplex *parentElement);
 };
 
 /***********************************************/

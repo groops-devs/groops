@@ -11,10 +11,10 @@
 /***********************************************/
 
 #include "base/importGroops.h"
+#include "programDialog/programDialog.h"
 #include "tree/tree.h"
 #include "tree/treeElement.h"
 #include "tree/treeElementComplex.h"
-#include "programDialog/programDialog.h"
 #include "tree/treeElementProgram.h"
 
 /***********************************************/
@@ -36,7 +36,7 @@ QWidget *TreeElementProgram::createEditor()
       openButton->setIcon(QIcon(":/icons/scalable/element-unknown.svg"));
 
     // signals and slots connections
-    connect(openButton, SIGNAL(clicked()), this, SLOT(openClicked()));
+    connect(openButton, &QPushButton::clicked, this, &TreeElementProgram::openClicked);
 
     return openButton;
   }
@@ -44,13 +44,6 @@ QWidget *TreeElementProgram::createEditor()
   {
     GROOPS_RETHROW(e);
   }
-}
-
-/***********************************************/
-
-void TreeElementProgram::interact()
-{
-  openClicked();
 }
 
 /***********************************************/

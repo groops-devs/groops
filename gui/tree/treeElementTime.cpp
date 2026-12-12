@@ -14,11 +14,11 @@
 #include <QHBoxLayout>
 #include <QComboBox>
 #include <QDateTimeEdit>
+#include <QScopedValueRollback>
 #include "base/importGroops.h"
 #include "tree/tree.h"
 #include "tree/treeElement.h"
 #include "tree/treeElementSimple.h"
-#include "tree/treeElementGlobal.h"
 #include "tree/treeElementTime.h"
 
 /***********************************************/
@@ -31,10 +31,33 @@ void TreeElementTime::setSelectedIndex(int index)
 
     if(dateTimeEdit && !changeNotDateTime) // avoid infinite recursion
     {
-      changeNotComboBox = true;
+      const QScopedValueRollback<bool> guard(changeNotComboBox, true);
+      const QSignalBlocker blocker(dateTimeEdit);
       dateTimeEdit->setDateTime(mjd2date(mjd));
-      changeNotComboBox = false;
     }
+  }
+  catch(std::exception &e)
+  {
+    GROOPS_RETHROW(e);
+  }
+}
+
+/***********************************************/
+
+QSet<QString> TreeElementTime::updateVariables(Variables &variables, const QSet<QString> &specialVariables)
+{
+  try
+  {
+    TreeElementSimple::updateVariables(variables, specialVariables); // updates also mjd via virtual parseExpression
+
+    // the editor may be created before the first evaluation (new elements are selected immediately)
+    if(dateTimeEdit && !changeNotDateTime) // avoid infinite recursion
+    {
+      const QScopedValueRollback<bool> guard(changeNotComboBox, true);
+      const QSignalBlocker blocker(dateTimeEdit);
+      dateTimeEdit->setDateTime(mjd2date(mjd));
+    }
+    return QSet<QString>();
   }
   catch(std::exception &e)
   {
@@ -59,15 +82,17 @@ QWidget *TreeElementTime::createEditor()
     comboBox = createComboBox(true);
     layout->addWidget(comboBox);
     layoutWidget->setFocusProxy(comboBox);
-    connect(comboBox, SIGNAL(editTextChanged(const QString &)), this, SLOT(comboBoxEditTextChanged(const QString &)));
+    connect(comboBox, &QComboBox::editTextChanged, this, &TreeElementTime::comboBoxEditTextChanged);
 
     // create DateTime-Editor
     dateTimeEdit = new QDateTimeEdit();
     dateTimeEdit-> setDisplayFormat("yyyy-MM-dd hh:mm:ss");
     dateTimeEdit->setMinimumDateTime(QDate(1858, 11, 17).startOfDay()); // (mjd = 0)
+    dateTimeEdit->setFocusPolicy(Qt::StrongFocus); // no focus by the mouse wheel: scrolling the tree must not change the time
+    tree->installEditorFilter(dateTimeEdit);
     dateTimeEdit->setDateTime(mjd2date(mjd));
     layout->addWidget(dateTimeEdit);
-    connect(dateTimeEdit, SIGNAL(dateTimeChanged(const QDateTime &)), this, SLOT(dateTimeChanged(const QDateTime &)));
+    connect(dateTimeEdit, &QDateTimeEdit::dateTimeChanged, this, &TreeElementTime::dateTimeChanged);
 
     return layoutWidget;
   }
@@ -93,26 +118,23 @@ void TreeElementTime::comboBoxEditTextChanged(const QString &text)
 {
   try
   {
-    if(dateTimeEdit && !changeNotDateTime) // avoid infinite recursion
-    {
-      mjd = 0;
-      if(tree->elementGlobal)
-      {
-        try
-        {
-          bool resolved = true;
-          auto result = StringParser::parse(name().toStdString(), text.toStdString(), *varList, resolved);
-          if(resolved)
-            mjd = ExpressionVariable::parse(result, *varList);
-        }
-        catch(std::exception &/*e*/)
-        {} // if not a number use mjd = 0
-      }
+    if(!dateTimeEdit || changeNotDateTime) // avoid infinite recursion
+      return;
 
-      changeNotComboBox = true;
-      dateTimeEdit->setDateTime(mjd2date(mjd));
-      changeNotComboBox = false;
+    mjd = 0;
+    try
+    {
+      bool resolved = true;
+      auto result = StringParser::parse(name().toStdString(), text.toStdString(), variables.varList, resolved);
+      if(resolved)
+        mjd = ExpressionVariable::parse(result, variables.varList);
     }
+    catch(std::exception &/*e*/)
+    {} // if not a number use mjd = 0
+
+    const QScopedValueRollback<bool> guard(changeNotComboBox, true);
+    const QSignalBlocker blocker(dateTimeEdit); // avoid infinite recursion
+    dateTimeEdit->setDateTime(mjd2date(mjd));
   }
   catch(std::exception &e)
   {
@@ -126,14 +148,12 @@ void TreeElementTime::dateTimeChanged(const QDateTime &dateTime)
 {
   try
   {
-    if(comboBox && !changeNotComboBox) // avoid infinite recursion
-    {
-      changeNotDateTime = true;
-      QString text = date2mjd(dateTime);
-      comboBox->setEditText(text);
-      comboBoxTextEdited(text);
-      changeNotDateTime = false;
-    }
+    if(!comboBox || changeNotComboBox) // avoid infinite recursion
+      return;
+    const QScopedValueRollback<bool> guard(changeNotDateTime, true);
+    QString text = date2mjd(dateTime);
+    comboBox->setEditText(text);
+    comboBoxTextEdited(text);
   }
   catch(std::exception &e)
   {
@@ -164,7 +184,7 @@ QString TreeElementTime::date2mjd(const QDateTime &dateTime) const
     if(hour!=0) {stream<<((set)?"+":"")<<hour<<"/24";   set=true;}
     if(min!=0)  {stream<<((set)?"+":"")<<min<<"/1440";  set=true;}
     if(sec!=0.) {stream<<((set)?"+":"")<<sec<<"/86400"; set=true;}
-    return string;
+    return set ? string : QString("0"); // 1858-11-17 00:00:00
   }
   catch(std::exception &e)
   {
@@ -207,7 +227,7 @@ QString TreeElementTime::parseExpression(const QString &text, const VariableList
     if(result.isEmpty() || !resolved)
       return result;
     mjd = ExpressionVariable::parse(result.toStdString(), varList);
-    result.setNum(mjd, 'f', 7).remove(QRegularExpression("0+$")).remove(QRegularExpression("\\.$")); // %.7f with trailing zeros removed
+    result = QString::number(mjd, 'g', 8);
     if(mjd == 0)
       return result;
 

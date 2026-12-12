@@ -20,16 +20,21 @@
 
 class TreeElementSequence : public TreeElementComplex
 {
+  Q_OBJECT
+
 public:
-  TreeElementSequence(Tree *tree, TreeElementComplex *parentElement, XsdElementPtr xsdElement,
-                      const QString &defaultOverride, XmlNodePtr xmlNode, bool fillWithDefaults);
+  TreeElementSequence(Tree *tree, TreeElementComplex *parentElement, XsdElementPtr xsdElement, const QString &defaultOverride,
+                      XmlNodePtr xmlNode, bool fillWithDefaults, const QStringList &parentFileNames);
+
+  bool optional()  const override final {return TreeElement::optional();} // marked as final as used in the constructor
+  bool unbounded() const override final {return TreeElement::unbounded();}
 
   /** @brief Generate XML-tree.
   * recursively called for all children. */
   XmlNodePtr createXmlTree(bool /*createRootEvenIfEmpty*/) const override;
 
   /** @brief Is it possible to overweite the element? */
-  bool canOverwrite(const QString &type) override {return (this->type() == type) && parentElement;}
+  bool canOverwrite(const QString &type) override {return isEditable() && (this->type() == type) && parentElement;}
 
   /** @brief Copy the content of @a xmlNode into this.
   * Is undoable.

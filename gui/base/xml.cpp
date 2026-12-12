@@ -10,8 +10,8 @@
 */
 /***********************************************/
 
-#include <QDebug>
 #include <QString>
+#include <QSaveFile>
 #include <QTextStream>
 #include <QXmlStreamReader>
 #include "base/importGroops.h"
@@ -47,6 +47,19 @@ XmlNodePtr XmlNode::getNextChild()
     children.pop_front();
   }
   return ptr;
+}
+
+/***********************************************/
+
+XmlNodePtr XmlNode::clone() const
+{
+  XmlNodePtr node = create(name);
+  node->text = text;
+  for(const XmlAttrPtr &attr : attribute)
+    node->attribute.push_back(std::make_shared<XmlAttribute>(attr->name, attr->text));
+  for(const XmlNodePtr &child : children)
+    node->children.push_back(child->clone());
+  return node;
 }
 
 /***********************************************/
@@ -88,10 +101,9 @@ XmlNodePtr XmlNode::parse(QXmlStreamReader &reader, QString &errorMessage)
   try
   {
     // header
-    auto type = reader.readNext();
-    if(type != QXmlStreamReader::StartDocument)
+    if(reader.readNext() != QXmlStreamReader::StartDocument)
     {
-      errorMessage = "XML header expected";
+      errorMessage = reader.hasError() ? QString("XML parser error: %1").arg(reader.errorString()) : QString("XML header expected");
       return nullptr;
     }
 
@@ -123,13 +135,8 @@ XmlNodePtr XmlNode::parse(QXmlStreamReader &reader, QString &errorMessage)
         if(stack.empty())
           root = xmlNode;
 
-        for(auto &attribute : reader.attributes())
-        {
-          XmlAttrPtr attr(new XmlAttribute());
-          attr->name = attribute.name().toString();
-          attr->text = attribute.value().toString();
-          xmlNode->addAttribute(attr);
-        }
+        for(const auto &attribute : reader.attributes())
+          xmlNode->addAttribute(std::make_shared<XmlAttribute>(attribute.qualifiedName().toString(), attribute.value().toString()));
 
         if(!stack.empty())
           stack.top()->addChild(xmlNode);
@@ -158,7 +165,7 @@ XmlNodePtr XmlNode::parse(QXmlStreamReader &reader, QString &errorMessage)
   }
   catch(std::exception &e)
   {
-    errorMessage = QString("XML parser error: critical error");
+    errorMessage = QString("XML parser error: %1").arg(e.what());
     return nullptr;
   }
 }
@@ -186,14 +193,17 @@ void XmlNode::writeFile(const QString &fileName, const XmlNodePtr &root)
 {
   try
   {
-    QFile file(fileName);
-    if(file.open(QFile::WriteOnly | QFile::Truncate))
-    {
-      QTextStream stream(&file);
-      write(stream, root, false);
-    }
-    else
-      throw(Exception("cannot open file"));
+    QSaveFile file(fileName); // writes into a temporary file, the file is replaced only if everything has been written
+    file.setDirectWriteFallback(true); // e.g. no permission to create a temporary file in the directory
+    if(!file.open(QIODevice::WriteOnly))
+      throw(Exception("cannot open file: "+file.errorString().toStdString()));
+    QTextStream stream(&file);
+    write(stream, root, false);
+    stream.flush();
+    if(stream.status() != QTextStream::Ok) // the temporary file is discarded, the file remains unchanged
+      throw(Exception("cannot write file (disk full?): "+file.errorString().toStdString()));
+    if(!file.commit()) // e.g. the file is locked by another program
+      throw(Exception("cannot replace file: "+file.errorString().toStdString()));
   }
   catch(std::exception &e)
   {
@@ -203,11 +213,12 @@ void XmlNode::writeFile(const QString &fileName, const XmlNodePtr &root)
 
 /***********************************************/
 
-void XmlNode::write(QTextStream &stream, const XmlNodePtr &root, bool writeCommentsAsElements)
+void XmlNode::write(QTextStream &stream, const XmlNodePtr &root, bool writeCommentsAsElements, bool writeHeader)
 {
   try
   {
-    stream<<"<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n";
+    if(writeHeader)
+      stream<<"<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n";
     root->write(stream, 0, writeCommentsAsElements);
   }
   catch(std::exception &e)
@@ -235,7 +246,13 @@ void XmlNode::write(QTextStream &stream, UInt depth, bool writeCommentsAsElement
   // special node -> translate to XML comment
   if(!writeCommentsAsElements && (getName() == "COMMENT"))
   {
-    stream<<QString(depth, '\t')<<"<!--"<<sanitizeXML(getText())<<"-->\n";
+    // the text of an XML comment is not escaped, but must not contain "--" and must not end with "-"
+    QString text = getText();
+    while(text.contains("--"))
+      text.replace("--", "- -");
+    if(text.endsWith('-'))
+      text += ' ';
+    stream<<QString(depth, '\t')<<"<!--"<<text<<"-->\n";
     return;
   }
 
@@ -289,7 +306,7 @@ XmlAttrPtr readAttribute(const XmlNodePtr &node, const QString &name, QString &v
 
 XmlAttrPtr writeAttribute(const XmlNodePtr &node, const QString &name, const QString &var)
 {
-  XmlAttrPtr attr = XmlAttrPtr(new XmlAttribute(name, var));
+  XmlAttrPtr attr = std::make_shared<XmlAttribute>(name, var);
   node->addAttribute(attr);
   return attr;
 }
