@@ -9,6 +9,7 @@
 - New program:      StarCamera2GraceL1b.
 - New class:        ParameterSelector: group.
 - New class:        Border: SatelliteVisibility.
+- New option:       config: option to add current git hash to groops.xsd.
 - New option:       conditionStringContains/MatchPattern: supports wildcards.
 - New option:       DoodsonHarmonicsCalculateAdmittance: added "useOnlyDoodsonForInterpolation".
 - Bugfix:           ConditionFileExist: fixed bug with wildcards.

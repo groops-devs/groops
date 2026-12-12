@@ -82,7 +82,7 @@ public:
   * Every program and class will be called. A call to @a readConfig does
   * not read any variables but identifies the configuration options.
   * These options will be saved in an XSD Schema file. */
-  static void writeSchema(const std::string &fileName);
+  static void writeSchema(const std::string &fileName, const std::string &gitHash);
 
   /** @brief Registers an element in an XSD Schema. */
   void xselement(const std::string &name, const std::string &type, Config::Appearance mustSet, Config::AppearanceCount count,

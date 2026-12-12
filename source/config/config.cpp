@@ -508,7 +508,7 @@ Config::Config()
 
 /***********************************************/
 
-void Config::writeSchema(const std::string &fileName)
+void Config::writeSchema(const std::string &fileName, const std::string &gitHash)
 {
   try
   {
@@ -566,6 +566,14 @@ void Config::writeSchema(const std::string &fileName)
     config.stack.top().type = SEQUENCE;
     config.xscomplexElement("groops", Config::SEQUENCE, Config::MUSTSET, "", "GROOPS (Gravity Recovery Object Oriented Programming System)", {});
     renameDeprecatedConfig(config, "programme", "program", date2time(2020, 6, 3));
+    if(!gitHash.empty())
+    {
+      StackNode top = config.stack.top();
+      config.stack.pop();
+      XmlNodePtr annotation = config.stack.top().xmlLastChild->findChild("xs:annotation");
+      writeXml(createXmlNode(annotation, "xs:appinfo"), "gitHash", gitHash);
+      config.stack.push(top);
+    }
 
     // global section
     readConfigSequence(config, "global", Config::MUSTSET, "", "global settings");
