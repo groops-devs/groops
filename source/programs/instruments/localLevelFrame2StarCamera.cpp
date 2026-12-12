@@ -66,9 +66,16 @@ void LocalLevelFrame2StarCamera::run(Config &config, Parallel::CommunicatorPtr c
       for(UInt k=0; k<A.rows(); k++)
       {
         // Local (north, east, down) -> global TRF
+        Angle  lon, lat;
+        Double h;
+        ellipsoid(constantOrigin ? origin : Vector3d(A.slice(k,1,1,3)), lon, lat, h);
+        const Vector3d z = normalize(-polar(lon, lat, 1.));             // down
+        const Vector3d y = normalize(crossProduct(z, Vector3d(0,0,1))); // east
+        const Vector3d x = normalize(crossProduct(y, z));               // north
+
         StarCameraEpoch epoch;
         epoch.time   = arc.at(k).time;
-        epoch.rotary = localNorthEastDown((constantOrigin ? origin : Vector3d(A.slice(k,1,1,3))), ellipsoid);
+        epoch.rotary = Rotary3d(x, y);
         scaArc.push_back(epoch);
       }
       return scaArc;

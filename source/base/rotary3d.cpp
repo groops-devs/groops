@@ -324,27 +324,3 @@ Rotary3d inverse(const Rotary3d &b)
 
 /***********************************************/
 
-Rotary3d localNorthEastDown(const Vector3d &point)
-{
-  const Vector3d z = normalize(-point);                           // down
-  const Vector3d y = normalize(crossProduct(z, Vector3d(0,0,1))); // east
-  const Vector3d x = normalize(crossProduct(y, z));               // north
-  Rotary3d rot;
-  rot.field[0][0] = x.x(); rot.field[0][1] = y.x(); rot.field[0][2] = z.x();
-  rot.field[1][0] = x.y(); rot.field[1][1] = y.y(); rot.field[1][2] = z.y();
-  rot.field[2][0] = x.z(); rot.field[2][1] = y.z(); rot.field[2][2] = z.z();
-  return rot;
-}
-
-/***********************************************/
-
-Rotary3d localNorthEastDown(const Vector3d &point, const Ellipsoid &ellipsoid)
-{
-  Angle  L, B;
-  Double h;
-  ellipsoid(point, L, B, h);
-  return localNorthEastDown(polar(L, B, 1.));
-}
-
-/***********************************************/
-

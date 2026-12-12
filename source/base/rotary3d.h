@@ -141,15 +141,6 @@ Rotary3d rotaryZ(Angle angle);
 * Transposed matrix. */
 Rotary3d inverse(const Rotary3d &b);
 
-/** @brief Rotational matrix from local system (north, east, down) to the global system (coordinate system of point). */
-//[[deprecated]]
-Rotary3d localNorthEastDown(const Vector3d &point);
-
-/** @brief Rotational matrix from local system (north, east, down) to the global system (coordinate system of point).
-* Converts @p point to ellipsoidal coordinates beforehand. */
-//[[deprecated]]
-Rotary3d localNorthEastDown(const Vector3d &point, const Ellipsoid &ellipsoid);
-
 /// @}
 
 /***********************************************/
