@@ -49,9 +49,9 @@ void Crd2NormalPoints::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
     FileName fileNameMeteorological;
     FileName fileNameIn;
 
-    readConfig(config, "outputfileNormalPoints",    fileNameNormalPoints,   Config::MUSTSET,  "output/normalsPoints_{station}.dat",  "loop variable: {station}", {"station"});
-    readConfig(config, "outputfileMeteorological",  fileNameMeteorological, Config::MUSTSET,  "output/meteorological_{station}.dat", "loop variable: {station}", {"station"});
-    readConfig(config, "inputfileSlrData",          fileNameIn,            Config::MUSTSET,  "", "SLR CRD files");
+    readConfig(config, "outputfileNormalPoints",   fileNameNormalPoints,   Config::MUSTSET, "output/normalsPoints_{station}.dat",  "loop variable: {station}", {"station"});
+    readConfig(config, "outputfileMeteorological", fileNameMeteorological, Config::MUSTSET, "output/meteorological_{station}.dat", "loop variable: {station}", {"station"});
+    readConfig(config, "inputfileSlrData",         fileNameIn,             Config::MUSTSET, "", "SLR CRD files");
     if(isCreateSchema(config)) return;
 
     // ==============================
@@ -59,7 +59,7 @@ void Crd2NormalPoints::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
     std::string stationMonumentNumber;
     Double transmitWavelength;
     std::string satelliteName;
-    Time sessionDate;
+    Time sessionStart;
 
     logStatus<<"read file <"<<fileNameIn<<">"<<Log::endl;
     InFile file(fileNameIn);
@@ -118,11 +118,10 @@ void Crd2NormalPoints::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
       }
       else if(type == "H4") // session header
       {
-        Int dataType,year, month, day;
+        Int dataType, year, month, day, hour, minute, second;
 
-        ss>>dataType>>year>>month>>day;
-        // Session time in UTC
-        sessionDate = date2time(year, month, day);
+        ss>>dataType>>year>>month>>day>>hour>>minute>>second;
+        sessionStart = date2time(year, month, day, hour, minute, second);
       }
       else if(type == "H5") // Prediction Header
       {
@@ -154,7 +153,9 @@ void Crd2NormalPoints::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
         ss>>seconds>>timeOfFlight>>systemId>>epoch>>window>>count>>binRms;
 
         // Time in UTC
-        Time time = sessionDate + seconds2time(seconds);
+        Time time = mjd2time(sessionStart.mjdInt()) + seconds2time(seconds);
+        if(time < sessionStart)
+          time += mjd2time(1.);
 
         switch(epoch)
         {
@@ -185,14 +186,14 @@ void Crd2NormalPoints::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
       else if(type == "20") // meteorological record
       {
         Double seconds, surfacePressure, surfaceTemperature, relativeHumidity;
-
         ss>>seconds>>surfacePressure>>surfaceTemperature>>relativeHumidity;
 
-        // GROOPS uses GPS time
-        Time time = timeUTC2GPS(sessionDate + seconds2time(seconds));
+        Time time = mjd2time(sessionStart.mjdInt()) + seconds2time(seconds);
+        if(time < sessionStart)
+          time += mjd2time(1.);
 
         // Is neccessary due to record 20 and 21 may be in unspecified order.
-        MeteorologicalEpoch& meteorologicalEpoch = metEpochGetOrInsert(time);
+        MeteorologicalEpoch& meteorologicalEpoch = metEpochGetOrInsert(timeUTC2GPS(time));
         // surface temperature in [K]
         meteorologicalEpoch.temperature = surfaceTemperature;
         // pressure in [Pa]: 1 millibar = 1 hPa = 100 Pa
@@ -204,14 +205,14 @@ void Crd2NormalPoints::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
       else if(type == "21")
       {
         Double seconds, windSpeed;
-
         ss>>seconds>>windSpeed;
 
-        // GROOPS uses GPS time
-        Time time = timeUTC2GPS(sessionDate + seconds2time(seconds));
+        Time time = mjd2time(sessionStart.mjdInt()) + seconds2time(seconds);
+        if(time < sessionStart)
+          time += mjd2time(1.);
 
         // Is neccessary due to record 20 and 21 may be in unspecified order.
-        MeteorologicalEpoch& meteorologicalEpoch = metEpochGetOrInsert(time);
+        MeteorologicalEpoch& meteorologicalEpoch = metEpochGetOrInsert(timeUTC2GPS(time));
         // Set wind speed at correct time
         meteorologicalEpoch.windSpeed = windSpeed;
       }

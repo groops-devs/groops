@@ -23,6 +23,7 @@
 - Bugfix:           Parallel: changed MPI_UNSIGNED to MPI_UNSIGNED_LONG_LONG.
 - Bugfix:           SLR: corrected sign for curved space-time correction.
 - Bugfix:           Ephemerides: fixed bug with empty origin config.
+- Bugfix:           Crd2NormalPoints: normal points after midnight are dated one day early
 - Bugfix:           SlrComModel2RangeBiasStationSatellite: corrected sign.
 - Other:            NetCDF: enable to read multidimensional variables to store in muliple columns.
 - Other:            Changed ftp.tugraz.at/outgoing/ITSG to ftp.tugraz.at/pub/ITSG.
