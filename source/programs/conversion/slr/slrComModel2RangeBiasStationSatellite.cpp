@@ -107,7 +107,7 @@ void SlrComModel2RangeBiasStationSatellite::run(Config &config, Parallel::Commun
 
       MiscValueEpoch epoch;
       epoch.time  = timeStart;
-      epoch.value = 1e-3 * range - reflector->range(0, 0); // mm -> m
+      epoch.value = reflector->range(0, 0) - 1e-3 * range; // mm -> m
       arcs[station].push_back(epoch);
       timesEnd[station] = timeEnd;
     }
