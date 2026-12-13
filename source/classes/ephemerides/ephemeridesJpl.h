@@ -51,9 +51,10 @@ inline EphemeridesJpl::EphemeridesJpl(Config &config)
   try
   {
     FileName fileName;
+    origin_ = EARTH;
 
     readConfig(config, "inputfileEphemerides", fileName, Config::MUSTSET, "{groopsDataDir}/tides/ephemerides_JPL_DE432.dat", "");
-    readConfig(config, "origin",               origin_,  Config::DEFAULT, "earth", "center of coordinate system");
+    readConfig(config, "origin",               origin_,  Config::MUSTSET, "earth", "center of coordinate system");
     if(isCreateSchema(config)) return;
 
     file.open(fileName);

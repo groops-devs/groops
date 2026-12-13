@@ -70,6 +70,8 @@ template<> Bool readConfig(Config &config, const std::string &name, Ephemerides:
   {
     if(isCreateSchema(config))
     {
+      if(mustSet != Config::MUSTSET)
+        throw(Exception("In readConfig("+config.currentNodeName()+"."+name+", type=planetType: only Config::MUSTSET is allowed."));
       config.xselement(name, "planetType", mustSet, Config::ONCE, defaultValue, annotation);
       return FALSE;
     }
@@ -92,7 +94,6 @@ EphemeridesPlanet::EphemeridesPlanet(Config &config, const std::string &name)
 {
   try
   {
-    planet = Ephemerides::EARTH;
     std::string choice;
 
     readConfigChoice(config, name, choice, Config::MUSTSET, "", "planet");

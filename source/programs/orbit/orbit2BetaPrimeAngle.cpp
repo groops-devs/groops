@@ -55,7 +55,7 @@ void Orbit2BetaPrimeAngle::run(Config &config, Parallel::CommunicatorPtr comm)
     readConfig(config, "inputfileOrbit",      fileNameOrbit,       Config::MUSTSET,  "",    "");
     readConfig(config, "inputfileInstrument", fileNamesInstrument, Config::OPTIONAL, "",    "data are appended");
     readConfig(config, "ephemerides",         ephemerides,         Config::MUSTSET,  "",    "");
-    readConfig(config, "planet",              planet,              Config::DEFAULT,  "sun", "");
+    readConfig(config, "planet",              planet,              Config::MUSTSET,  "sun", "");
     if(isCreateSchema(config)) return;
 
     // =======================

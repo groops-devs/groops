@@ -1337,7 +1337,7 @@
 				<xs:complexType>
 					<xs:sequence>
 						<xs:element name="inputfileEphemerides" type="filename" default="{groopsDataDir}/tides/ephemerides_JPL_DE432.dat"/>
-						<xs:element name="origin" type="planetType" minOccurs="0" default="earth">
+						<xs:element name="origin" type="planetType" default="earth">
 							<xs:annotation>
 								<xs:documentation>center of coordinate system</xs:documentation>
 							</xs:annotation>
@@ -18736,7 +18736,7 @@
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="ephemerides" type="ephemeridesType"/>
-						<xs:element name="planet" type="planetType" minOccurs="0" default="sun"/>
+						<xs:element name="planet" type="planetType" default="sun"/>
 					</xs:sequence>
 				</xs:complexType>
 			</xs:element>
