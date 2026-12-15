@@ -25,6 +25,7 @@
 - Bugfix:           Ephemerides: fixed bug with empty origin config.
 - Bugfix:           Crd2NormalPoints: normal points after midnight are dated one day early
 - Bugfix:           SlrComModel2RangeBiasStationSatellite: corrected sign.
+- Other:            SimulateStarCameraGnss: Added new attitude modes (smoothedYawSteering3/4 for BDS).
 - Other:            NetCDF: enable to read multidimensional variables to store in muliple columns.
 - Other:            Changed ftp.tugraz.at/outgoing/ITSG to ftp.tugraz.at/pub/ITSG.
 - Other:            ModelEquilibriumTide: Taking into account spatially varying density.

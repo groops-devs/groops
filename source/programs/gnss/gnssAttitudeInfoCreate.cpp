@@ -50,6 +50,14 @@ respective attitude modes and required parameters:
   \item \config{yawBias}: -0.7~deg
   \item \config{maxManeuverTime}: 1.5~h
 \end{itemize}
+\item \textbf{GPS-III} [8]
+\begin{itemize}
+  \item \config{defaultMode}: nominalYawSteering
+  \item \config{midnightMode}: smoothedYawSteering1
+  \item \config{noonMode}: smoothedYawSteering1
+  \item \config{midnightBetaThreshold}: 5.8~deg (auxiliary beta angle)
+  \item \config{noonBetaThreshold}: 5.8~deg (auxiliary beta angle)
+\end{itemize}
 \item \textbf{GLO-M} [3]
 \begin{itemize}
   \item \config{defaultMode}: nominalYawSteering
@@ -64,6 +72,8 @@ respective attitude modes and required parameters:
   \item \config{defaultMode}: nominalYawSteering
   \item \config{midnightMode}: smoothedYawSteering1
   \item \config{noonMode}: smoothedYawSteering1
+  \item \config{midnightBetaThreshold}: 2~deg (auxiliary beta angle, default if 0)
+  \item \config{noonBetaThreshold}: 2~deg (auxiliary beta angle, default if 0)
   \item \config{maxManeuverTime}: 1.5~h
 \end{itemize}
 \item \textbf{GAL-2} [4]
@@ -104,6 +114,14 @@ respective attitude modes and required parameters:
   \item \config{activationThreshold}: 5~deg
   \item \config{maxManeuverTime}: 13~h
 \end{itemize}
+\item \textbf{BDS-2I-6/7} [10]
+\begin{itemize}
+  \item \config{defaultMode}: nominalYawSteering
+  \item \config{midnightMode}: smoothedYawSteering3
+  \item \config{noonMode}: smoothedYawSteering3
+  \item \config{midnightBetaThreshold}: 2.8~deg
+  \item \config{noonBetaThreshold}: 2.8~deg
+\end{itemize}
 \item \textbf{BDS-3I/3SI} [6]
 \begin{itemize}
   \item \config{defaultMode}: nominalYawSteering
@@ -114,7 +132,7 @@ respective attitude modes and required parameters:
   \item \config{activationThreshold}: 6~deg
   \item \config{maxManeuverTime}: 5740~s
 \end{itemize}
-\item \textbf{BDS-3M/3SM} [6]
+\item \textbf{BDS-3M/3SM CAST} [6]
 \begin{itemize}
   \item \config{defaultMode}: nominalYawSteering
   \item \config{midnightMode}: smoothedYawSteering2
@@ -123,6 +141,17 @@ respective attitude modes and required parameters:
   \item \config{noonBetaThreshold}: 3~deg
   \item \config{activationThreshold}: 6~deg
   \item \config{maxManeuverTime}: 3090~s
+\end{itemize}
+\item \textbf{BDS-3M SECM} [9]
+\begin{itemize}
+  \item \config{defaultMode}: nominalYawSteering
+  \item \config{midnightMode}: smoothedYawSteering4
+  \item \config{noonMode}: smoothedYawSteering4
+  \item \config{maxYawRate}: 0.055~deg/s
+  \item \config{midnightBetaThreshold}: 3~deg
+  \item \config{noonBetaThreshold}: 3~deg
+  \item \config{activationThreshold}: 5~deg
+  \item \config{maxManeuverTime}: 24~h
 \end{itemize}
 \item \textbf{QZS-1} [7]
 \begin{itemize}
@@ -167,6 +196,9 @@ References for the attitude behavior information:
 \item \href{https://doi.org/10.1007/s10291-018-0783-1}{Wang et al. (2018)}
 \item \href{https://doi.org/10.1017/S0373463318000103}{Li et al. (2018)}
 \item \url{https://qzss.go.jp/en/technical/qzssinfo/index.html}
+\item \href{https://doi.org/10.1016/j.asr.2025.02.049}{Montenbruck et al. (2026)}
+\item \href{https://doi.org/10.1007/s00190-022-01698-7}{Yang et al. (2023)}
+\item \url{https://navigation-office.esa.int/attachments/32834483/1/BeiDou_IGSO-6_Yaw_Modeling.pdf}
 \end{enumerate}
 )";
 
@@ -193,7 +225,9 @@ public:
     CENTERED_MAX_YAW_STEERING = 6,            // e.g. QZS-2I, GLO-M (noon)
     SMOOTHED_YAW_STEERING_1 = 7,              // e.g. GAL-1
     SMOOTHED_YAW_STEERING_2 = 8,              // e.g. GAL-2, BDS-3M, BDS-3I
-    BETA_DEPENDENT_ORBIT_NORMAL = 9           // e.g. BDS-2M, BDS-2I, QZS-1
+    BETA_DEPENDENT_ORBIT_NORMAL = 9,          // e.g. BDS-2M, BDS-2I, QZS-1
+    SMOOTHED_YAW_STEERING_3 = 10,             // e.g. BDS-2I-6/7
+    SMOOTHED_YAW_STEERING_4 = 11              // e.g. BDS-3M-SECM (modified CSNO, Yang et al. 2023)
   };
 
   class AttitudeInfo
@@ -244,10 +278,14 @@ static Bool readConfig(Config &config, const std::string &name, GnssAttitudeInfo
         mode = GnssAttitudeInfoCreate::AttitudeMode::SHADOW_CONSTANT_YAW_STEERING;
       if(name != "defaultMode" && readConfigChoiceElement(config, "centeredMaxYawSteering", choice, "yaw at maximum yaw rate centered around noon/midnight (e.g. QZS-2I, GLO-M (noon))"))
         mode = GnssAttitudeInfoCreate::AttitudeMode::CENTERED_MAX_YAW_STEERING;
-      if(name != "defaultMode" && readConfigChoiceElement(config, "smoothedYawSteering1", choice, "yaw based on an auxiliary Sun vector for a smooth yaw maneuver (e.g. GAL-1)"))
+      if(name != "defaultMode" && readConfigChoiceElement(config, "smoothedYawSteering1", choice, "yaw based on an auxiliary Sun vector for a smooth yaw maneuver (e.g. GAL-1, GPS-III: beta thresholds define the auxiliary beta angle)"))
         mode = GnssAttitudeInfoCreate::AttitudeMode::SMOOTHED_YAW_STEERING_1;
       if(name != "defaultMode" && readConfigChoiceElement(config, "smoothedYawSteering2", choice, "yaw based on a modified yaw-steering law for a smooth yaw maneuver (e.g. GAL-2, BDS-3M, BDS-3I)"))
         mode = GnssAttitudeInfoCreate::AttitudeMode::SMOOTHED_YAW_STEERING_2;
+      if(name != "defaultMode" && readConfigChoiceElement(config, "smoothedYawSteering3", choice, "yaw based on a modified Sun elevation angle (e.g. BDS-2I-6/7; requires beta thresholds)"))
+        mode = GnssAttitudeInfoCreate::AttitudeMode::SMOOTHED_YAW_STEERING_3;
+      if(name != "defaultMode" && readConfigChoiceElement(config, "smoothedYawSteering4", choice, "modified CSNO yaw steering with delayed beta-angle zero transition (e.g. BDS-3M-SECM, Yang et al. 2023)"))
+        mode = GnssAttitudeInfoCreate::AttitudeMode::SMOOTHED_YAW_STEERING_4;
       if(name != "defaultMode" && readConfigChoiceElement(config, "betaDependentOrbitNormal", choice, "switch to orbit normal mode if below beta angle threshold (e.g. BDS-2M, BDS-2I, QZS-1)"))
         mode = GnssAttitudeInfoCreate::AttitudeMode::BETA_DEPENDENT_ORBIT_NORMAL;
       endChoice(config);
@@ -260,10 +298,10 @@ static Bool readConfig(Config &config, const std::string &name, GnssAttitudeInfo
     var.midnightMode = readMode("midnightMode", "attitude mode for maneuvers around orbit midnight");
     var.noonMode     = readMode("noonMode",     "attitude mode for maneuvers around orbit noon");
     readConfig(config, "maxYawRate",            var.maxYawRate,            Config::DEFAULT, "0",  "[degree/s] maximum yaw rate of the satellite");
-    readConfig(config, "yawBias",               var.yawBias,               Config::DEFAULT, "0",  "[degree] yaw bias applied in satellite attitude control system");
-    readConfig(config, "midnightBetaThreshold", var.midnightBetaThreshold, Config::DEFAULT, "0",  "[degree] limit midnight maneuver to this absolute angle of the Sun above/below the satellite orbital plane");
-    readConfig(config, "noonBetaThreshold",     var.noonBetaThreshold,     Config::DEFAULT, "0",  "[degree] limit noon maneuver to this absolute angle of the Sun above/below the satellite orbital plane");
-    readConfig(config, "activationThreshold",   var.activationThreshold,   Config::DEFAULT, "0",  "[degree] limit maneuver to this yaw/Earth-spacecraft-Sun angle (depending on mode)");
+    readConfig(config, "yawBias",               var.yawBias,               Config::DEFAULT, "0",  "[deg] yaw bias applied in satellite attitude control system");
+    readConfig(config, "midnightBetaThreshold", var.midnightBetaThreshold, Config::DEFAULT, "0",  "[deg] limit midnight maneuver to this absolute angle of the Sun above/below the satellite orbital plane");
+    readConfig(config, "noonBetaThreshold",     var.noonBetaThreshold,     Config::DEFAULT, "0",  "[deg] limit noon maneuver to this absolute angle of the Sun above/below the satellite orbital plane");
+    readConfig(config, "activationThreshold",   var.activationThreshold,   Config::DEFAULT, "0",  "[deg] limit maneuver to this yaw/Earth-spacecraft-Sun angle (depending on mode)");
     readConfig(config, "maxManeuverTime",       var.maxManeuverTime,       Config::DEFAULT, "0",  "[s] maximum duration of maneuver or maximum maneuver lookup time before/after orbit start/end");
     endSequence(config);
 

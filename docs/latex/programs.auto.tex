@@ -621,6 +621,14 @@ respective attitude modes and required parameters:
   \item \config{yawBias}: -0.7~deg
   \item \config{maxManeuverTime}: 1.5~h
 \end{itemize}
+\item \textbf{GPS-III} [8]
+\begin{itemize}
+  \item \config{defaultMode}: nominalYawSteering
+  \item \config{midnightMode}: smoothedYawSteering1
+  \item \config{noonMode}: smoothedYawSteering1
+  \item \config{midnightBetaThreshold}: 5.8~deg (auxiliary beta angle)
+  \item \config{noonBetaThreshold}: 5.8~deg (auxiliary beta angle)
+\end{itemize}
 \item \textbf{GLO-M} [3]
 \begin{itemize}
   \item \config{defaultMode}: nominalYawSteering
@@ -635,6 +643,8 @@ respective attitude modes and required parameters:
   \item \config{defaultMode}: nominalYawSteering
   \item \config{midnightMode}: smoothedYawSteering1
   \item \config{noonMode}: smoothedYawSteering1
+  \item \config{midnightBetaThreshold}: 2~deg (auxiliary beta angle, default if 0)
+  \item \config{noonBetaThreshold}: 2~deg (auxiliary beta angle, default if 0)
   \item \config{maxManeuverTime}: 1.5~h
 \end{itemize}
 \item \textbf{GAL-2} [4]
@@ -675,6 +685,14 @@ respective attitude modes and required parameters:
   \item \config{activationThreshold}: 5~deg
   \item \config{maxManeuverTime}: 13~h
 \end{itemize}
+\item \textbf{BDS-2I-6/7} [10]
+\begin{itemize}
+  \item \config{defaultMode}: nominalYawSteering
+  \item \config{midnightMode}: smoothedYawSteering3
+  \item \config{noonMode}: smoothedYawSteering3
+  \item \config{midnightBetaThreshold}: 2.8~deg
+  \item \config{noonBetaThreshold}: 2.8~deg
+\end{itemize}
 \item \textbf{BDS-3I/3SI} [6]
 \begin{itemize}
   \item \config{defaultMode}: nominalYawSteering
@@ -685,7 +703,7 @@ respective attitude modes and required parameters:
   \item \config{activationThreshold}: 6~deg
   \item \config{maxManeuverTime}: 5740~s
 \end{itemize}
-\item \textbf{BDS-3M/3SM} [6]
+\item \textbf{BDS-3M/3SM CAST} [6]
 \begin{itemize}
   \item \config{defaultMode}: nominalYawSteering
   \item \config{midnightMode}: smoothedYawSteering2
@@ -694,6 +712,17 @@ respective attitude modes and required parameters:
   \item \config{noonBetaThreshold}: 3~deg
   \item \config{activationThreshold}: 6~deg
   \item \config{maxManeuverTime}: 3090~s
+\end{itemize}
+\item \textbf{BDS-3M SECM} [9]
+\begin{itemize}
+  \item \config{defaultMode}: nominalYawSteering
+  \item \config{midnightMode}: smoothedYawSteering4
+  \item \config{noonMode}: smoothedYawSteering4
+  \item \config{maxYawRate}: 0.055~deg/s
+  \item \config{midnightBetaThreshold}: 3~deg
+  \item \config{noonBetaThreshold}: 3~deg
+  \item \config{activationThreshold}: 5~deg
+  \item \config{maxManeuverTime}: 24~h
 \end{itemize}
 \item \textbf{QZS-1} [7]
 \begin{itemize}
@@ -738,6 +767,9 @@ References for the attitude behavior information:
 \item \href{https://doi.org/10.1007/s10291-018-0783-1}{Wang et al. (2018)}
 \item \href{https://doi.org/10.1017/S0373463318000103}{Li et al. (2018)}
 \item \url{https://qzss.go.jp/en/technical/qzssinfo/index.html}
+\item \href{https://doi.org/10.1016/j.asr.2025.02.049}{Montenbruck et al. (2026)}
+\item \href{https://doi.org/10.1007/s00190-022-01698-7}{Yang et al. (2023)}
+\item \url{https://navigation-office.esa.int/attachments/32834483/1/BeiDou_IGSO-6_Yaw_Modeling.pdf}
 \end{enumerate}
 
 
@@ -760,22 +792,26 @@ Name & Type & Annotation\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~shadowMaxYawSteeringAndStop & \hfuzz=500pt  & \hfuzz=500pt yaw at maximum yaw rate from shadow start until nominal yaw angle at shadow end is reached, then stop (e.g. GLO-M (midnight))\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~shadowConstantYawSteering & \hfuzz=500pt  & \hfuzz=500pt yaw at constant yaw rate from shadow start to end (e.g. GPS-IIF (midnight))\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~centeredMaxYawSteering & \hfuzz=500pt  & \hfuzz=500pt yaw at maximum yaw rate centered around noon/midnight (e.g. QZS-2I, GLO-M (noon))\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~smoothedYawSteering1 & \hfuzz=500pt  & \hfuzz=500pt yaw based on an auxiliary Sun vector for a smooth yaw maneuver (e.g. GAL-1)\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~smoothedYawSteering1 & \hfuzz=500pt  & \hfuzz=500pt yaw based on an auxiliary Sun vector for a smooth yaw maneuver (e.g. GAL-1, GPS-III: beta thresholds define the auxiliary beta angle)\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~smoothedYawSteering2 & \hfuzz=500pt  & \hfuzz=500pt yaw based on a modified yaw-steering law for a smooth yaw maneuver (e.g. GAL-2, BDS-3M, BDS-3I)\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~smoothedYawSteering3 & \hfuzz=500pt  & \hfuzz=500pt yaw based on a modified Sun elevation angle (e.g. BDS-2I-6/7; requires beta thresholds)\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~smoothedYawSteering4 & \hfuzz=500pt  & \hfuzz=500pt modified CSNO yaw steering with delayed beta-angle zero transition (e.g. BDS-3M-SECM, Yang et al. 2023)\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~betaDependentOrbitNormal & \hfuzz=500pt  & \hfuzz=500pt switch to orbit normal mode if below beta angle threshold (e.g. BDS-2M, BDS-2I, QZS-1)\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~noonMode & \hfuzz=500pt choice & \hfuzz=500pt attitude mode for maneuvers around orbit noon\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~nominalYawSteering & \hfuzz=500pt  & \hfuzz=500pt yaw to keep solar panels aligned to Sun (e.g. most GNSS satellites outside eclipse)\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~orbitNormal & \hfuzz=500pt  & \hfuzz=500pt keep fixed yaw angle, for example point X-axis in flight direction (e.g. BDS-2G, BDS-3G, QZS-2G)\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~catchUpYawSteering & \hfuzz=500pt  & \hfuzz=500pt yaw at maximum yaw rate to catch up to nominal yaw angle (e.g. GPS-* (noon), GPS-IIR (midnight))\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~centeredMaxYawSteering & \hfuzz=500pt  & \hfuzz=500pt yaw at maximum yaw rate centered around noon/midnight (e.g. QZS-2I, GLO-M (noon))\\
-\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~smoothedYawSteering1 & \hfuzz=500pt  & \hfuzz=500pt yaw based on an auxiliary Sun vector for a smooth yaw maneuver (e.g. GAL-1)\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~smoothedYawSteering1 & \hfuzz=500pt  & \hfuzz=500pt yaw based on an auxiliary Sun vector for a smooth yaw maneuver (e.g. GAL-1, GPS-III: beta thresholds define the auxiliary beta angle)\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~smoothedYawSteering2 & \hfuzz=500pt  & \hfuzz=500pt yaw based on a modified yaw-steering law for a smooth yaw maneuver (e.g. GAL-2, BDS-3M, BDS-3I)\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~smoothedYawSteering3 & \hfuzz=500pt  & \hfuzz=500pt yaw based on a modified Sun elevation angle (e.g. BDS-2I-6/7; requires beta thresholds)\\
+\hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~smoothedYawSteering4 & \hfuzz=500pt  & \hfuzz=500pt modified CSNO yaw steering with delayed beta-angle zero transition (e.g. BDS-3M-SECM, Yang et al. 2023)\\
 \hfuzz=500pt\quad\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element-mustset.pdf}~betaDependentOrbitNormal & \hfuzz=500pt  & \hfuzz=500pt switch to orbit normal mode if below beta angle threshold (e.g. BDS-2M, BDS-2I, QZS-1)\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~maxYawRate & \hfuzz=500pt double & \hfuzz=500pt [degree/s] maximum yaw rate of the satellite\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~yawBias & \hfuzz=500pt double & \hfuzz=500pt [degree] yaw bias applied in satellite attitude control system\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~midnightBetaThreshold & \hfuzz=500pt double & \hfuzz=500pt [degree] limit midnight maneuver to this absolute angle of the Sun above/below the satellite orbital plane\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~noonBetaThreshold & \hfuzz=500pt double & \hfuzz=500pt [degree] limit noon maneuver to this absolute angle of the Sun above/below the satellite orbital plane\\
-\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~activationThreshold & \hfuzz=500pt double & \hfuzz=500pt [degree] limit maneuver to this yaw/Earth-spacecraft-Sun angle (depending on mode)\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~yawBias & \hfuzz=500pt double & \hfuzz=500pt [deg] yaw bias applied in satellite attitude control system\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~midnightBetaThreshold & \hfuzz=500pt double & \hfuzz=500pt [deg] limit midnight maneuver to this absolute angle of the Sun above/below the satellite orbital plane\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~noonBetaThreshold & \hfuzz=500pt double & \hfuzz=500pt [deg] limit noon maneuver to this absolute angle of the Sun above/below the satellite orbital plane\\
+\hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~activationThreshold & \hfuzz=500pt double & \hfuzz=500pt [deg] limit maneuver to this yaw/Earth-spacecraft-Sun angle (depending on mode)\\
 \hfuzz=500pt\includegraphics[width=1em]{connector.pdf}\includegraphics[width=1em]{element.pdf}~maxManeuverTime & \hfuzz=500pt double & \hfuzz=500pt [s] maximum duration of maneuver or maximum maneuver lookup time before/after orbit start/end\\
 \hline
 \end{tabularx}
@@ -7280,6 +7316,10 @@ modes with a brief explanation and references:
       Yaw based on an auxiliary Sun vector for a smooth yaw maneuver (e.g. GAL-1) [5]
 \item \textbf{smoothedYawSteering2}:
       Yaw based on a modified yaw-steering law for a smooth yaw maneuver (e.g. GAL-2, BDS-3M, BDS-3I) [5, 6]
+\item \textbf{smoothedYawSteering3}:
+      Yaw based on a modified Sun elevation angle (e.g. BDS-2I-6/7) [10]
+\item \textbf{smoothedYawSteering4}:
+      Modified CSNO yaw steering with delayed transition after the beta-angle crosses zero (e.g. BDS-3M-SECM) [9]
 \item \textbf{betaDependentOrbitNormal}:
       Switch to orbit normal mode if below beta angle threshold (e.g. BDS-2M, BDS-2I, QZS-1) [7, 8]
 \end{itemize}
@@ -7299,6 +7339,8 @@ References for the attitude modes:
 \item \href{https://doi.org/10.1007/s10291-018-0783-1}{Wang et al. (2018)}
 \item \href{https://doi.org/10.1017/S0373463318000103}{Li et al. (2018)}
 \item \url{https://qzss.go.jp/en/technical/qzssinfo/index.html}
+\item \href{https://doi.org/10.1007/s00190-022-01698-7}{Yang et al. (2023)}
+\item \url{https://navigation-office.esa.int/attachments/32834483/1/BeiDou_IGSO-6_Yaw_Modeling.pdf}
 \end{enumerate}
 
 

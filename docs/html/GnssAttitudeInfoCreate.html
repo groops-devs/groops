@@ -138,6 +138,21 @@ respective attitude modes and required parameters:
 <strong class="groops-config-element">maxManeuverTime</strong>: 1.5 h
 </li></ul>
 
+<li><b>GPS-III</b> [8]
+<ul>
+
+  </li><li>
+<strong class="groops-config-element">defaultMode</strong>: nominalYawSteering
+  </li><li>
+<strong class="groops-config-element">midnightMode</strong>: smoothedYawSteering1
+  </li><li>
+<strong class="groops-config-element">noonMode</strong>: smoothedYawSteering1
+  </li><li>
+<strong class="groops-config-element">midnightBetaThreshold</strong>: 5.8 deg (auxiliary beta angle)
+  </li><li>
+<strong class="groops-config-element">noonBetaThreshold</strong>: 5.8 deg (auxiliary beta angle)
+</li></ul>
+
 <li><b>GLO-M</b> [3]
 <ul>
 
@@ -164,6 +179,10 @@ respective attitude modes and required parameters:
 <strong class="groops-config-element">midnightMode</strong>: smoothedYawSteering1
   </li><li>
 <strong class="groops-config-element">noonMode</strong>: smoothedYawSteering1
+  </li><li>
+<strong class="groops-config-element">midnightBetaThreshold</strong>: 2 deg (auxiliary beta angle, default if 0)
+  </li><li>
+<strong class="groops-config-element">noonBetaThreshold</strong>: 2 deg (auxiliary beta angle, default if 0)
   </li><li>
 <strong class="groops-config-element">maxManeuverTime</strong>: 1.5 h
 </li></ul>
@@ -240,6 +259,21 @@ respective attitude modes and required parameters:
 <strong class="groops-config-element">maxManeuverTime</strong>: 13 h
 </li></ul>
 
+<li><b>BDS-2I-6/7</b> [10]
+<ul>
+
+  </li><li>
+<strong class="groops-config-element">defaultMode</strong>: nominalYawSteering
+  </li><li>
+<strong class="groops-config-element">midnightMode</strong>: smoothedYawSteering3
+  </li><li>
+<strong class="groops-config-element">noonMode</strong>: smoothedYawSteering3
+  </li><li>
+<strong class="groops-config-element">midnightBetaThreshold</strong>: 2.8 deg
+  </li><li>
+<strong class="groops-config-element">noonBetaThreshold</strong>: 2.8 deg
+</li></ul>
+
 <li><b>BDS-3I/3SI</b> [6]
 <ul>
 
@@ -259,7 +293,7 @@ respective attitude modes and required parameters:
 <strong class="groops-config-element">maxManeuverTime</strong>: 5740 s
 </li></ul>
 
-<li><b>BDS-3M/3SM</b> [6]
+<li><b>BDS-3M/3SM CAST</b> [6]
 <ul>
 
   </li><li>
@@ -276,6 +310,27 @@ respective attitude modes and required parameters:
 <strong class="groops-config-element">activationThreshold</strong>: 6 deg
   </li><li>
 <strong class="groops-config-element">maxManeuverTime</strong>: 3090 s
+</li></ul>
+
+<li><b>BDS-3M SECM</b> [9]
+<ul>
+
+  </li><li>
+<strong class="groops-config-element">defaultMode</strong>: nominalYawSteering
+  </li><li>
+<strong class="groops-config-element">midnightMode</strong>: smoothedYawSteering4
+  </li><li>
+<strong class="groops-config-element">noonMode</strong>: smoothedYawSteering4
+  </li><li>
+<strong class="groops-config-element">maxYawRate</strong>: 0.055 deg/s
+  </li><li>
+<strong class="groops-config-element">midnightBetaThreshold</strong>: 3 deg
+  </li><li>
+<strong class="groops-config-element">noonBetaThreshold</strong>: 3 deg
+  </li><li>
+<strong class="groops-config-element">activationThreshold</strong>: 5 deg
+  </li><li>
+<strong class="groops-config-element">maxManeuverTime</strong>: 24 h
 </li></ul>
 
 <li><b>QZS-1</b> [7]
@@ -350,6 +405,12 @@ respective attitude modes and required parameters:
 <a href="https://doi.org/10.1017/S0373463318000103">Li et al. (2018)</a>
 </li><li>
 <a href="https://qzss.go.jp/en/technical/qzssinfo/index.html" target="_blank">https://qzss.go.jp/en/technical/qzssinfo/index.html</a>
+</li><li>
+<a href="https://doi.org/10.1016/j.asr.2025.02.049">Montenbruck et al. (2026)</a>
+</li><li>
+<a href="https://doi.org/10.1007/s00190-022-01698-7">Yang et al. (2023)</a>
+</li><li>
+<a href="https://navigation-office.esa.int/attachments/32834483/1/BeiDou_IGSO-6_Yaw_Modeling.pdf" target="_blank">https://navigation-office.esa.int/attachments/32834483/1/BeiDou_IGSO-6_Yaw_Modeling.pdf</a>
 </li></ol>
 
 </p>
@@ -369,22 +430,26 @@ respective attitude modes and required parameters:
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-2"><div class="h-100 config mustset">shadowMaxYawSteeringAndStop</div></div></td><td></td><td>yaw at maximum yaw rate from shadow start until nominal yaw angle at shadow end is reached, then stop (e.g. GLO-M (midnight))</td></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-2"><div class="h-100 config mustset">shadowConstantYawSteering</div></div></td><td></td><td>yaw at constant yaw rate from shadow start to end (e.g. GPS-IIF (midnight))</td></tr>
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-2"><div class="h-100 config mustset">centeredMaxYawSteering</div></div></td><td></td><td>yaw at maximum yaw rate centered around noon/midnight (e.g. QZS-2I, GLO-M (noon))</td></tr>
-<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-2"><div class="h-100 config mustset">smoothedYawSteering1</div></div></td><td></td><td>yaw based on an auxiliary Sun vector for a smooth yaw maneuver (e.g. GAL-1)</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-2"><div class="h-100 config mustset">smoothedYawSteering1</div></div></td><td></td><td>yaw based on an auxiliary Sun vector for a smooth yaw maneuver (e.g. GAL-1, GPS-III: beta thresholds define the auxiliary beta angle)</td></tr>
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-2"><div class="h-100 config mustset">smoothedYawSteering2</div></div></td><td></td><td>yaw based on a modified yaw-steering law for a smooth yaw maneuver (e.g. GAL-2, BDS-3M, BDS-3I)</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-2"><div class="h-100 config mustset">smoothedYawSteering3</div></div></td><td></td><td>yaw based on a modified Sun elevation angle (e.g. BDS-2I-6/7; requires beta thresholds)</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-2"><div class="h-100 config mustset">smoothedYawSteering4</div></div></td><td></td><td>modified CSNO yaw steering with delayed beta-angle zero transition (e.g. BDS-3M-SECM, Yang et al. 2023)</td></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-2"><div class="h-100 config mustset">betaDependentOrbitNormal</div></div></td><td></td><td>switch to orbit normal mode if below beta angle threshold (e.g. BDS-2M, BDS-2I, QZS-1)</td></tr>
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-1"><div class="h-100 config mustset">noonMode</div></div></td><td>choice</td><td>attitude mode for maneuvers around orbit noon</td></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-2"><div class="h-100 config mustset">nominalYawSteering</div></div></td><td></td><td>yaw to keep solar panels aligned to Sun (e.g. most GNSS satellites outside eclipse)</td></tr>
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-2"><div class="h-100 config mustset">orbitNormal</div></div></td><td></td><td>keep fixed yaw angle, for example point X-axis in flight direction (e.g. BDS-2G, BDS-3G, QZS-2G)</td></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-2"><div class="h-100 config mustset">catchUpYawSteering</div></div></td><td></td><td>yaw at maximum yaw rate to catch up to nominal yaw angle (e.g. GPS-* (noon), GPS-IIR (midnight))</td></tr>
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-2"><div class="h-100 config mustset">centeredMaxYawSteering</div></div></td><td></td><td>yaw at maximum yaw rate centered around noon/midnight (e.g. QZS-2I, GLO-M (noon))</td></tr>
-<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-2"><div class="h-100 config mustset">smoothedYawSteering1</div></div></td><td></td><td>yaw based on an auxiliary Sun vector for a smooth yaw maneuver (e.g. GAL-1)</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-2"><div class="h-100 config mustset">smoothedYawSteering1</div></div></td><td></td><td>yaw based on an auxiliary Sun vector for a smooth yaw maneuver (e.g. GAL-1, GPS-III: beta thresholds define the auxiliary beta angle)</td></tr>
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-2"><div class="h-100 config mustset">smoothedYawSteering2</div></div></td><td></td><td>yaw based on a modified yaw-steering law for a smooth yaw maneuver (e.g. GAL-2, BDS-3M, BDS-3I)</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-2"><div class="h-100 config mustset">smoothedYawSteering3</div></div></td><td></td><td>yaw based on a modified Sun elevation angle (e.g. BDS-2I-6/7; requires beta thresholds)</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-2"><div class="h-100 config mustset">smoothedYawSteering4</div></div></td><td></td><td>modified CSNO yaw steering with delayed beta-angle zero transition (e.g. BDS-3M-SECM, Yang et al. 2023)</td></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-2"><div class="h-100 config mustset">betaDependentOrbitNormal</div></div></td><td></td><td>switch to orbit normal mode if below beta angle threshold (e.g. BDS-2M, BDS-2I, QZS-1)</td></tr>
 <tr class=""><td class="m-0"><div class="h-100 config-tree depth-1"><div class="h-100 config optional">maxYawRate</div></div></td><td>double</td><td>[degree/s] maximum yaw rate of the satellite</td></tr>
-<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-1"><div class="h-100 config optional">yawBias</div></div></td><td>double</td><td>[degree] yaw bias applied in satellite attitude control system</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-1"><div class="h-100 config optional">midnightBetaThreshold</div></div></td><td>double</td><td>[degree] limit midnight maneuver to this absolute angle of the Sun above/below the satellite orbital plane</td></tr>
-<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-1"><div class="h-100 config optional">noonBetaThreshold</div></div></td><td>double</td><td>[degree] limit noon maneuver to this absolute angle of the Sun above/below the satellite orbital plane</td></tr>
-<tr class=""><td class="m-0"><div class="h-100 config-tree depth-1"><div class="h-100 config optional">activationThreshold</div></div></td><td>double</td><td>[degree] limit maneuver to this yaw/Earth-spacecraft-Sun angle (depending on mode)</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-1"><div class="h-100 config optional">yawBias</div></div></td><td>double</td><td>[deg] yaw bias applied in satellite attitude control system</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-1"><div class="h-100 config optional">midnightBetaThreshold</div></div></td><td>double</td><td>[deg] limit midnight maneuver to this absolute angle of the Sun above/below the satellite orbital plane</td></tr>
+<tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-1"><div class="h-100 config optional">noonBetaThreshold</div></div></td><td>double</td><td>[deg] limit noon maneuver to this absolute angle of the Sun above/below the satellite orbital plane</td></tr>
+<tr class=""><td class="m-0"><div class="h-100 config-tree depth-1"><div class="h-100 config optional">activationThreshold</div></div></td><td>double</td><td>[deg] limit maneuver to this yaw/Earth-spacecraft-Sun angle (depending on mode)</td></tr>
 <tr class="table-light"><td class="m-0"><div class="h-100 config-tree depth-1"><div class="h-100 config optional">maxManeuverTime</div></div></td><td>double</td><td>[s] maximum duration of maneuver or maximum maneuver lookup time before/after orbit start/end</td></tr>
 </table>
 
