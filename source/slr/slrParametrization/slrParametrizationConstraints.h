@@ -54,7 +54,7 @@ class SlrParametrizationConstraints : public SlrParametrizationBase
 public:
   SlrParametrizationConstraints(Config &config);
 
-  void init(Slr *slr, const std::vector<const SlrParametrizationGravityField*> &/*paramGravityField*/) {this->slr = slr;}
+  void init(Slr *slr, const std::vector<const SlrParametrizationGravityField*> &/*paramGravityField*/) override {this->slr = slr;}
   void constraints(const SlrNormalEquationInfo &normalEquationInfo, MatrixDistributed &normals, std::vector<Matrix> &n, Double &lPl, UInt &obsCount) const override;
 };
 
