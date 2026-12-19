@@ -12114,12 +12114,22 @@
 												</xs:element>
 												<xs:element name="smoothedYawSteering1">
 													<xs:annotation>
-														<xs:documentation>yaw based on an auxiliary Sun vector for a smooth yaw maneuver (e.g. GAL-1)</xs:documentation>
+														<xs:documentation>yaw based on an auxiliary Sun vector for a smooth yaw maneuver (e.g. GAL-1, GPS-III: beta thresholds define the auxiliary beta angle)</xs:documentation>
 													</xs:annotation>
 												</xs:element>
 												<xs:element name="smoothedYawSteering2">
 													<xs:annotation>
 														<xs:documentation>yaw based on a modified yaw-steering law for a smooth yaw maneuver (e.g. GAL-2, BDS-3M, BDS-3I)</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+												<xs:element name="smoothedYawSteering3">
+													<xs:annotation>
+														<xs:documentation>yaw based on a modified Sun elevation angle (e.g. BDS-2I-6/7; requires beta thresholds)</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+												<xs:element name="smoothedYawSteering4">
+													<xs:annotation>
+														<xs:documentation>modified CSNO yaw steering with delayed beta-angle zero transition (e.g. BDS-3M-SECM, Yang et al. 2023)</xs:documentation>
 													</xs:annotation>
 												</xs:element>
 												<xs:element name="betaDependentOrbitNormal">
@@ -12158,12 +12168,22 @@
 												</xs:element>
 												<xs:element name="smoothedYawSteering1">
 													<xs:annotation>
-														<xs:documentation>yaw based on an auxiliary Sun vector for a smooth yaw maneuver (e.g. GAL-1)</xs:documentation>
+														<xs:documentation>yaw based on an auxiliary Sun vector for a smooth yaw maneuver (e.g. GAL-1, GPS-III: beta thresholds define the auxiliary beta angle)</xs:documentation>
 													</xs:annotation>
 												</xs:element>
 												<xs:element name="smoothedYawSteering2">
 													<xs:annotation>
 														<xs:documentation>yaw based on a modified yaw-steering law for a smooth yaw maneuver (e.g. GAL-2, BDS-3M, BDS-3I)</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+												<xs:element name="smoothedYawSteering3">
+													<xs:annotation>
+														<xs:documentation>yaw based on a modified Sun elevation angle (e.g. BDS-2I-6/7; requires beta thresholds)</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+												<xs:element name="smoothedYawSteering4">
+													<xs:annotation>
+														<xs:documentation>modified CSNO yaw steering with delayed beta-angle zero transition (e.g. BDS-3M-SECM, Yang et al. 2023)</xs:documentation>
 													</xs:annotation>
 												</xs:element>
 												<xs:element name="betaDependentOrbitNormal">
@@ -12181,22 +12201,22 @@
 									</xs:element>
 									<xs:element name="yawBias" type="double" minOccurs="0" default="0">
 										<xs:annotation>
-											<xs:documentation>[degree] yaw bias applied in satellite attitude control system</xs:documentation>
+											<xs:documentation>[deg] yaw bias applied in satellite attitude control system</xs:documentation>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="midnightBetaThreshold" type="double" minOccurs="0" default="0">
 										<xs:annotation>
-											<xs:documentation>[degree] limit midnight maneuver to this absolute angle of the Sun above/below the satellite orbital plane</xs:documentation>
+											<xs:documentation>[deg] limit midnight maneuver to this absolute angle of the Sun above/below the satellite orbital plane</xs:documentation>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="noonBetaThreshold" type="double" minOccurs="0" default="0">
 										<xs:annotation>
-											<xs:documentation>[degree] limit noon maneuver to this absolute angle of the Sun above/below the satellite orbital plane</xs:documentation>
+											<xs:documentation>[deg] limit noon maneuver to this absolute angle of the Sun above/below the satellite orbital plane</xs:documentation>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="activationThreshold" type="double" minOccurs="0" default="0">
 										<xs:annotation>
-											<xs:documentation>[degree] limit maneuver to this yaw/Earth-spacecraft-Sun angle (depending on mode)</xs:documentation>
+											<xs:documentation>[deg] limit maneuver to this yaw/Earth-spacecraft-Sun angle (depending on mode)</xs:documentation>
 										</xs:annotation>
 									</xs:element>
 									<xs:element name="maxManeuverTime" type="double" minOccurs="0" default="0">
