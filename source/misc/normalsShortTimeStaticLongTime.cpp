@@ -259,7 +259,7 @@ void NormalsShortTimeStaticLongTime::setBlocks(const std::vector<UInt> &arcsInte
   try
   {
     for(UInt idInterval=0; idInterval+1<arcsInterval.size(); idInterval++)
-      if(arcsInterval.at(idInterval+1)-arcsInterval.at(idInterval) > 0)
+      if(arcsInterval.at(idInterval+1) > arcsInterval.at(idInterval))
         for(UInt i=0; i<indexN.at(idInterval).size(); i++)
           for(UInt k=i; k<indexN.at(idInterval).size(); k++)
           {
