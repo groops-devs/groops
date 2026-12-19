@@ -95,7 +95,7 @@ static std::map<QString, QString> readAnnotation(XsdElementPtr element, XmlNodeP
         renames[splits[1]] = splits[3];
       else if((splits.size() >= 2) && (splits[0] == "tag:")) // format: "tag: name"
         element->tags.append(splits[1]);
-      else if((splits.size() >= 2) && (splits[0] == "variable:"))
+      else if((splits.size() >= 2) && (splits[0] == "var:"))
         element->variables.append(splits[1]);
     }
 

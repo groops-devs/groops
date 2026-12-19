@@ -64,6 +64,11 @@ set(SOURCES
 )
 if(WIN32)
   list(APPEND SOURCES resources/groops.rc) # application icon
+elseif(APPLE)
+  set(MACOSX_BUNDLE_ICON_FILE groops.icns)
+  set(GROOPS_MACOSX_ICON "${CMAKE_CURRENT_SOURCE_DIR}/resources/groops.icns")
+  set_source_files_properties("${GROOPS_MACOSX_ICON}" PROPERTIES MACOSX_PACKAGE_LOCATION "Resources")
+  list(APPEND SOURCES "${GROOPS_MACOSX_ICON}")
 endif()
 
 qt_add_executable(groopsGui WIN32 MACOSX_BUNDLE ${SOURCES})
