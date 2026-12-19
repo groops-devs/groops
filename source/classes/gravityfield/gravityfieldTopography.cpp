@@ -210,7 +210,7 @@ Double GravityfieldTopography::potential(const Time &/*time*/, const Vector3d &p
             for(UInt iz=0; iz<2; iz++)
             {
               const Double l = std::sqrt(x[ix]*x[ix]+y[iy]*y[iy]+z[iz]*z[iz]);
-              sum2 += std::pow(-1, ix+iy+iz) * (x[ix]*y[iy]*std::log(z[iz]+l) + y[iy]*z[iz]*std::log(x[ix]+l) + z[iz]*x[ix]*std::log(y[iy]+l)
+              sum2 += (((ix+iy+iz)&1) ? -1. : 1.) * (x[ix]*y[iy]*std::log(z[iz]+l) + y[iy]*z[iz]*std::log(x[ix]+l) + z[iz]*x[ix]*std::log(y[iy]+l)
                      -0.5*(x[ix]*x[ix]*std::atan(y[iy]*z[iz]/(x[ix]*l)) + y[iy]*y[iy]*std::atan(z[iz]*x[ix]/(y[iy]*l)) + z[iz]*z[iz]*std::atan(x[ix]*y[iy]/(z[iz]*l))));
             }
         sum += sum2 * rho(i,k);
@@ -306,7 +306,7 @@ Double GravityfieldTopography::radialGradient(const Time &/*time*/, const Vector
           for(UInt iy=0; iy<2; iy++)
             for(UInt iz=0; iz<2; iz++)
             {
-              const Double sign = std::pow(-1, ix+iy+iz);
+              const Double sign = ((ix+iy+iz)&1) ? -1. : 1.;
               const Double l    = std::sqrt(x[ix]*x[ix]+y[iy]*y[iy]+z[iz]*z[iz]);
               const Double logx = std::log(x[ix]+l);
               const Double logy = std::log(y[iy]+l);
@@ -417,7 +417,7 @@ Vector3d GravityfieldTopography::gravity(const Time &/*time*/, const Vector3d &p
             for(UInt iy=0; iy<2; iy++)
               for(UInt iz=0; iz<2; iz++)
               {
-                const Double sign = std::pow(-1, ix+iy+iz);
+                const Double sign = ((ix+iy+iz)&1) ? -1. : 1.;
                 const Double l    = std::sqrt(x[ix]*x[ix]+y[iy]*y[iy]+z[iz]*z[iz]);
                 const Double logx = std::log(x[ix]+l);
                 const Double logy = std::log(y[iy]+l);
