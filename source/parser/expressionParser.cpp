@@ -473,7 +473,17 @@ public:
   ExpressionPtr create(const ExpressionPtr &l, const ExpressionPtr &r) const override {return std::make_shared<ExpressionPow>(l, r);}
   ExpressionPtr simplify(VariableList &varList, Bool &resolved) const override;
   Double        evaluate(const VariableList &v) const override {return pow(left->evaluate(v),right->evaluate(v));}
-  ExpressionPtr derivative(const std::string &var) const override {return left->derivative(var)*right->clone()/left->clone() * (left->clone()^(right->clone()-exprValue(1)));} // this derivative is not completly correct!!!!
+  ExpressionPtr derivative(const std::string &var) const override
+  {
+    auto dy = right->derivative(var);
+    VariableList varList;
+    Bool resolved = TRUE;
+    try {dy = dy->simplify(varList, resolved);} catch(...) {resolved = FALSE;}
+    if(resolved && (dy->evaluate(varList) == 0.)) // df(x)^const/dx = const*f'(x)*f(x)^(const-1)
+      return right->clone()*left->derivative(var)*(left->clone()^(right->clone()-exprValue(1)));
+    // d(f(x)^g(x))/dx = f(x)^g(x) * (g'(x)*ln(f(x)) + g(x)*f'(x)/f(x))
+    return (left->clone()^right->clone())*(dy*log(left->clone())+right->clone()*left->derivative(var)/left->clone());
+  }
   UInt priority() const override {return Expression::Priority::EXPONENTIAL;}
 };
 
