@@ -75,7 +75,7 @@ void GraceL1b2SatelliteTracking::run(Config &config, Parallel::CommunicatorPtr /
         Double   biased_range, range_rate, range_accl, iono_corr;
         Double   lighttime_corr, lighttime_rate, lighttime_accl;
         Double   ant_centr_corr, ant_centr_rate, ant_centr_accl;
-        UInt16   K_A_SNR, Ka_A_SNR, K_B_SNR, Ka_B_SNR;
+        Double   K_A_SNR, Ka_A_SNR, K_B_SNR, Ka_B_SNR;
         Byte     qualflg;
 
         try
@@ -84,7 +84,15 @@ void GraceL1b2SatelliteTracking::run(Config &config, Parallel::CommunicatorPtr /
           file>>biased_range>>range_rate>>range_accl>>iono_corr;
           file>>lighttime_corr>>lighttime_rate>>lighttime_accl;
           file>>ant_centr_corr>>ant_centr_rate>>ant_centr_accl;
-          file>>K_A_SNR>>Ka_A_SNR>>K_B_SNR>>Ka_B_SNR;
+
+          if(file.isBinary())
+          {
+            UInt16 K_A_SNR16, Ka_A_SNR16, K_B_SNR16, Ka_B_SNR16;
+            file>>K_A_SNR16>>Ka_A_SNR16>>K_B_SNR16>>Ka_B_SNR16;
+            K_A_SNR=K_A_SNR16; Ka_A_SNR=Ka_A_SNR16; K_B_SNR=K_B_SNR16; Ka_B_SNR=Ka_B_SNR16;
+          }
+          else
+            file>>K_A_SNR>>Ka_A_SNR>>K_B_SNR>>Ka_B_SNR;
           file>>FileInGrace::flag(qualflg);
         }
         catch(std::exception &/*e*/)
@@ -97,15 +105,6 @@ void GraceL1b2SatelliteTracking::run(Config &config, Parallel::CommunicatorPtr /
         const Time time = mjd2time(51544.5) + seconds2time(seconds);
         if(arc.size() && (time <= arc.back().time))
           logWarning<<"epoch("<<time.dateTimeStr()<<") <= last epoch("<<arc.back().time.dateTimeStr()<<")"<<Log::endl;
-
-        if(((qualflg & 1) == 1) || (arc.size() && ((time-arc.back().time).seconds() <= 5.) && (std::fabs(biased_range-arc.back().range) > 100)))
-        {
-//           if(arc.size())
-//             logWarning<<time.dateTimeStr()<<": skip epoch due to possible phase break, range change = "<<biased_range-arc.back().range<<Log::endl;
-//           else
-//             logWarning<<time.dateTimeStr()<<": skip epoch due to possible phase break, first epoch in file"<<Log::endl;
-          continue;
-        }
 
         {
           SatelliteTrackingEpoch epoch;
@@ -137,7 +136,7 @@ void GraceL1b2SatelliteTracking::run(Config &config, Parallel::CommunicatorPtr /
         {
           MiscValuesEpoch epoch(5);
           epoch.time = time;
-          epoch.values = {Double(K_A_SNR), Double(Ka_A_SNR), Double(K_B_SNR), Double(Ka_B_SNR), Double(qualflg)};
+          epoch.values = {K_A_SNR, Ka_A_SNR, K_B_SNR, Ka_B_SNR, Double(qualflg)};
           arcSnr.push_back(epoch);
         }
 

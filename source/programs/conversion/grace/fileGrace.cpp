@@ -2,7 +2,7 @@
 /**
 * @file fileGrace.cpp
 *
-* @brief GRACE L1A/L1B files (isBinary/ascii).
+* @brief GRACE L1A/L1B files (binary/ascii).
 *
 * @author Torsten Mayer-Guerr
 * @date 2017-12-17
@@ -42,14 +42,14 @@ FileInGrace::FileInGrace(const FileName &fileName, UInt &numberOfRecords)
       if(line.find("NUMBER OF DATA RECORDS") == 0)
         numberOfRecords = String::toInt(line.substr(31, 10));
       if(line.find("FILE FORMAT") == 0)
-        isBinary = (String::toInt(line.substr(31, 2)) == 0);
+        isBinary_ = (String::toInt(line.substr(31, 2)) == 0);
       if(line.find("END OF HEADER") == 0)
         break;
       // GRACE-FO
       if(line.find("    num_records") == 0)
       {
         numberOfRecords = String::toInt(line.substr(16, 10));
-        isBinary = FALSE;
+        isBinary_ = FALSE;
       }
       if(line.find("# End of YAML header") == 0)
         break;
@@ -75,7 +75,7 @@ FileInGrace &FileInGrace::operator>>(Double &x)
 {
   try
   {
-    if(isBinary)
+    if(isBinary_)
     {
       file.read(reinterpret_cast<char*>(&x), sizeof(x));
       changeByteOrder(reinterpret_cast<char*>(&x), sizeof(x));
@@ -96,7 +96,7 @@ FileInGrace &FileInGrace::operator>>(Float &x)
 {
   try
   {
-    if(isBinary)
+    if(isBinary_)
     {
       file.read(reinterpret_cast<char*>(&x), sizeof(x));
       changeByteOrder(reinterpret_cast<char*>(&x), sizeof(x));
@@ -117,7 +117,7 @@ FileInGrace &FileInGrace::operator>>(Int32 &x)
 {
   try
   {
-    if(isBinary)
+    if(isBinary_)
     {
       file.read(reinterpret_cast<char*>(&x), sizeof(x));
       changeByteOrder(reinterpret_cast<char*>(&x), sizeof(x));
@@ -138,7 +138,7 @@ FileInGrace &FileInGrace::operator>>(Int64 &x)
 {
   try
   {
-    if(isBinary)
+    if(isBinary_)
     {
       file.read(reinterpret_cast<char*>(&x), sizeof(x));
       changeByteOrder(reinterpret_cast<char*>(&x), sizeof(x));
@@ -159,7 +159,7 @@ FileInGrace &FileInGrace::operator>>(UInt16 &x)
 {
   try
   {
-    if(isBinary)
+    if(isBinary_)
     {
       file.read(reinterpret_cast<char*>(&x), sizeof(x));
       changeByteOrder(reinterpret_cast<char*>(&x), sizeof(x));
@@ -179,7 +179,7 @@ FileInGrace &FileInGrace::operator>>(UInt32 &x)
 {
   try
   {
-    if(isBinary)
+    if(isBinary_)
     {
       file.read(reinterpret_cast<char*>(&x), sizeof(x));
       changeByteOrder(reinterpret_cast<char*>(&x), sizeof(x));
@@ -200,7 +200,7 @@ FileInGrace &FileInGrace::operator>>(UInt64 &x)
 {
   try
   {
-    if(isBinary)
+    if(isBinary_)
     {
       file.read(reinterpret_cast<char*>(&x), sizeof(x));
       changeByteOrder(reinterpret_cast<char*>(&x), sizeof(x));
@@ -221,7 +221,7 @@ FileInGrace &FileInGrace::operator>>(Char &x)
 {
   try
   {
-    if(isBinary)
+    if(isBinary_)
     {
       file.read(reinterpret_cast<char*>(&x), sizeof(x));
       changeByteOrder(reinterpret_cast<char*>(&x), sizeof(x));
@@ -242,7 +242,7 @@ FileInGrace &FileInGrace::operator>>(Int8 &x)
 {
   try
   {
-    if(isBinary)
+    if(isBinary_)
     {
       Byte b;
       file.read(&b, 1);
@@ -264,7 +264,7 @@ FileInGrace &FileInGrace::operator>>(const Flag &x)
 {
   try
   {
-    if(isBinary)
+    if(isBinary_)
     {
       file.read(reinterpret_cast<char*>(x.value), x.size);
       changeByteOrder(reinterpret_cast<char*>(x.value), x.size);

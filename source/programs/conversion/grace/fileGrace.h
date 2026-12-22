@@ -24,7 +24,7 @@
 class FileInGrace
 {
   InFile file;
-  Bool   isBinary;
+  Bool   isBinary_;
 
   // change the byte order for n Bytes (e.g. Intel <-> SUN systems)
   void changeByteOrder(char *bytes, UInt n) const;
@@ -48,6 +48,8 @@ public:
   template<typename T> static Flag flag(T &x) {return Flag(&x, sizeof(x));}
 
   FileInGrace(const FileName &fileName, UInt &numberOfRecords);
+
+  Bool isBinary() const {return isBinary_;}
 
   FileInGrace &operator>>(Double &x);
   FileInGrace &operator>>(Float  &x);
