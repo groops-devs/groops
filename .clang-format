@@ -1,0 +1,44 @@
+Language: Cpp
+BasedOnStyle: LLVM
+
+# Indentation & Tabs
+IndentWidth: 2
+TabWidth: 2
+UseTab: Never
+AccessModifierOffset: -2
+
+# Braces (Allman style with single-line blocks allowed for short branches)
+BreakBeforeBraces: Allman
+AllowShortBlocksOnASingleLine: Always
+
+# Spacing
+SpaceBeforeParens: Never
+SpaceAfterCStyleCast: false
+SpaceBeforeAssignmentOperators: true
+SpaceInEmptyParentheses: false
+SpacesInAngles: Never
+SpacesInParentheses: false
+SpacesInSquareBrackets: false
+
+# Pointers & References (right-aligned: Type *ptr, Type &ref)
+PointerAlignment: Right
+ReferenceAlignment: Right
+
+# Alignment & Wrapping
+ColumnLimit: 0
+AlignConsecutiveAssignments:
+  Enabled: true
+  AcrossEmptyLines: false
+  AcrossComments: false
+AlignConsecutiveDeclarations:
+  Enabled: true
+  AcrossEmptyLines: false
+  AcrossComments: false
+AlignTrailingComments: true
+AllowShortCaseLabelsOnASingleLine: true
+AllowShortEnumsOnASingleLine: true
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: false
+BinPackArguments: true
+BinPackParameters: true

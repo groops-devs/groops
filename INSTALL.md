@@ -2,393 +2,295 @@
 
 This guide provides step-by-step instructions for compiling and running GROOPS from scratch.
 
-- [Get the GROOPS Source Code](#get-the-groops-source-code)
+- [General information](#general-information)
 - [Microsoft Windows](#microsoft-windows)
 - [Linux](#linux)
-    - [Ubuntu](#ubuntu)
-    - [OpenSUSE](#opensuse)
-    - [Arch Linux](#arch-linux)
+- [macOS](#macos)
+
 
 ## Overview
 
-While GROOPS is intended to be a standalone software package, some functionality depends on external libraries.
-The installation instructions provided further below include steps to install these dependencies.
-Hard dependencies are:
+GROOPS builds on a small set of required libraries and supports optional dependencies for extended features, parallel execution, and data visualization. The platform-specific instructions below cover how to install them.
 
- - [the Expat XML parser](https://libexpat.github.io)
- - an implementation of the Linear Algebra Package (LAPACK), for example:
-    - [OpenBLAS](https://github.com/xianyi/OpenBLAS)
-    - [Intel MKL](https://software.intel.com/content/www/us/en/develop/tools/math-kernel-library.html)
+GROOPS requires the following libraries to build and run:
 
-Additional libraries extend the feature set of GROOPS and can be optionally enabled at compile time.
-At the moment, these include:
+- [Expat](https://libexpat.github.io) for parsing XML files
+- An implementation of the Basic Linear Algebra (BLAS)/Linear Algebra Package (LAPACK), such as
+  [OpenBLAS](https://github.com/xianyi/OpenBLAS) or
+  [Intel MKL](https://software.intel.com/content/www/us/en/develop/tools/math-kernel-library.html)
+
+Optional libraries and tools add extra capabilities and are not required for a basic installation:
 
 - [NetCDF](https://www.unidata.ucar.edu/software/netcdf) for reading and writing NetCDF files
 - [zlib](https://zlib.net) for reading and writing compressed files
-- the Essential Routines for Fundamental Astronomy ([liberfa](https://github.com/liberfa/erfa)) for high-precision
-  Earth rotation
+- [liberfa](https://github.com/liberfa/erfa) (Essential Routines for Fundamental Astronomy) for high-precision Earth rotation
+- An implementation of the Message Passing Interface (MPI), such as [MPICH](https://www.mpich.org/) or [Microsoft MPI](https://docs.microsoft.com/en-us/message-passing-interface/microsoft-mpi), to run resource-intensive tasks in parallel across distributed systems
+- [Generic Mapping Tools (GMT)](https://www.generic-mapping-tools.org/) for visualizing data sets
 
-Another optional dependency is an implementation of the Message Passing Interface standard (MPI,
-for example [MPICH](https://www.mpich.org/) or [Microsoft MPI](https://docs.microsoft.com/en-us/message-passing-interface/microsoft-mpi)).
-Resource intensive tasks and algorithms are designed and implemented to be optionally run in
-parallel on distributed systems.
+---
 
-To visualize data sets, GROOPS requires an installation of the [Generic Mapping Tools (GMT)](https://www.generic-mapping-tools.org/).
+## General information
 
-## Get the GROOPS Source Code
+- GROOPS is continuously developed, so we recommend updating regularly to the latest **main branch**.
+  The easiest way to do this is by creating a `git clone` as described in the following installation
+  instructions, and then updating it regularly with `git pull`.
+  Occasional releases are published, but they are no more tested or stable than main.
+  The main reason is to make precompiled Windows binaries available.
 
-You can download the source code of a specific version on the
-[Releases](https://github.com/groops-devs/groops/releases) page, or
-clone the repository to always get the latest updates:
+- Using GROOPS also requires **additional data**, which are updated daily on our
+  [FTP server](https://ftp.tugraz.at/pub/ITSG/groops/).
+  You can download it either from the data directory or as a single large
+  [zip file](https://ftp.tugraz.at/pub/ITSG/groops/data.zip) with the same contents.
 
-```
-git clone https://github.com/groops-devs/groops.git
-```
+- Matrix operations in BLAS/LAPACK can run across multiple threads.
+  Set `OPENBLAS_NUM_THREADS` or `OMP_NUM_THREADS` to the number of CPU cores on your machine.
+  When running GROOPS in parallel with MPI, however, threaded BLAS/LAPACK libraries can oversubscribe cores and conflict with MPI processes,
+  hurting performance. In that case, set the number of threads to `1`.
+
+---
 
 ## Microsoft Windows
 
-GROOPS under Windows requires CMake, and 64bit C++14 and Fortan compilers.
-A convenient way to install all required tools is through [MSYS2](https://www.msys2.org).
+GROOPS does not run natively on Windows, so it must be installed using a Linux-like environment. There are two options:
+
+- **Option A (Windows Subsystem for Linux – WSL):** Recommended if you have some experience with Linux or need maximum performance.
+- **Option B (MSYS2):** Recommended if you prefer a lightweight setup without a full Linux subsystem.
+
+### Option A: Using Windows Subsystem for Linux (WSL)
+
+1. Open PowerShell in administrator mode by right-clicking and selecting "Run as administrator" and type:
+   ```bash
+   wsl --install
+   ```
+   See [How to install Linux on Windows with WSL](https://learn.microsoft.com/en-us/windows/wsl/install).
+
+2. Next, follow the installation instructions for [Linux](#linux) (Ubuntu) on this page.
+
+    > [!TIP]
+    > Performance tip: Store your GROOPS installation and data inside the Linux file system (e.g., `/home/<username>`) rather than on `/mnt/c/`.
+    > Accessing Windows drives from WSL is significantly slower. See [Working across Windows and Linux file systems](https://learn.microsoft.com/en-us/windows/wsl/filesystems) for details.
+
+### Option B: via MSYS2
+
 This installation guide assumes that the GROOPS source code is located in `C:\groops`.
 
-1. Download the MSYS2 installer and follow the [installation guide](https://www.msys2.org/#installation).
+1. Download the [MSYS2](https://www.msys2.org) installer and follow the [installation guide](https://www.msys2.org/#installation).
 
-2. **Important**: After successful installation, close the MSYS2 terminal from step 1 and open the **MSYS2 MinGW 64-bit terminal**
-    through `Start Menu > MSYS2 64-bit > MSYS2 MinGW 64-bit`.
+2. After successful installation, open the **MSYS2 UCRT64 terminal** through `Start Menu > MSYS2 > MSYS2 UCRT64`.
 
-    The command prompt in the terminal window should now read `username@hostname MINGW64`.
+   > [!IMPORTANT]
+   > The command prompt in the terminal window should read `username@hostname UCRT64`.
 
-3. Install compilers, cmake, expat, OpenBLAS, and LAPACK:
+3. Install dependencies and build tools:
+
+   ```bash
+   pacman -Suy
+   pacman -S git mingw-w64-ucrt-x86_64-toolchain mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-gcc-fortran \
+             expat mingw-w64-ucrt-x86_64-openblas \
+             mingw-w64-ucrt-x86_64-ninja
+   # optional packages:
+   pacman -S mingw-w64-ucrt-x86_64-qt6-base mingw-w64-ucrt-x86_64-qt6-svg \
+             mingw-w64-ucrt-x86_64-msmpi mingw-w64-ucrt-x86_64-netcdf \
+             mingw-w64-ucrt-x86_64-meson
+   ```
+   Optional packages are not required for the installation, but are needed to enable the full functionality of GROOPS.
+   If a package is missing, please check whether the remaining packages can still be installed.
+
+4. Get the source code:
+
+   ```bash
+   cd /c
+   git clone https://github.com/groops-devs/groops.git
+   ```
+
+5. *(Optional)* Download and install the latest release of [liberfa](https://github.com/liberfa):
+
+   ```bash
+   cd /c
+   git clone https://github.com/liberfa/erfa
+   cd /c/erfa
+   meson setup builddir/
+   ninja -C builddir/
+   meson install -C builddir/
+   ```
+
+6. *(Optional)* Install Generic Mapping Tools (GMT):
+   The Generic Mapping Tools (GMT) enable the generation of high-quality figures.
+   GMT provides [Windows binaries](https://github.com/GenericMappingTools/gmt/releases) which can be easily installed.
+
+7. *(Optional)* Install Microsoft MPI:
+   Download and install [Microsoft MPI](https://docs.microsoft.com/en-us/message-passing-interface/microsoft-mpi).
+
+8. Compile and install GROOPS:
+
+   ```bash
+   mkdir -p /c/groops/source/build && cd /c/groops/source/build
+   cmake .. -G "Ninja" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="/c/groops"
+   ninja && ninja install
+   ```
+
+9. Install the Graphical User Interface (GUI):
+
+   ```bash
+   mkdir -p /c/groops/gui/build && cd /c/groops/gui/build
+   cmake .. -G "Ninja" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="/c/groops"
+   ninja && ninja install
+   # create Desktop icon
+   MSYS=winsymlinks ln -s /c/groops/bin/groopsGui.exe "$(cygpath -D)/groopsGui"
+   ```
+
+   Alternatively precompiled Windows binaries are available with each
+   [release](https://github.com/groops-devs/groops/releases).
+
+10. Add path of the executables to your system PATH:
+
+    10.1. Open the menu: Press the Windows key, type 'environment variables',
+          and select Edit environment variables for your account.
+
+    10.2. In the environment variables window, select `Path` and click `Edit...`.
+          A pop-up window will appear where you can add the following directories to your system path:
+
+    ```text
+    C:\msys64\ucrt64\bin
+    C:\groops\bin
+    C:\Program Files\Microsoft MPI\Bin
     ```
-    pacman -S mingw-w64-x86_64-toolchain mingw-w64-x86_64-gcc-fortran mingw-w64-x86_64-cmake expat mingw64/mingw-w64-x86_64-openblas
-    ```
 
-4. *(Optional)* Install the NetCDF library:
-    ```
-    pacman -S mingw-w64-x86_64-netcdf
-    ```
+    Keep the `ucrt64` path as the first entry in the list.
 
-5. *(Optional)* Download and install liberfa:
-
-    5.1. Install the `tar` utility and required build tool:
-    ```
-    pacman -S tar make
-    ```
-
-    5.2. Download and build the ERFA library:
-    ```
-    mkdir -p /c/groops/lib && cd /c/groops/lib
-    wget https://github.com/liberfa/erfa/releases/download/v1.7.0/erfa-1.7.0.tar.gz
-    tar -xvf erfa-1.7.0.tar.gz
-    cd erfa-1.7.0
-    ./configure
-    make
-    make install
-    ```
-
-6. *(Optional)* Install Microsoft MPI:
-
-    6.1 Download and install the [Microsoft MPI](https://docs.microsoft.com/en-us/message-passing-interface/microsoft-mpi).
-
-    6.2 Install the MSYS2 `msmpi` package:
-    ```
-    pacman -S mingw-w64-x86_64-msmpi
-    ```
-
-7. Create the build directory and compile GROOPS:
-    ```
-    mkdir /c/groops/source/build && cd /c/groops/source/build
-    cmake.exe .. -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="C:\groops"
-    mingw32-make.exe -j4
-    mingw32-make.exe install
-    ```
-
-8. Make sure to also read the [post-installation steps](#windows-post-installation-steps).
-
-### Graphical User Interface (GUI)
-
-The GROOPS GUI is based on [Qt](https://www.qt.io/) and is tested with Qt version 5.15.1.
-
-We recommend installing the GROOPS GUI via the precompiled Windows binaries provided with
-each [release](https://github.com/groops-devs/groops/releases).
-
-In case you want to compile the GUI yourself, you need to:
-
-1. [Download and install](https://www.qt.io/download-qt-installer) Qt (registration required).
-
-2. When prompted to choose which Qt components to install, select `Select Package Categories > LTS` and
-   then select `Qt > Qt 5.15.1` or a newer version. Under `Developer and Designer Tools`, `Qt Creator Debugger Support`,
-   `Debugging Tools for Windows`, `cmake`, and `Ninja` should be selected automatically.
-
-3. Open the project file `C:\groops\gui\groopsGui.pro` in Qt Creator and build the project.
-
-### Generic Mapping Tools (GMT)
-
-The Generic Mapping Tools (GMT) are an optional dependency of GROOPS and enable the generation of high-quality
-figures.
-GMT provides [Windows binaries](https://github.com/GenericMappingTools/gmt/releases) which can be easily installed.
-The current GROOPS release is tested against GMT version 6.4.0.
-
-### Windows post-installation steps
-
-After the installation of GROOPS and GROOPS GUI, we recommend some post-installation configuration steps to make
-working with GROOPS easier.
-
-1. To use the GROOPS and GROOPS GUI binaries without directory prefix, you have to add the required
-   directories to the system path.
-
-    1.1. Open the Control Panel through the Windows Start Menu: `Windows System > Control Panel`.
-
-    1.2. In the Control Panel window, go to `User Accounts > User Accounts`.
-
-    1.3. There you should click on `Change my environment variables`, which will open a new window.
-
-    1.4. In the environment variable window, select `Path` and click `Edit...`. A pop-up window will appear
-    where you can add the following directories to your system path:
-    ```
-    "C:\msys64\mingw64\bin"
-    "C:\groops\bin"
-    "C:\Program Files\Microsoft MPI\Bin"
-    ```
-    In case you manually compiled the GUI, additionally add the directory:
-    ```
-    "C:\Qt\5.15.1\mingw81_64\bin"
-    ```
-    The `mingw64` path should be in the first line of the list.
-
-2. *(Optional)* Set the environment variable `OPENBLAS_NUM_THREADS` or `OMP_NUM_THREADS` to the number of threads to use for matrix operations.
-
-    :warning: When running GROOPS in parallel, threaded BLAS/LAPACK libraries may conflict with MPI processes and cause a deterioration of performance. In that case, the number of threads for matrix operations should be set to 1.
-
-GROOPS depends on data files such as Earth rotation, Love numbers, and wavelet coefficients.
-An initial data set that is regularly updated is available on [our FTP server](https://ftp.tugraz.at/pub/ITSG/groops/).
-You can choose between downloading the data directory or a single [zip file](https://ftp.tugraz.at/pub/ITSG/groops/data.zip) with the same content.
+---
 
 ## Linux
 
-Most Linux distributions provide all GROOPS dependencies through their package managers.
-We provide a detailed installation guide for Ubuntu and OpenSUSE, the installation steps
-are however very similar for other distributions.
-
-### Ubuntu
-
-The installation procedure for Ubuntu is representative for all Debian based distributions,
-however the individual package names may differ.
-Check your distribution's documentation to find the correct packages.
 This installation guide assumes that the GROOPS source code is located in `$HOME/groops`.
 
-1. First, make sure your system is up to date:
-    ```
-    sudo apt update && sudo apt upgrade
-    ```
+1. **Install dependencies and build tools:**
+   Most Linux distributions provide all required packages through their standard package managers
+   (some may require enabling additional repositories). Since package names vary by distribution
+   and change over time, check your distribution's documentation for the exact names.
 
-2. Install dependencies and build tools:
-    ```
-    sudo apt-get install g++ gfortran cmake libexpat1-dev libopenblas-dev
-    ```
+   Optional packages are not required for the installation, but are needed to enable the full functionality of GROOPS.
+   If a package is missing, please check whether the remaining packages can still be installed.
 
-3. *(Optional)* Install the NetCDF development package:
-    ```
-    sudo apt-get install libnetcdf-dev
-    ```
+   - **Ubuntu & Debian** (`apt`)
+     ```bash
+     sudo apt update
+     sudo apt install git g++ gfortran cmake ninja-build libexpat1-dev libopenblas-dev qt6-base-dev qt6-svg-dev
+     # optional packages:
+     sudo apt install libnetcdf-dev liberfa-dev mpi-default-dev gmt gmt-gshhg
+     ```
 
-4. *(Optional)* Install liberfa development packages:
-    ```
-    sudo apt-get install liberfa-dev
-    ```
+   - **Fedora** (`dnf`)
+     ```bash
+     sudo dnf check-update
+     sudo dnf install git gcc-c++ gcc-fortran cmake ninja-build expat-devel openblas-devel qt6-qtbase-devel qt6-qtsvg-devel
+     # optional packages:
+     sudo dnf install netcdf-devel erfa-devel openmpi-devel GMT gshhg-gmt-nc4
+     ```
 
-5. *(Optional)* Install MPI development packages:
-    ```
-    sudo apt-get install mpi-default-dev
-    ```
+   - **openSUSE** (`zypper`)
+     ```bash
+     sudo zypper refresh
+     sudo zypper install git gcc-c++ gcc-fortran cmake ninja libexpat-devel openblas-devel qt6-base-devel qt6-svg-devel
+     # optional packages:
+     sudo zypper install netcdf-devel erfa-devel openmpi-devel gmt
+     ```
 
-6. Create the build directory and compile GROOPS:
-    ```
-    mkdir $HOME/groops/source/build && cd $HOME/groops/source/build
-    cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$HOME/groops
-    make -j4
-    make install
-    ```
+   - **Arch Linux** (`pacman`)
+     ```bash
+     sudo pacman -Syu
+     sudo pacman -S git gcc gcc-fortran cmake ninja expat openblas qt6-base qt6-svg
+     # optional packages:
+     sudo pacman -S netcdf erfa openmpi gmt
+     ```
 
-7. Make sure to also read the [post-installation steps](#linux-post-installation-steps).
+2. Compile and install GROOPS:
 
-#### Graphical User Interface (GUI)
-
-The GROOPS GUI depends on Qt packages.
-To install the required packages, run:
-```
-sudo apt-get install qtbase5-dev
-```
-Then, change into the `gui` directory and compile the source code:
-```
-cd $HOME/groops/gui
-qmake
-make
-```
-
-#### Generic Mapping Tools (GMT)
-
-Ubuntu provides packages for the Generic Mapping Tools:
-```
-sudo apt-get install gmt gmt-gshhg
-```
-
-### OpenSUSE
-
-1. First, make sure your system is up to date:
-    ```
-    sudo zypper up
-    ```
-2. Install dependencies and build tools:
-    ```
-    sudo zypper install gcc-c++ gcc-fortran cmake libexpat-devel openblas-devel
-    ```
-
-3. *(Optional)* Install the NetCDF development package:
-    ```
-    sudo zypper install netcdf-devel
-    ```
-
-4. *(Optional)* Install liberfa development packages:
-
-    ```
-    sudo zypper install erfa-devel
-    ```
-
-5. *(Optional)* Install MPI development packages:
-    ```
-    sudo zypper install openmpi4 openmpi4-devel
-    ```
-
-6. Create the build directory and compile GROOPS:
-    ```
-    mkdir $HOME/groops/source/build && cd $HOME/groops/source/build
-    cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$HOME/groops
-    make -j4
-    make install
-    ```
-
-7. Make sure to also read the [post-installation steps](#linux-post-installation-steps).
-
-#### Graphical User Interface (GUI)
-
-The GROOPS GUI depends on Qt packages.
-To install the required packages, run:
-```
-sudo zypper install libqt5-qtbase-devel
-```
-Then, change into the `gui` directory and compile the source code:
-```
-cd $HOME/groops/gui
-qmake-qt5
-make
-```
-
-#### Generic Mapping Tools (GMT)
-
-The OpenSUSE packages for the Generic Mapping Tools are available in the `GEO` repository
-(change OpenSUSE release version if necessary):
-```
-sudo zypper addrepo http://download.opensuse.org/repositories/Application:/Geo/15.4/ GEO
-```
-Then install the packages:
-```
-sudo zypper install GMT GMT-doc GMT-coastlines
-```
-
-### Arch Linux
-
-GROOPS is packaged for the [Arch User Repository](https://wiki.archlinux.org/index.php/Arch_User_Repository).
-You can install the [groops-git](https://aur.archlinux.org/packages/groops-git/) package providing the core GROOPS executables,
-and the [groopsgui-git](https://aur.archlinux.org/packages/groopsgui-git/) package providing the GUI and documentation.
-
-The easiest way to do this is through an [AUR helper](https://wiki.archlinux.org/index.php/AUR_helpers). If you are using `yay`,
-for example, you can install GROOPS and the GUI by executing:
-```
-yay -S groops-git groopsgui-git
-```
-
-If you want to develop for GROOPS, a manual installation is preferable.
-This installation guide assumes that the GROOPS source code is located in `$HOME/groops`.
-
-1. First, make sure your system is up to date:
-    ```
-    sudo pacman -Syu
-    ```
-2. Install dependencies and build tools:
-    ```
-    sudo pacman -S cmake gcc gcc-gfortran expat lapack zlib
-    ```
-3. *(Optional)* Install the NetCDF development package:
-    ```
-    sudo pacman -S netcdf-cxx
-    ```
-4. *(Optional)* Install liberfa development packages. liberfa is available as an [AUR package](https://aur.archlinux.org/packages/erfa/).
-
-5. *(Optional)* Install an MPI development package, for example `openmpi`:
-    ```
-    sudo pacman -S openmpi
-    ```
-6. Create the build directory and compile GROOPS.
-    ```
-    mkdir $HOME/groops/source/build && cd $HOME/groops/source/build
-    cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$HOME/groops
-    make -j4
-    make install
-    ```
-7. Make sure to also read the [post-installation steps](#linux-post-installation-steps).
-
-#### Graphical User Interface (GUI)
-
-The GROOPS GUI depends on Qt packages.
-To install the required packages, run:
-```
-sudo pacman -S qt5-base
-```
-Then, change into the `gui` directory and compile the source code:
-```
-cd $HOME/groops/gui
-qmake
-make
-```
-
-#### Generic Mapping Tools (GMT)
-
-The Generic Mapping Tools are available from the [Arch User Repository](https://wiki.archlinux.org/index.php/Arch_User_Repository).
-Install the [gmt](https://archlinux.org/packages/extra/x86_64/gmt/) and [gmt-coast](https://aur.archlinux.org/packages/gmt-coast) packages.
-
-### Linux post-installation steps
-
-After the installation of GROOPS and GROOPS GUI, we recommend some post-installation configuration steps to make
-working with GROOPS easier.
-
-1. To use the GROOPS and GROOPS GUI binaries without directory prefix, you have to add the required
-   directories to the system path:
-
-   ```
-   echo "export PATH=$PATH:$HOME/groops/bin" >> $HOME/.bashrc
-   source $HOME/.bashrc
+   ```bash
+   mkdir -p $HOME/groops/source/build && cd $HOME/groops/source/build
+   cmake .. -G "Ninja" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$HOME/groops
+   ninja && ninja install
    ```
 
-2. *(Optional)* Set the environment variable `OPENBLAS_NUM_THREADS` or `OMP_NUM_THREADS`  to the number of threads to use for matrix operations.
+3. Install the Graphical User Interface (GUI):
 
-    :warning: When running GROOPS in parallel, threaded BLAS/LAPACK libraries may conflict with MPI processes and cause a deterioration of performance. In that case, the number of threads for matrix operations should be set to 1.
+   ```bash
+   mkdir -p $HOME/groops/gui/build && cd $HOME/groops/gui/build
+   cmake .. -G "Ninja" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$HOME/groops
+   ninja && ninja install
+   ```
 
-GROOPS depends on data files such as Earth rotation, Love numbers, and wavelet coefficients.
-An initial data set that is regularly updated is available on [our FTP server](https://ftp.tugraz.at/pub/ITSG/groops/).
-You can choose between downloading the data directory or a single [zip file](https://ftp.tugraz.at/pub/ITSG/groops/data.zip) with the same content.
+4. Add path of the executables to your system PATH:
+   ```bash
+   echo 'export PATH="$PATH:$HOME/groops/bin"' >> "$HOME/.bashrc"
+   source "$HOME/.bashrc"
+   ```
+
+---
+
+## macOS
+
+The installation procedure for macOS relies on the [Homebrew](https://brew.sh) package manager.
+You can install it in various ways, following the [installation instructions](https://docs.brew.sh/Installation).
+This guide assumes that the GROOPS source code is located in `$HOME/groops`.
+
+1. Install dependencies and build tools:
+
+   ```bash
+   brew update
+   brew install gcc cmake openblas expat ninja qt@6
+   # optional packages:
+   brew install gmt openmpi netcdf erfa
+   ```
+   Optional packages are not required for the installation, but are needed to enable the full functionality of GROOPS.
+   If a package is missing, please check whether the remaining packages can still be installed.
+
+2. Compile and install GROOPS:
+
+   ```bash
+   mkdir -p $HOME/groops/source/build && cd $HOME/groops/source/build
+   cmake .. -G "Ninja" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$HOME/groops \
+     -DCMAKE_PREFIX_PATH="/opt/homebrew;/opt/homebrew/opt/openblas" \
+     -DCMAKE_Fortran_COMPILER="/opt/homebrew/bin/gfortran"
+   ninja && ninja install
+   ```
+
+3. Install the Graphical User Interface (GUI):
+
+   ```bash
+   mkdir -p $HOME/groops/gui/build && cd $HOME/groops/gui/build
+   cmake .. -G "Ninja" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$HOME/groops \
+            -DCMAKE_PREFIX_PATH="/opt/homebrew/opt/qt@6"
+   ninja && ninja install
+   ```
+
+4. Add path of the executables to your system PATH:
+
+   ```bash
+   echo 'export PATH="$PATH:$HOME/groops/bin"' >> "$HOME/.zshrc"
+   source "$HOME/.zshrc"
+   ```
+---
 
 ## Disabling external source files
 
-While GROOPS is intended to be a standalone software package, some functionality depends on external software.
-Information about external source code contained in the repository which is licensed differently can be found in the
-[corresponding README](https://github.com/groops-devs/groops/blob/main/source/external/README.md).
+Some features in GROOPS rely on bundled external source code, which may have different licenses than GROOPS itself.
+Details on these licenses can be found in the corresponding [README](source/external/README.md) file in the repository.
 
-To compile GROOPS without these external source files, variables can be passed to CMake in the configuration step,
-for example:
-```
+To exclude these external source files from compilation, pass the corresponding `DISABLE_*` variables to CMake during configuration—for example:
+
+```bash
 cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$HOME/groops -DDISABLE_IERS=TRUE
 ```
-Available variables are ```DISABLE_HWM14```, ```DISABLE_NRLMSIS```, ```DISABLE_JB2008```,
-```DISABLE_IGRF```, ```DISABLE_IERS```, ```DISABLE_ERFA```, ```DISABLE_Z```, and ```DISABLE_NETCDF```.
-Setting these to ```TRUE``` will skip compilation of the respective source files.
+
+Available variables are
+- `DISABLE_HWM14`,
+- `DISABLE_NRLMSIS`,
+- `DISABLE_JB2008`,
+- `DISABLE_IGRF`,
+- `DISABLE_IERS`,
+- `DISABLE_ERFA`,
+- `DISABLE_Z`,
+- `DISABLE_NETCDF`.
+
+Instead of passing them to CMake, they can also be defined in [source/base/portable.h](source/base/portable.h).
