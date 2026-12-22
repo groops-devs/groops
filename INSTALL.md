@@ -66,9 +66,9 @@ GROOPS does not run natively on Windows, so it must be installed using a Linux-l
 
 2. Next, follow the installation instructions for [Linux](#linux) (Ubuntu) on this page.
 
-    > [!TIP]
-    > Performance tip: Store your GROOPS installation and data inside the Linux file system (e.g., `/home/<username>`) rather than on `/mnt/c/`.
-    > Accessing Windows drives from WSL is significantly slower. See [Working across Windows and Linux file systems](https://learn.microsoft.com/en-us/windows/wsl/filesystems) for details.
+> [!TIP]
+> Store your GROOPS installation and data inside the Linux file system (e.g., `/home/<username>`) rather than on `/mnt/c/`.
+> Accessing Windows drives from WSL is significantly slower. See [Working across Windows and Linux file systems](https://learn.microsoft.com/en-us/windows/wsl/filesystems) for details.
 
 ### Option B: via MSYS2
 
@@ -78,8 +78,8 @@ This installation guide assumes that the GROOPS source code is located in `C:\gr
 
 2. After successful installation, open the **MSYS2 UCRT64 terminal** through `Start Menu > MSYS2 > MSYS2 UCRT64`.
 
-   > [!IMPORTANT]
-   > The command prompt in the terminal window should read `username@hostname UCRT64`.
+> [!IMPORTANT]
+> The command prompt in the terminal window should read `username@hostname UCRT64`.
 
 3. Install dependencies and build tools:
 
@@ -103,7 +103,7 @@ This installation guide assumes that the GROOPS source code is located in `C:\gr
    git clone https://github.com/groops-devs/groops.git
    ```
 
-5. *(Optional)* Download and install the latest release of [liberfa](https://github.com/liberfa):
+5. *(Optional)* Download and install the latest release of [liberfa](https://github.com/liberfa/erfa):
 
    ```bash
    cd /c
@@ -140,7 +140,7 @@ This installation guide assumes that the GROOPS source code is located in `C:\gr
    ```
 
    Alternatively precompiled Windows binaries are available with each
-   [release](https://github.com/groops-devs/groops/releases).
+   [Release](https://github.com/groops-devs/groops/releases).
 
 10. Add path of the executables to your system PATH:
 

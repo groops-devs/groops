@@ -15,7 +15,7 @@ For intuitive setup of complex workflows, GROOPS includes a graphical user inter
 
 - [Citing GROOPS](#citing-groops)
 - [Installation](#installation)
-- [Getting Started](#getting-started) with the [Documentation](https://groops-devs.github.io/groops/html/index.html)
+- [Working with GROOPS](#working-with-groops) with the [Documentation](https://groops-devs.github.io/groops/html/index.html)
 - [Contributing](#contributing)
 - [License](#license)
 - [Contributors](#contributors)
