@@ -82,7 +82,6 @@ void addDataVariables(const std::string &prefix, const_MatrixSliceRef data, Vari
         std::vector<Double> data_woNaN = flatten(data);
         data_woNaN.erase(std::remove_if(data_woNaN.begin(), data_woNaN.end(), [](Double d){return std::isnan(d);}), data_woNaN.end());
         return f(Vector(data_woNaN));
-
       }
     };
 

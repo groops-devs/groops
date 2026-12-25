@@ -505,7 +505,7 @@ public:
   }
 
   /** @brief Factory for Instrument file. */
-  static InstrumentFilePtr newFile(const std::string &name="") {return std::make_shared<InstrumentFile>(name);}
+  static InstrumentFilePtr newFile(const FileName &name="") {return std::make_shared<InstrumentFile>(name);}
 };
 
 /***********************************************/

@@ -713,7 +713,7 @@ private:
 
 inline Double *MatrixBase::field()
 {
-  if(ptr.use_count()>1) // not threat save
+  if(ptr.use_count()>1) // not thread safe
   {
     auto ptr2 = std::shared_ptr<Double[]>(new Double[_size]);
     // auto ptr2 = std::make_shared_for_overwrite<Double[]>(_size); // since c++20

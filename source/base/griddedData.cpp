@@ -166,12 +166,12 @@ Bool GriddedData::computeArea()
     std::vector<Double> dy(phi.size(), 2.);
     if(phi.size() > 1)
     {
-      dy.front() = std::fabs(std::sin(std::min(std::max(static_cast<Double>(phi.front()+0.5*(phi.at(1)-phi.at(0))), -PI), PI))-
-                             std::sin(std::min(std::max(static_cast<Double>(phi.front()-0.5*(phi.at(1)-phi.at(0))), -PI), PI)));
+      dy.front() = std::fabs(std::sin(std::clamp(static_cast<Double>(phi.front()+0.5*(phi.at(1)-phi.at(0))), -PI, PI))-
+                             std::sin(std::clamp(static_cast<Double>(phi.front()-0.5*(phi.at(1)-phi.at(0))), -PI, PI)));
       for(UInt i=1; i<phi.size()-1; i++)
         dy.at(i) = std::fabs(std::sin(0.5*(phi.at(i+1)+phi.at(i)))-std::sin(0.5*(phi.at(i)+phi.at(i-1))));
-      dy.back() = std::fabs(std::sin(std::min(std::max(static_cast<Double>(phi.back()+0.5*(phi.at(phi.size()-1)-phi.at(phi.size()-2))), -PI), PI))-
-                            std::sin(std::min(std::max(static_cast<Double>(phi.back()-0.5*(phi.at(phi.size()-1)-phi.at(phi.size()-2))), -PI), PI)));
+      dy.back() = std::fabs(std::sin(std::clamp(static_cast<Double>(phi.back()+0.5*(phi.at(phi.size()-1)-phi.at(phi.size()-2))), -PI, PI))-
+                            std::sin(std::clamp(static_cast<Double>(phi.back()-0.5*(phi.at(phi.size()-1)-phi.at(phi.size()-2))), -PI, PI)));
     }
 
     areas.resize(points.size());
@@ -291,10 +291,10 @@ void GriddedDataRectangular::cellBorders(std::vector<Double> &lambda, std::vecto
     if(latitudes.size() > 1)
     {
       phi.resize(latitudes.size()+1);
-      phi.front() = std::min(std::max(static_cast<Double>(latitudes.front()-0.5*(latitudes.at(1)-latitudes.at(0))), -PI), PI);
+      phi.front() = std::clamp(static_cast<Double>(latitudes.front()-0.5*(latitudes.at(1)-latitudes.at(0))), -PI, PI);
       for(UInt i=0; i<latitudes.size()-1; i++)
         phi.at(i+1) = 0.5 * (latitudes.at(i) + latitudes.at(i+1));
-      phi.back() = std::min(std::max(static_cast<Double>(latitudes.back()+0.5*(latitudes.at(latitudes.size()-1)-latitudes.at(latitudes.size()-2))), -PI), PI);
+      phi.back() = std::clamp(static_cast<Double>(latitudes.back()+0.5*(latitudes.at(latitudes.size()-1)-latitudes.at(latitudes.size()-2))), -PI, PI);
     }
     else if(latitudes.size() == 1)
       phi = {PI/2, -PI/2};

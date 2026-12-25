@@ -96,7 +96,7 @@ Config::Config(const std::list<FileName> &fileNames, const std::map<std::string,
     }
 
     XmlNodePtr xmlNode = XmlNode::create("workingDir");
-    xmlNode->setText(System::currentWorkingDirectory());
+    xmlNode->setText(System::currentWorkingDirectory().str());
     setVariable(xmlNode);
 
     while((xmlNode = root->findNextChild()))
