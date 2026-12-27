@@ -327,11 +327,11 @@ void Logging::receive(UInt rank, UInt type, const std::string &str)
       if(group.file)
         switch(type)
         {
-          case STATUS:      *(group.file)<<System::now()%"%y-%m-%d %H:%M:%S"s<<" Status  "<<(group.isMain ? ""s : rank%"(process%3i) "s)<<str<<std::endl; break;
-          case INFO:        *(group.file)<<System::now()%"%y-%m-%d %H:%M:%S"s<<" Info    "<<(group.isMain ? ""s : rank%"(process%3i) "s)<<str<<std::endl; break;
-          case WARNINGONCE: *(group.file)<<System::now()%"%y-%m-%d %H:%M:%S"s<<" WARNING "<<(group.isMain ? ""s : rank%"(process%3i) "s)<<str<<std::endl; break;
-          case WARNING:     *(group.file)<<System::now()%"%y-%m-%d %H:%M:%S"s<<" WARNING "<<(group.isMain ? ""s : rank%"(process%3i) "s)<<str<<std::endl; break;
-          case ERROR:       *(group.file)<<System::now()%"%y-%m-%d %H:%M:%S"s<<" ERROR   "<<(group.isMain ? ""s : rank%"(process%3i) "s)<<str<<std::endl; break;
+          case STATUS:      *(group.file)<<System::now()%"%y-%m-%d %H:%M:%S"sv<<" Status  "<<(group.isMain ? ""sv : rank%"(process%3i) "sv)<<str<<std::endl; break;
+          case INFO:        *(group.file)<<System::now()%"%y-%m-%d %H:%M:%S"sv<<" Info    "<<(group.isMain ? ""sv : rank%"(process%3i) "sv)<<str<<std::endl; break;
+          case WARNINGONCE: *(group.file)<<System::now()%"%y-%m-%d %H:%M:%S"sv<<" WARNING "<<(group.isMain ? ""sv : rank%"(process%3i) "sv)<<str<<std::endl; break;
+          case WARNING:     *(group.file)<<System::now()%"%y-%m-%d %H:%M:%S"sv<<" WARNING "<<(group.isMain ? ""sv : rank%"(process%3i) "sv)<<str<<std::endl; break;
+          case ERROR:       *(group.file)<<System::now()%"%y-%m-%d %H:%M:%S"sv<<" ERROR   "<<(group.isMain ? ""sv : rank%"(process%3i) "sv)<<str<<std::endl; break;
         }
       // send to logfile in higher level?
       if(group.currentLogFileOnly)
@@ -377,8 +377,8 @@ void Log::Timer::loopStep(UInt idx)
     const Double perStep = (idx >= processCount) ? diff/(idx/processCount) : 0.;
     const Double left    = ((count+processCount-1)/processCount - idx/processCount) * perStep;
 
-    const std::string countStr = count%"%i"s;
-    std::cout<<"\r  "<<std::setw(countStr.size())<<idx+1<<" of "<<countStr<<" (time: "<<diff%"%H:%M:%S, remaining: "s<<left%"%H:%M:%S) "s<<std::flush;
+    const std::string countStr = count%"%i"sv;
+    std::cout<<"\r  "<<std::setw(countStr.size())<<idx+1<<" of "<<countStr<<" (time: "<<diff%"%H:%M:%S, remaining: "sv<<left%"%H:%M:%S) "sv<<std::flush;
     logging.newLine = TRUE;
   }
   catch(std::exception &e)
@@ -399,12 +399,12 @@ void Log::Timer::loopEnd() const
     assert((logging.rank > 0) || (logging.groups.size() && logging.groups.at(0).size()));
     if((logging.rank == 0) && logging.groups.at(0).front().onScreen)
     {
-      std::cout<<"\r  "<<count<<" of "<<count<<" (time: "<<(System::now()-start)%"%H:%M:%S, remaining: "s<<0.%"%H:%M:%S) "s<<std::endl<<std::flush;
+      std::cout<<"\r  "<<count<<" of "<<count<<" (time: "<<(System::now()-start)%"%H:%M:%S, remaining: "sv<<0.%"%H:%M:%S) "sv<<std::endl<<std::flush;
       logging.newLine = FALSE;
     }
     // to log file(s)
     logFilesOnly(TRUE);
-    logStatus<<count<<" loops in time "<<(System::now()-start)%"%H:%M:%S"s<<Log::endl;
+    logStatus<<count<<" loops in time "<<(System::now()-start)%"%H:%M:%S"sv<<Log::endl;
     logFilesOnly(FALSE);
   }
   catch(std::exception &e)

@@ -123,12 +123,12 @@ namespace StringParser
   * - %W, %w: GPS week, day of week.
   *
   * Example {51544.5:%D_T%T} -> '2000-01-01_T12-00-00'. */
-  std::string parse(const std::string &name, const std::string &text, const VariableList &varList, Bool &resolved);
+  std::string parse(std::string_view name, std::string_view text, const VariableList &varList, Bool &resolved);
 
   /** @brief string manipulation.
   * Convenience function.
   * An exception is thrown if the string cannot resolved completely. */
-  std::string parse(const std::string &text, const VariableList &varList);
+  std::string parse(std::string_view text, const VariableList &varList);
 }
 
 /***********************************************/

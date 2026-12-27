@@ -19,22 +19,25 @@
 
 /***********************************************/
 
-static std::string parseUntil(const std::string &text, const char *search, const VariableList &varList, std::string::size_type &pos, Bool &resolved);
-static std::string parseVariable(const std::string &text, const VariableList &varList, std::string::size_type &pos, Bool &resolved);
+static std::string parseUntil(std::string_view text, std::string_view search, const VariableList &varList, std::string_view::size_type &pos, Bool &resolved);
+static std::string parseVariable(std::string_view text, const VariableList &varList, std::string_view::size_type &pos, Bool &resolved);
 
 /***********************************************/
 
-std::string parseUntil(const std::string &text, const char *search, const VariableList &varList, std::string::size_type &pos, Bool &resolved)
+std::string parseUntil(std::string_view text, std::string_view search, const VariableList &varList, std::string_view::size_type &pos, Bool &resolved)
 {
   std::string textPart;
   for(;;)
   {
-    std::string::size_type posOld = pos;
-    pos = text.find_first_of(search, pos);
-    textPart += text.substr(posOld, pos-posOld);
-    if((pos != std::string::npos) && (pos > 0) && (text.at(pos-1) == '#')) // escape '#' before?
-      textPart.back() = text.at(pos++);                                    // replace '#' by escaped character
-    else if((pos != std::string::npos) && (text.at(pos) == '{'))
+    auto posOld = pos;
+    pos = text.find_first_of(search, posOld);
+    auto posEnd = (pos == std::string_view::npos) ? text.size() : pos;
+    textPart.append(text, posOld, posEnd-posOld);
+    if(pos == std::string_view::npos)
+      break;
+    if((pos > 0) && (text.at(pos - 1) == '#')) // escape '#' before?
+      textPart.back() = text.at(pos++);        // replace '#' by escaped character
+    else if(text.at(pos) == '{')
       textPart += parseVariable(text, varList, ++pos, resolved);
     else
       break;
@@ -45,11 +48,11 @@ std::string parseUntil(const std::string &text, const char *search, const Variab
 /***********************************************/
 
 // parse after '{'
-static std::string parseVariable(const std::string &text, const VariableList &varList, std::string::size_type &pos, Bool &resolved)
+static std::string parseVariable(std::string_view text, const VariableList &varList, std::string_view::size_type &pos, Bool &resolved)
 {
   Bool resolvedVar = TRUE;
   std::string textPart = parseUntil(text, "{:/}", varList, pos, resolvedVar);
-  if(pos == std::string::npos)
+  if(pos == std::string_view::npos)
     throw(Exception("missing closing '}'"));
   auto c = text.at(pos++);
 
@@ -70,7 +73,7 @@ static std::string parseVariable(const std::string &text, const VariableList &va
   {
     // format string
     std::string format = parseUntil(text, "{}", varList, pos, resolvedVar);
-    if(pos++ == std::string::npos)
+    if(pos++ == std::string_view::npos)
       throw(Exception("missing closing '}' of {expression:format}"));
     if(resolvedVar)
     {
@@ -78,7 +81,7 @@ static std::string parseVariable(const std::string &text, const VariableList &va
       catch(std::exception &/*e*/) {}
     }
     resolved = FALSE;
-    return "{"+textPart+":"+format+"}";
+    return '{'+textPart+':'+format+'}';
   }
 
   // regex expression {text/regex/replace}
@@ -86,10 +89,10 @@ static std::string parseVariable(const std::string &text, const VariableList &va
   if(c == '/')
   {
     std::string regexText = parseUntil(text, "{/", varList, pos, resolvedVar);
-    if(pos++ == std::string::npos)
+    if(pos++ == std::string_view::npos)
       throw(Exception("missing second '/' of {text/regex/replace}"));
     std::string replace = parseUntil(text, "{}", varList, pos, resolvedVar);
-    if(pos++ == std::string::npos)
+    if(pos++ == std::string_view::npos)
       throw(Exception("missing closing '}' of {text/regex/replace}"));
     if(!resolvedVar)
     {
@@ -107,34 +110,33 @@ static std::string parseVariable(const std::string &text, const VariableList &va
     std::regex regex(regexText);
     std::string result;
     std::string::size_type posReplace = 0;
-    Char c = 'E'; // end: normal mode
+    Char mode = 'E'; // end: normal mode
     for(;;)
     {
-      std::string::size_type posOld = posReplace;
+      auto posOld = posReplace;
       posReplace = replace.find('\\', posOld);
 
-      if(c != 'Q')
+      if(mode != 'Q')
       {
         std::string resultPart = std::regex_replace(textPart, regex, replace.substr(posOld, posReplace-posOld));
-        if(c == 'L') std::for_each(resultPart.begin(), resultPart.end(), [](auto &c){c=std::tolower(c);});
-        if(c == 'U') std::for_each(resultPart.begin(), resultPart.end(), [](auto &c){c=std::toupper(c);});
-        if(c == 'l' && !resultPart.empty()) resultPart.front() = std::tolower(resultPart.front());
-        if(c == 'u' && !resultPart.empty()) resultPart.front() = std::toupper(resultPart.front());
+        if(mode == 'L') std::for_each(resultPart.begin(), resultPart.end(), [](auto &c){c = std::tolower(static_cast<unsigned char>(c));});
+        if(mode == 'U') std::for_each(resultPart.begin(), resultPart.end(), [](auto &c){c = std::toupper(static_cast<unsigned char>(c));});
+        if(mode == 'l' && !resultPart.empty()) resultPart.front() = std::tolower(static_cast<unsigned char>(resultPart.front()));
+        if(mode == 'u' && !resultPart.empty()) resultPart.front() = std::toupper(static_cast<unsigned char>(resultPart.front()));
         result += resultPart;
       }
       else
-        result += replace.substr(posOld, posReplace-posOld);
+        result.append(replace, posOld, posReplace-posOld);
 
-      if(posReplace++ == std::string::npos) return result;      // end of string
+      if(posReplace++ == std::string::npos) return result; // end of string
       auto cNew = (posReplace < replace.size()) ? replace.at(posReplace) : ' ';
-      if(((c != 'Q') && ((cNew == 'L') || (cNew == 'U') || (cNew == 'l') || (cNew == 'u') || (cNew == 'Q'))) || // not in quote mode  -> accept Q,L,U,l,u
-         ((c != 'E') && (cNew == 'E')))                                                                         // not in normal mode -> accept additionally E
-        c = replace.at(posReplace++);
+      if(((mode != 'Q') && ((cNew == 'L') || (cNew == 'U') || (cNew == 'l') || (cNew == 'u') || (cNew == 'Q'))) || // not in quote mode  -> accept Q,L,U,l,u
+         ((mode != 'E') && (cNew == 'E')))                                                                         // not in normal mode -> accept additionally E
+        mode = replace.at(posReplace++);
       else
-        result += "\\";
+        result += '\\';
     }
-
-   return result;
+    return result;
   }
 
   throw(Exception("unknown error"));
@@ -142,23 +144,22 @@ static std::string parseVariable(const std::string &text, const VariableList &va
 
 /***********************************************/
 
-std::string StringParser::parse(const std::string &name, const std::string &text, const VariableList &varList, Bool &resolved)
+std::string StringParser::parse(std::string_view name, std::string_view text, const VariableList &varList, Bool &resolved)
 {
-  std::string result;
-  std::string::size_type pos = 0;
+  std::string_view::size_type pos = 0;
   try
   {
     return parseUntil(text, "{", varList, pos, resolved);
   }
   catch(std::exception &e)
   {
-    throw(Exception("Parser error in ("+name+"='"+text+"'), column="+(pos%"%i"s)+":\n"+e.what()));
+    throw(Exception("Parser error in ("+std::string(name)+"='"+std::string(text)+"'), column="+pos%"%i:\n"sv+e.what()));
   }
 }
 
 /***********************************************/
 
-std::string StringParser::parse(const std::string &text, const VariableList &varList)
+std::string StringParser::parse(std::string_view text, const VariableList &varList)
 {
   try
   {
@@ -170,7 +171,7 @@ std::string StringParser::parse(const std::string &text, const VariableList &var
   }
   catch(std::exception &e)
   {
-    throw(Exception("Parser error in '"+text+"'\n"+e.what()));
+    throw(Exception("Parser error in '"+std::string(text)+"'\n"+e.what()));
   }
 }
 

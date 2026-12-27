@@ -387,7 +387,7 @@ std::string GnssType::str() const
     if((type & PRN.type) == 0)
       ss<<"**";
     else
-      ss<<prn()%"%02i"s;
+      ss<<prn()%"%02i"sv;
 
     if(frequencyNumber() != 9999)
       ss<<static_cast<Char>(frequencyNumber()+7+'A');

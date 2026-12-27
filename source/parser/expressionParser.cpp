@@ -42,7 +42,7 @@ public:
   /** @brief Parse an expression given as string.
    * Example: "3+5*sin(1.0)+x^2".
    * @return expression represented as a tree. */
-  static ExpressionPtr parse(const std::string &text);
+  static ExpressionPtr parse(std::string_view text);
 
   /** @brief Simplifies expression.
    * @param varList values of the variables contained in the expression.
@@ -50,7 +50,7 @@ public:
    * @return Simplified expression. */
   virtual ExpressionPtr simplify(VariableList &varList, Bool &resolved) const = 0;
 
-  /** @brief Calculate thep result of an expression.
+  /** @brief Calculate the result of an expression.
    * Example: "5*x" results in 10 if variable x=5 is given.
    * @param varList values of the variables contained in the expression. */
   virtual Double evaluate(const VariableList &varList) const = 0;
@@ -127,7 +127,6 @@ static FuncList##_name funcList##_name;
 #define FUNCLIST3(_name) class FuncList##_name : public FunctionList\
 {public: FuncList##_name() {func3List.push_back(std::make_shared<_name>(ExpressionPtr(), ExpressionPtr(), ExpressionPtr()));}};\
 static FuncList##_name funcList##_name;
-
 
 /***********************************************/
 
@@ -290,14 +289,14 @@ inline ExpressionPtr exprNan() {return std::make_shared<ExpressionNan>();}
 
 /***********************************************/
 
-class ExpressionLightVelovity : public ExpressionFunction0
+class ExpressionLightVelocity : public ExpressionFunction0
 {
 public:
-  ExpressionLightVelovity() : ExpressionFunction0(LIGHT_VELOCITY) {}
+  ExpressionLightVelocity() : ExpressionFunction0(LIGHT_VELOCITY) {}
   std::string   name()   const override {return "c";}
-  ExpressionPtr create() const override {return std::make_shared<ExpressionLightVelovity>();}
+  ExpressionPtr create() const override {return std::make_shared<ExpressionLightVelocity>();}
 };
-FUNCLIST0(ExpressionLightVelovity)
+FUNCLIST0(ExpressionLightVelocity)
 
 /***********************************************/
 
@@ -1010,7 +1009,7 @@ Double ExpressionVar::evaluate(const VariableList &varList) const
   {
     // Hack to read old constant definition without brackets
     std::string name2 = name;
-    std::transform(name2.begin(), name2.end(), name2.begin(), [](auto c){return std::tolower(c);});
+    std::transform(name2.begin(), name2.end(), name2.begin(), [](auto c){return std::tolower(static_cast<unsigned char>(c));});
     if(name2 == "pi")  return PI;
     if(name2 == "rho") return RAD2DEG;
     if(name2 == "nan") return NAN_EXPR;
@@ -1028,7 +1027,7 @@ ExpressionPtr ExpressionVar::simplify(VariableList &varList, Bool &resolved) con
   {
     // Hack to read old constant definition without brackets
     std::string name2 = name;
-    std::transform(name2.begin(), name2.end(), name2.begin(), [](auto c){return std::tolower(c);});
+    std::transform(name2.begin(), name2.end(), name2.begin(), [](auto c){return std::tolower(static_cast<unsigned char>(c));});
     if(name2 == "pi")  return exprPi();
     if(name2 == "rho") return exprRho();
     if(name2 == "nan") return exprNan();
@@ -1091,24 +1090,24 @@ class Tokenizer
   Bool unused;
 
 public:
-  enum Type   {END, SINGLE, VALUE, NAME, OPERATOR};
-  enum OperatorType   {NONE, ADD, SUB, MULT, DIV, POW, EQUAL, NOT_EQUAL, LESS, GREATER, LESS_EQUAL, GREATER_EQUAL, LOGICAL_AND, LOGICAL_OR};
-  Type        type;
+  enum Type         {END, SINGLE, VALUE, NAME, OPERATOR};
+  enum OperatorType {NONE, ADD, SUB, MULT, DIV, POW, EQUAL, NOT_EQUAL, LESS, GREATER, LESS_EQUAL, GREATER_EQUAL, LOGICAL_AND, LOGICAL_OR};
+  Type         type;
   OperatorType opType;
-  char        c;
-  Double      value;
-  std::string name;
+  char         c;
+  Double       value;
+  std::string  name;
 
-  explicit Tokenizer(const std::string &text);
+  explicit Tokenizer(std::string_view text);
 
   void get();
   void putBack() {unused = TRUE;}
-  std::string infoString(const std::string &info) const;
+  std::string infoString(std::string_view info) const;
 };
 
 /***********************************************/
 
-Tokenizer::Tokenizer(const std::string &txt) : text(txt), pos(0), posStart(0), unused(FALSE)
+Tokenizer::Tokenizer(std::string_view txt) : text(txt), pos(0), posStart(0), unused(FALSE)
 {
   get();
   putBack();
@@ -1131,7 +1130,7 @@ void Tokenizer::get()
   opType = Tokenizer::NONE;
 
   // eat whitespace
-  while((pos<text.size()) && isspace(text.at(pos)))
+  while((pos<text.size()) && std::isspace(static_cast<unsigned char>(text.at(pos))))
     pos++;
 
   if(pos>=text.size())
@@ -1144,7 +1143,7 @@ void Tokenizer::get()
   c = text.at(pos);
 
   // operator? (+,-,..)
-  if(!(isalnum(c)||(c=='_')))
+  if(!(std::isalnum(static_cast<unsigned char>(c))||(c=='_')))
   {
     type = Tokenizer::SINGLE;
     if(c == '+') opType = Tokenizer::ADD;
@@ -1195,7 +1194,7 @@ void Tokenizer::get()
   }
 
   // number?
-  if(std::isdigit(c))
+  if(std::isdigit(static_cast<unsigned char>(c)))
   {
     type  = Tokenizer::VALUE;
     const char *ptr1 = text.c_str()+pos;
@@ -1207,13 +1206,13 @@ void Tokenizer::get()
 
   // name
   type  = Tokenizer::NAME;
-  while((pos<text.size()) && (isalnum(text.at(pos))||(text.at(pos)=='_')))
+  while((pos<text.size()) && (std::isalnum(static_cast<unsigned char>(text.at(pos)))||(text.at(pos)=='_')))
     name.push_back(text.at(pos++));
 }
 
 /***********************************************/
 
-std::string Tokenizer::infoString(const std::string &info) const
+std::string Tokenizer::infoString(std::string_view info) const
 {
   std::stringstream ss;
   ss<<"'"<<text<<"', col="<<posStart<<", "<<info<<std::endl
@@ -1429,7 +1428,7 @@ ExpressionPtr parse(Tokenizer &token, UInt priority)
 
 /***********************************************/
 
-ExpressionPtr Expression::parse(const std::string &text)
+ExpressionPtr Expression::parse(std::string_view text)
 {
   try
   {
@@ -1448,7 +1447,7 @@ ExpressionPtr Expression::parse(const std::string &text)
 /***********************************************/
 /***********************************************/
 
-Double ExpressionVariable::parse(const std::string &text, const VariableList &varList)
+Double ExpressionVariable::parse(std::string_view text, const VariableList &varList)
 {
   try
   {
@@ -1555,7 +1554,7 @@ void ExpressionVariable::parseVariableName()
     }
 
     // expression after '='
-    this->text = text_.substr(pos+1, std::string::npos);
+    this->text = text_.substr(pos+1);
   }
   catch(std::exception &e)
   {
@@ -1735,7 +1734,7 @@ std::string ExpressionVariable::getParsedText(const VariableList &varList, Bool 
     if(status == EXPRESSION)
       return expr->string();
 
-    //if(status == CIRCULAR)
+    // if(status == CIRCULAR)
     throw(Exception("is circular defined"));
   }
   catch(std::exception &e)
@@ -1794,7 +1793,7 @@ ExpressionVariablePtr VariableList::getVariable(const std::string &name)
     auto iter = map.find(name);
     if(iter != map.end())
     {
-      if(iter->second.use_count() > 1) // not threat save
+      if(iter->second.use_count() > 1) // not thread safe
         iter->second = std::make_shared<ExpressionVariable>(*(iter->second)); // copy
       return iter->second;
     }

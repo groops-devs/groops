@@ -63,14 +63,14 @@ public:
   void date(UInt &year, UInt &month, UInt &day, UInt &hour, UInt &minute, Double &second) const;
 
   /// Date as string (yyyy-mm-dd).
-  inline std::string dateStr() const {return *this%"%y-%m-%d"s;}
+  inline std::string dateStr() const {return *this%"%y-%m-%d"sv;}
 
   /** @brief Date and time as string (yyyy-mm-dd_hh-mm-ss).
   * Useful for file names */
-  inline std::string dateTimeStr() const {return *this%"%y-%m-%d_%H-%M-%S"s;}
+  inline std::string dateTimeStr() const {return *this%"%y-%m-%d_%H-%M-%S"sv;}
 
   /// Time of day as string (hh-mm-ss)
-  inline std::string str() const {return *this%"%H-%M-%S"s;}
+  inline std::string str() const {return *this%"%H-%M-%S"sv;}
 
   /** @brief Started day in MJD without fractional.
   * Example: gives 2 for mjd=2.25 and -3 for mjd=-2.25. */

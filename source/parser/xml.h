@@ -78,7 +78,7 @@ class XmlNode
 
 public:
   /// Constructor.
-  explicit XmlNode(const std::string &name) : name_(name) {}
+  explicit XmlNode(std::string_view name) : name_(name) {}
 
   XmlNode(const XmlNode &node) = delete;
   XmlNode &operator=(const XmlNode &node) = delete;
@@ -91,16 +91,16 @@ public:
   const std::string &getName() const {return name_;}
 
   /** @brief Set name of the node. */
-  void setName(const std::string &name) {name_ = name;}
+  void setName(std::string_view name) {name_ = name;}
 
   /** @brief Content of the node. */
   const std::string &getText() const {return text_;}
 
   /** @brief Set content of the node. */
-  void setText(const std::string &text) {text_ = text;}
+  void setText(std::string_view text) {text_ = text;}
 
   /** @brief Append @a text to the content of the node. */
-  void addText(const std::string &text) {text_ += text;}
+  void addText(std::string_view text) {text_ += text;}
 
   /** @brief Interpret content as type of @a var.
   * @param[out] var is filled with the content of node. */
@@ -115,15 +115,15 @@ public:
   std::list<XmlNodePtr> &getChildren() {return children;}
 
   /** @brief Number of children with @a name. */
-  UInt getChildCount(const std::string &name);
+  UInt getChildCount(std::string_view name);
 
   /** @brief Returns the the first child with @a name.
   * The child is removed from tree. If child does not exist, a NULL pointer is returned. */
-  XmlNodePtr getChild(const std::string &name);
+  XmlNodePtr getChild(std::string_view name);
 
   /** @brief Returns the the first child with @a name.
   * The child is NOT removed from tree. If child does not exist, a NULL pointer is returned. */
-  XmlNodePtr findChild(const std::string &name);
+  XmlNodePtr findChild(std::string_view name);
 
   /** @brief Append a new child.
   * It is not allowed to have the same node multiple times in the tree.
@@ -148,11 +148,11 @@ public:
 
   /** @brief Returns the the first attribute with @a name.
   * The attribute is removed from the node. If attribute does not exist, a NULL pointer is returned. */
-  XmlAttrPtr getAttribute(const std::string &name);
+  XmlAttrPtr getAttribute(std::string_view name);
 
   /** @brief Returns the the first attribute with @a name.
   * The attribute is NOT removed from the node. If attribute does not exist, a NULL pointer is returned. */
-  XmlAttrPtr findAttribute(const std::string &name);
+  XmlAttrPtr findAttribute(std::string_view name);
 
   /** @brief Append a new attribute.
   * It is not allowed to have the same attribute multiple times in the tree. */
@@ -163,7 +163,7 @@ public:
   XmlAttrPtr getNextAttribute();
 
   /** @brief XmlNode factory. */
-  static XmlNodePtr create(const std::string &name);
+  static XmlNodePtr create(std::string_view name);
 
   /** @brief Read XML tree from stream.
   * @param stream Input stream.
@@ -179,7 +179,7 @@ public:
   * @param in string to be parsed
   * @return out string with character entitiy references
   */
-  static std::string sanitizeXML(const std::string& in);
+  static std::string sanitizeXML(const std::string &in);
 };
 
 
@@ -188,7 +188,7 @@ public:
 /** @brief Anzahl der Kinder mit Namen @a name.
 * If @a mustSet==TRUE, an Exception is thrown.
 * @relates XmlNode */
-UInt childCount(const XmlNodePtr &parent, const std::string &name, Bool mustGreaterZero=FALSE);
+UInt childCount(const XmlNodePtr &parent, std::string_view name, Bool mustGreaterZero=FALSE);
 
 /** @brief Returns the next child.
 * In @a name the name of the child is returned.
@@ -200,7 +200,7 @@ XmlNodePtr getNextChild(const XmlNodePtr &parent, std::string &name);
 * The child is removed from tree. If child not exists and @a mustSet==TRUE,
 * an Exception is thrown otherwise a NULL pointer is returned.
 * @relates XmlNode */
-XmlNodePtr getChild(const XmlNodePtr &parent, const std::string &name, Bool mustSet=FALSE);
+XmlNodePtr getChild(const XmlNodePtr &parent, std::string_view name, Bool mustSet=FALSE);
 
 /** @brief Reads a variable from XML.
 * Locking for child with @a name and interpret the content as type of @a var.
@@ -208,14 +208,14 @@ XmlNodePtr getChild(const XmlNodePtr &parent, const std::string &name, Bool must
 * and if additionally @a mustSet==TRUE, an Exception is thrown.
 * @relates XmlNode */
 template<class T>
-XmlNodePtr readXml(const XmlNodePtr &parent, const std::string &name, T &var, Bool mustSet=FALSE);
+XmlNodePtr readXml(const XmlNodePtr &parent, std::string_view name, T &var, Bool mustSet=FALSE);
 
 /** @brief Write a variable to a XML tree.
 * A XML child with @a name is created and is appended to @a parent.
 * The value of @a var is written as content of the child.
 * @relates XmlNode */
 template<class T>
-XmlNodePtr writeXml(const XmlNodePtr &parent, const std::string &name, const T &var);
+XmlNodePtr writeXml(const XmlNodePtr &parent, std::string_view name, const T &var);
 
 /** @brief Reads a variable from XmlAttribute.
 * Locking for a attribute with @a name and interpret the content as type of @a var.
@@ -223,19 +223,19 @@ XmlNodePtr writeXml(const XmlNodePtr &parent, const std::string &name, const T &
 * and if additionally @a mustSet==TRUE, an Exception is thrown.
 * @relates XmlNode */
 template<class T>
-XmlAttrPtr readAttribute(const XmlNodePtr &node, const std::string &name, T &var, Bool mustSet=FALSE);
+XmlAttrPtr readAttribute(const XmlNodePtr &node, std::string_view name, T &var, Bool mustSet=FALSE);
 
 /** @brief Write a variable as attribute to a XML node.
 * A XmlAttribute with @a name is created and is appended to @a node.
 * The value of @a var is written as content of the attribute.
 * @relates XmlNode */
 template<class T>
-XmlAttrPtr writeAttribute(const XmlNodePtr &node, const std::string &name, const T &var);
+XmlAttrPtr writeAttribute(const XmlNodePtr &node, std::string_view name, const T &var);
 
 /** @brief XmlNode factory.
 * A XML child with @a name is created and is appended to @a parent.
 * @relates XmlNode */
-XmlNodePtr createXmlNode(const XmlNodePtr &parent, const std::string &name, const std::map<std::string,std::string> &attributes={});
+XmlNodePtr createXmlNode(const XmlNodePtr &parent, std::string_view name, const std::map<std::string,std::string> &attributes={});
 
 /// @}
 
@@ -265,7 +265,7 @@ template<> inline void XmlAttribute::getValue(std::string &var) const // Spezial
 
 /***********************************************/
 
-inline XmlNodePtr XmlNode::create(const std::string &name)
+inline XmlNodePtr XmlNode::create(std::string_view name)
 {
   return std::make_shared<XmlNode>(name);
 }
@@ -378,7 +378,7 @@ template<> inline void XmlNode::setValue(const std::string &var) // Spezializati
 
 /***********************************************/
 
-template<class T> inline XmlNodePtr readXml(const XmlNodePtr &parent, const std::string &name, T &var, Bool mustSet)
+template<class T> inline XmlNodePtr readXml(const XmlNodePtr &parent, std::string_view name, T &var, Bool mustSet)
 {
   XmlNodePtr child = getChild(parent, name, mustSet);
   if(child!=nullptr)
@@ -388,7 +388,7 @@ template<class T> inline XmlNodePtr readXml(const XmlNodePtr &parent, const std:
 
 /***********************************************/
 
-template<class T> inline XmlNodePtr writeXml(const XmlNodePtr &parent, const std::string &name, const T &var)
+template<class T> inline XmlNodePtr writeXml(const XmlNodePtr &parent, std::string_view name, const T &var)
 {
   XmlNodePtr child = createXmlNode(parent, name);
   child->setValue(var);
@@ -397,13 +397,13 @@ template<class T> inline XmlNodePtr writeXml(const XmlNodePtr &parent, const std
 
 /***********************************************/
 
-inline XmlNodePtr getChild(const XmlNodePtr &parent, const std::string &name, Bool mustSet)
+inline XmlNodePtr getChild(const XmlNodePtr &parent, std::string_view name, Bool mustSet)
 {
   try
   {
     XmlNodePtr child = parent->getChild(name);
     if((child==nullptr) && mustSet)
-      throw(Exception("'"+parent->getName()+"' must contain '"+name+"'"));
+      throw(Exception("'"+parent->getName()+"' must contain '"+std::string(name)+"'"));
     return child;
   }
   catch(std::exception &e)
@@ -414,7 +414,7 @@ inline XmlNodePtr getChild(const XmlNodePtr &parent, const std::string &name, Bo
 
 /***********************************************/
 
-inline XmlNodePtr createXmlNode(const XmlNodePtr &parent, const std::string &name, const std::map<std::string,std::string> &attributes)
+inline XmlNodePtr createXmlNode(const XmlNodePtr &parent, std::string_view name, const std::map<std::string,std::string> &attributes)
 {
   XmlNodePtr child = XmlNode::create(name);
   parent->addChild(child);
@@ -426,13 +426,13 @@ inline XmlNodePtr createXmlNode(const XmlNodePtr &parent, const std::string &nam
 /***********************************************/
 
 template<class T>
-inline XmlAttrPtr readAttribute(const XmlNodePtr &node, const std::string &name, T &var, Bool mustSet)
+inline XmlAttrPtr readAttribute(const XmlNodePtr &node, std::string_view name, T &var, Bool mustSet)
 {
   try
   {
     XmlAttrPtr attr = node->getAttribute(name);
     if((attr==nullptr) && mustSet)
-      throw(Exception("'"+node->getName()+"' muss contain '"+name+"'"));
+      throw(Exception("'"+node->getName()+"' muss contain '"+std::string(name)+"'"));
     if(attr!=nullptr)
       attr->getValue(var);
     return attr;
@@ -446,7 +446,7 @@ inline XmlAttrPtr readAttribute(const XmlNodePtr &node, const std::string &name,
 /***********************************************/
 
 template<class T>
-inline XmlAttrPtr writeAttribute(const XmlNodePtr &node, const std::string &name, const T &var)
+inline XmlAttrPtr writeAttribute(const XmlNodePtr &node, std::string_view name, const T &var)
 {
   XmlAttrPtr attr = XmlAttrPtr(new XmlAttribute());
   attr->name = name;

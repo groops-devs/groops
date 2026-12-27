@@ -17,6 +17,7 @@
 #include "base/importStd.h"
 
 using namespace std::literals::string_literals;
+using namespace std::string_view_literals;
 
 /***** FUNCTIONS *******************************/
 
@@ -55,16 +56,16 @@ using namespace std::literals::string_literals;
 * with a zero). The [.precision] defines the number of digits after the period (for %g the number
 * of significant digits instead).
 *
-* Example 51544.5 % "%D_T%T"s -> '2000-01-01_T12-00-00'. */
-std::string operator%(LongDouble x, const std::string &format);
+* Example 51544.5 % "%D_T%T"sv -> '2000-01-01_T12-00-00'. */
+std::string operator%(LongDouble x, std::string_view format);
 
-inline std::string operator%(Double x, const std::string &format) {return static_cast<LongDouble>(x)%format;}
-inline std::string operator%(UInt   x, const std::string &format) {return static_cast<LongDouble>(x)%format;}
-inline std::string operator%(Int    x, const std::string &format) {return static_cast<LongDouble>(x)%format;}
+inline std::string operator%(Double x, std::string_view format) {return static_cast<LongDouble>(x)%format;}
+inline std::string operator%(UInt   x, std::string_view format) {return static_cast<LongDouble>(x)%format;}
+inline std::string operator%(Int    x, std::string_view format) {return static_cast<LongDouble>(x)%format;}
 
 class Time;
-/** @copydoc operator%(LongDouble, const std::string &) */
-std::string operator%(const Time &x, const std::string &format);
+/** @copydoc operator%(LongDouble, std::string_view ) */
+std::string operator%(const Time &x, std::string_view format);
 
 /*************************************************/
 

@@ -132,10 +132,10 @@ void Orbit2Sp3Format::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
     timeStart.date(year, month, day, hour, minute, second);
 
     // first line
-    file<<"#"<<(useSp3k?"k":"d")<<(writeVel?"V":"P")<<timeStart%"%y %m %d %H %M %011.8S "s<<times.size()%"%7i "s<<textLine1<<std::endl;
+    file<<"#"<<(useSp3k?"k":"d")<<(writeVel?"V":"P")<<timeStart%"%y %m %d %H %M %011.8S "sv<<times.size()%"%7i "sv<<textLine1<<std::endl;
 
     // second line
-    file<<"## "<<timeStart%"%4W"<<" "<<((timeStart.mjdInt()-44244)%7*86400+timeStart.mjdMod()*86400)%"%15.8f "s<<sampling%"%14.8f "s<<timeStart.mjdInt()%"%5i "s<<timeStart.mjdMod()%"%15.13f"s<<std::endl;
+    file<<"## "<<timeStart%"%4W"<<" "<<((timeStart.mjdInt()-44244)%7*86400+timeStart.mjdMod()*86400)%"%15.8f "sv<<sampling%"%14.8f "sv<<timeStart.mjdInt()%"%5i "sv<<timeStart.mjdMod()%"%15.13f"sv<<std::endl;
 
     // satellite identifier lines
     const UInt satPerLine = 17;
@@ -143,7 +143,7 @@ void Orbit2Sp3Format::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
     for(UInt i = 0; i < lineCount; i++)
     {
       if(i == 0)
-        file<<"+  "<<satellites.size()%"% 3i"s<<"   ";
+        file<<"+  "<<satellites.size()%"% 3i"sv<<"   ";
       else
         file<<"+        ";
       for(UInt j = 0; j < satPerLine; j++)
@@ -165,7 +165,7 @@ void Orbit2Sp3Format::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
       {
         const UInt idSat = i*satPerLine+j;
         if(idSat < satellites.size() && satellites.at(i*satPerLine+j).orbitAccuracy > 0)
-          file<<std::round(std::log2(satellites.at(i*satPerLine+j).orbitAccuracy*1e3))%"% 3i"s;
+          file<<std::round(std::log2(satellites.at(i*satPerLine+j).orbitAccuracy*1e3))%"% 3i"sv;
         else
           file<<"  0";
       }
@@ -190,7 +190,7 @@ void Orbit2Sp3Format::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
 
     Single::forEach(times.size(), [&](UInt i)
     {
-      file<<"*  "<<times.at(i)%"%y %m %d %H %M %011.8S"s<<std::endl;
+      file<<"*  "<<times.at(i)%"%y %m %d %H %M %011.8S"sv<<std::endl;
 
       Rotary3d rot;
       Vector3d omega;
@@ -211,19 +211,19 @@ void Orbit2Sp3Format::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
           continue; // no data for this epoch
 
         const Vector3d position = rot.rotate(satellite.orbit.at(satellite.idEpoch).position) + cm2ceCorrection;
-        const std::string clock = satellite.clock.size() ? (satellite.clock.at(satellite.idEpoch).value*1e6)%"%14.6f"s : " 999999.999999";
+        const std::string clock = satellite.clock.size() ? (satellite.clock.at(satellite.idEpoch).value*1e6)%"%14.6f"sv : " 999999.999999";
         if(useSp3k || (position.r() < 10000e3))
-          file<<"P"<<satellite.identifier<<(position.x()/1000)%"%14.7f"s<<(position.y()/1000)%"%14.7f"s<<(position.z()/1000)%"%14.7f"s<<clock<<"             "<<std::endl;
+          file<<"P"<<satellite.identifier<<(position.x()/1000)%"%14.7f"sv<<(position.y()/1000)%"%14.7f"sv<<(position.z()/1000)%"%14.7f"sv<<clock<<"             "<<std::endl;
         else
-          file<<"P"<<satellite.identifier<<(position.x()/1000)%"%14.6f"s<<(position.y()/1000)%"%14.6f"s<<(position.z()/1000)%"%14.6f"s<<clock<<"             "<<std::endl;
+          file<<"P"<<satellite.identifier<<(position.x()/1000)%"%14.6f"sv<<(position.y()/1000)%"%14.6f"sv<<(position.z()/1000)%"%14.6f"sv<<clock<<"             "<<std::endl;
 
         if(writeVel)
         {
           const Vector3d velocity = rot.rotate(satellite.orbit.at(satellite.idEpoch).velocity-crossProduct(omega, satellite.orbit.at(satellite.idEpoch).position));
           if(useSp3k)
-            file<<"V"<<satellite.identifier<<(velocity.x()*10)%"%14.7f"s<<(velocity.y()*10)%"%14.7f"s<<(velocity.z()*10)%"%14.7f 999999.999999             "s<<std::endl;
+            file<<"V"<<satellite.identifier<<(velocity.x()*10)%"%14.7f"sv<<(velocity.y()*10)%"%14.7f"sv<<(velocity.z()*10)%"%14.7f 999999.999999             "sv<<std::endl;
           else
-            file<<"V"<<satellite.identifier<<(velocity.x()*10)%"%14.6f"s<<(velocity.y()*10)%"%14.6f"s<<(velocity.z()*10)%"%14.6f 999999.999999             "s<<std::endl;
+            file<<"V"<<satellite.identifier<<(velocity.x()*10)%"%14.6f"sv<<(velocity.y()*10)%"%14.6f"sv<<(velocity.z()*10)%"%14.6f 999999.999999             "sv<<std::endl;
         }
 
         if(satellite.cov.size())
@@ -232,22 +232,22 @@ void Orbit2Sp3Format::run(Config &config, Parallel::CommunicatorPtr /*comm*/)
           if(useSp3k)
           {
             file<<"EPx "
-                <<std::min(1000*std::sqrt(cv.xx()), 99.)%"%4.1f "s
-                <<std::min(1000*std::sqrt(cv.yy()), 99.)%"%4.1f "s
-                <<std::min(1000*std::sqrt(cv.zz()), 99.)%"%4.1f "s;
+                <<std::min(1000*std::sqrt(cv.xx()), 99.)%"%4.1f "sv
+                <<std::min(1000*std::sqrt(cv.yy()), 99.)%"%4.1f "sv
+                <<std::min(1000*std::sqrt(cv.zz()), 99.)%"%4.1f "sv;
           }
           else
           {
             file<<"EP  "
-                <<std::min(std::round(1000*std::sqrt(cv.xx())), 9999.)%"%4i "s
-                <<std::min(std::round(1000*std::sqrt(cv.yy())), 9999.)%"%4i "s
-                <<std::min(std::round(1000*std::sqrt(cv.zz())), 9999.)%"%4i "s;
+                <<std::min(std::round(1000*std::sqrt(cv.xx())), 9999.)%"%4i "sv
+                <<std::min(std::round(1000*std::sqrt(cv.yy())), 9999.)%"%4i "sv
+                <<std::min(std::round(1000*std::sqrt(cv.zz())), 9999.)%"%4i "sv;
           }
           file<<"        " // clk-sdev
-              <<std::min(std::round(10000000*cv.xy()/(std::sqrt(cv.xx())*std::sqrt(cv.yy()))), 99999999.)%"%8.0f "s
-              <<std::min(std::round(10000000*cv.xz()/(std::sqrt(cv.xx())*std::sqrt(cv.zz()))), 99999999.)%"%8.0f "s
+              <<std::min(std::round(10000000*cv.xy()/(std::sqrt(cv.xx())*std::sqrt(cv.yy()))), 99999999.)%"%8.0f "sv
+              <<std::min(std::round(10000000*cv.xz()/(std::sqrt(cv.xx())*std::sqrt(cv.zz()))), 99999999.)%"%8.0f "sv
               <<"         " // xc
-              <<std::min(std::round(10000000*cv.yz()/(std::sqrt(cv.yy())*std::sqrt(cv.zz()))), 99999999.)%"%8.0f "s
+              <<std::min(std::round(10000000*cv.yz()/(std::sqrt(cv.yy())*std::sqrt(cv.zz()))), 99999999.)%"%8.0f "sv
               <<"         " // yc
               <<"         " // zc
               <<std::endl;

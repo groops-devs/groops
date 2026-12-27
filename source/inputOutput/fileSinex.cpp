@@ -88,11 +88,11 @@ std::string Sinex::time2str(Time time, Bool fourDigitYear)
 
     std::stringstream ss;
     if(fourDigitYear)
-      ss<<year%"%04i"s<<":";
+      ss<<year%"%04i"sv<<":";
     else
-      ss<<(year%100)%"%02i"s<<":";
-    ss<<time.dayOfYear()%"%03i"s<<":";
-    ss<<std::round(time.mjdMod()*86400)%"%05i"s;
+      ss<<(year%100)%"%02i"sv<<":";
+    ss<<time.dayOfYear()%"%03i"sv<<":";
+    ss<<std::round(time.mjdMod()*86400)%"%05i"sv;
     return ss.str();
   }
   catch(std::exception &e)

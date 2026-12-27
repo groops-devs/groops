@@ -34,14 +34,14 @@ XmlNodePtr XmlNode::clone() const
 
 /***********************************************/
 
-UInt XmlNode::getChildCount(const std::string &name)
+UInt XmlNode::getChildCount(std::string_view name)
 {
   return std::count_if(children.begin(), children.end(), [&name](auto child) {return child->getName() == name;});
 }
 
 /***********************************************/
 
-XmlNodePtr XmlNode::getChild(const std::string &name)
+XmlNodePtr XmlNode::getChild(std::string_view name)
 {
   auto iter = std::find_if(children.begin(), children.end(), [&name](auto child) {return child->getName() == name;});
   if(iter == children.end())
@@ -53,7 +53,7 @@ XmlNodePtr XmlNode::getChild(const std::string &name)
 
 /***********************************************/
 
-XmlNodePtr XmlNode::findChild(const std::string &name)
+XmlNodePtr XmlNode::findChild(std::string_view name)
 {
   auto iter = std::find_if(children.begin(), children.end(), [&name](auto child) {return child->getName() == name;});
   return (iter != children.end()) ? *iter : XmlNodePtr();
@@ -84,7 +84,7 @@ XmlNodePtr XmlNode::findNextChild()
 /***********************************************/
 /***********************************************/
 
-XmlAttrPtr XmlNode::getAttribute(const std::string &name)
+XmlAttrPtr XmlNode::getAttribute(std::string_view name)
 {
   auto iter = std::find_if(attribute.begin(), attribute.end(), [&name](auto attr) {return attr->getName() == name;});
   if(iter == attribute.end())
@@ -96,7 +96,7 @@ XmlAttrPtr XmlNode::getAttribute(const std::string &name)
 
 /***********************************************/
 
-XmlAttrPtr XmlNode::findAttribute(const std::string &name)
+XmlAttrPtr XmlNode::findAttribute(std::string_view name)
 {
   auto iter = std::find_if(attribute.begin(), attribute.end(), [&name](auto attr) {return attr->getName() == name;});
   return (iter != attribute.end()) ? *iter : XmlAttrPtr();
@@ -309,11 +309,11 @@ XmlNodePtr getNextChild(const XmlNodePtr &ptr, std::string &name)
 
 /***********************************************/
 
-UInt childCount(const XmlNodePtr &parent, const std::string &name, Bool mustGreaterZero)
+UInt childCount(const XmlNodePtr &parent, std::string_view name, Bool mustGreaterZero)
 {
   UInt count = parent->getChildCount(name);
   if((count==0) && mustGreaterZero)
-    throw(Exception("'"+parent->getName()+"' must contain '"+name+"'"));
+    throw(Exception("'"+parent->getName()+"' must contain '"+std::string(name)+"'"));
   return count;
 }
 

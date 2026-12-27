@@ -56,7 +56,7 @@ typedef std::shared_ptr<ExpressionVariable> ExpressionVariablePtr;
 
 /** @brief List of variables for expressions
 * With smart memory management. The variables are only copied if needed (copy on write, late copy).
-* This is not threat save.
+* This is not thread safe.
 * @ingroup parserGroup
 * @see ExpressionVariable */
 class VariableList
@@ -152,7 +152,7 @@ public:
 
   /** @brief Parse an expression given as string.
    * Example: "3+5*sin(1.0)+x^2". */
-  static Double parse(const std::string &text, const VariableList &varList);
+  static Double parse(std::string_view text, const VariableList &varList);
 
   /** @brief Name of the variable. */
   const std::string &name() const {return _name;}
