@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Option:  config: option to add current git hash to groops.xsd.
 - Option:  conditionStringContains/MatchPattern: supports wildcards.
 - Option:  DoodsonHarmonicsCalculateAdmittance: added "useOnlyDoodsonForInterpolation".
+- Library: Optionally use fast FFTW library for FFT computation.
 
 ### Changed
 - GUI: Switched from Qt5 to Qt6. Many fixes and minor improvements.

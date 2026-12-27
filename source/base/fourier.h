@@ -67,7 +67,7 @@ namespace Fourier
   /***** Covariance transformation ***************/
 
   /** @brief Computes the one sided PSD from a given covariance function.
-  * A covariance function @f$c@f$with @f$j=0\ldots n-1@f$ elements is transformed to a one sided PSD
+  * A covariance function @f$c@f$ with @f$j=0\ldots n-1@f$ elements is transformed to a one sided PSD
   * by the cosine transformation
   * @f[ psd_k = 2dt\left(c_0 + c_{n-1} (-1)^k + \sum_{j=1}^{n-2} 2 c_j \cos(\pi jk/(n-1))\right). @f]
   * The PSD of white noise with a variance of @f$\sigma^2@f$ is constant for all frequencies
@@ -82,7 +82,7 @@ namespace Fourier
   * by the cosine transformation
   * @f[ c_k = \frac{1}{4dt(n-1)}\left(p_0 + p_{n-1} (-1)^k + \sum_{j=1}^{n-2} 2 p_j \cos(\pi jk/(n-1))\right). @f]
   * The variance of a PSD with constant power @f$A@f$ for all frequencies (white noise)
-  * is @f$\sigma^2=cov(0)=\frac{A}{2\delta t}@f$ .
+  * is @f$\sigma^2=cov(0)=\frac{A}{2\delta t}@f$.
   * @param psd power spectral density (PSD)
   * @param dt sampling interval
   * @return covariance function */

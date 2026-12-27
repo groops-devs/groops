@@ -39,9 +39,10 @@ can be found in the [Installation Guide](INSTALL.md).
 After a successful installation, our user [Documentation](https://groops-devs.github.io/groops/html/index.html)
 is the best place to get familiar with the features and workflows of GROOPS.
 
-GROOPS depends on data files such as Earth rotation parameters, Love numbers, and wavelet coefficients.
-A regularly updated initial data set is available on [our FTP server](https://ftp.tugraz.at/pub/ITSG/groops/),
-either as a directory tree or as a single [zip archive](https://ftp.tugraz.at/pub/ITSG/groops/data.zip).
+Using GROOPS also requires **additional data**, which are updated daily on our
+[FTP server](https://ftp.tugraz.at/pub/ITSG/groops/).
+You can download it either from the data directory or as a single large
+[zip file](https://ftp.tugraz.at/pub/ITSG/groops/data.zip) with the same contents.
 
 ## Contributing
 

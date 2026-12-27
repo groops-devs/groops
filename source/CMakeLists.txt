@@ -1,119 +1,113 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.10...3.31)
 
 project(GROOPS LANGUAGES CXX Fortran)
 
+include(GNUInstallDirs)
+
 set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_Fortran_FLAGS "-std=legacy")
-include_directories(${PROJECT_SOURCE_DIR})
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(CMAKE_Fortran_COMPILER_ID MATCHES "GNU")
+  add_compile_options($<$<COMPILE_LANGUAGE:Fortran>:-std=legacy>)
+endif()
 include(sourcesCXX.txt)
 include(sourcesF77.txt)
 include(sourcesF90.txt)
 add_library(groopscore OBJECT ${SOURCES})
+target_include_directories(groopscore PUBLIC ${PROJECT_SOURCE_DIR})
 
-# =========================================
+# Optional / Feature switches
+option(DISABLE_ERFA    "Disable ERFA library" OFF)
+option(DISABLE_Z       "Disable zlib compression" OFF)
+option(DISABLE_NETCDF  "Disable NetCDF support" OFF)
+option(DISABLE_FFTW    "Disable FFTW library" OFF)
+option(DISABLE_HWM14   "Disable HWM14 wind model" OFF)
+option(DISABLE_NRLMSIS "Disable NRLMSIS thermospheric model" OFF)
+option(DISABLE_JB2008  "Disable JB2008 thermospheric model" OFF)
+option(DISABLE_IGRF    "Disable IGRF magnetic field model" OFF)
+option(DISABLE_IERS    "Disable IERS software routines" OFF)
 
-# Libraries
-# ---------
-# stdc++fs  required C++14 std::experimental::filesystem or C++17 std::filesystem
-# EXPAT     required Stream-oriented XML parser library (https://libexpat.github.io/)
-# BLAS      required Basic Linear Algebra Subprograms (http://www.netlib.org/blas/)
-# LAPACK    required Linear Algebra PACKage (http://www.netlib.org/lapack/)
-# ERFA      optional Essential Routines for Fundamental Astronomy (https://github.com/liberfa)
-# Z         optional File compression (https://www.zlib.net)
-# NETCDF    optional Network Common Data Form (https://www.unidata.ucar.edu/software/netcdf/)
-
-# External Source Files
-# ---------------------
-# HWM14     Horizontal Wind Model 2014 (https://map.nrl.navy.mil/map/pub/nrl/HWM/HWM14/)
-# NRLMSIS   NRLMSIS 2.0 thermospheric model (https://map.nrl.navy.mil/map/pub/nrl/NRLMSIS/NRLMSIS2.0/)
-# JB2008    JB2008 thermospheric model (http://sol.spacenvironment.net/jb2008/)
-# IGRF      International Geomagnetic Reference Field (https://doi.org/10.1186/s40623-015-0228-9)
-# IERS      International Earth Rotation and Reference Systems Service (IERS) Conventions software collection (https://iers-conventions.obspm.fr/)
-
+# Required libraries
 find_package(BLAS   REQUIRED)
 find_package(LAPACK REQUIRED)
 find_package(EXPAT  REQUIRED)
-include_directories(${EXPAT_INCLUDE_DIRS})
 
-set(BASE_LIBRARIES ${BLAS_LIBRARIES} ${LAPACK_LIBRARIES} ${EXPAT_LIBRARIES} stdc++fs)
+set(BASE_LIBRARIES ${BLAS_LIBRARIES} ${LAPACK_LIBRARIES})
 
-find_library(LIB_ERFA erfa)
-if(LIB_ERFA AND ((NOT ${DISABLE_ERFA}) OR (NOT DEFINED DISABLE_ERFA)))
-  find_path(ERFA_INCLUDE_DIR NAMES erfa.h)
-  include_directories(${ERFA_INCLUDE_DIR})
-  set(BASE_LIBRARIES ${BASE_LIBRARIES} ${LIB_ERFA})
+if(TARGET EXPAT::EXPAT)
+  list(APPEND BASE_LIBRARIES EXPAT::EXPAT)
 else()
-  add_definitions(-DGROOPS_DISABLE_ERFA)
-  message(WARNING "ERFA library *NOT* found (https://github.com/liberfa). GROOPS is not able to compute Earth rotation based on IERS EOP files.")
-endif()
-
-find_library(LIB_Z z)
-if(LIB_Z AND ((NOT ${DISABLE_Z}) OR (NOT DEFINED DISABLE_Z)))
-  find_path(ZLIB_INCLUDE_DIR NAMES zlib.h)
-  include_directories(${ZLIB_INCLUDE_DIR})
-  set(BASE_LIBRARIES ${BASE_LIBRARIES} ${LIB_Z})
-else()
-  add_definitions(-DGROOPS_DISABLE_Z)
-  message(WARNING "Z library *NOT* found (https://www.zlib.net). GROOPS is not able to read/write compressed *.gz files.")
-endif()
-
-find_library(LIB_NETCDF netcdf)
-if(LIB_NETCDF AND ((NOT ${DISABLE_NETCDF}) OR (NOT DEFINED DISABLE_NETCDF)))
-  find_path(NETCDF_INCLUDE_DIR NAMES netcdf.h)
-  include_directories(${NETCDF_INCLUDE_DIR})
-  set(BASE_LIBRARIES ${BASE_LIBRARIES} ${LIB_NETCDF})
-else()
-  add_definitions(-DGROOPS_DISABLE_NETCDF)
-  message(WARNING "netCDF library *NOT* found (https://www.unidata.ucar.edu/software/netcdf). GROOPS is not able to convert netCDF *.grd files.")
-endif()
-
-if(${DISABLE_HWM14})
-  message(WARNING "HWM14 wind model will *NOT* be compiled.")
-  add_definitions(-DGROOPS_DISABLE_HWM14)
-endif()
-
-if(${DISABLE_NRLMSIS})
-  message(WARNING "NRLMSIS thermospheric model will *NOT* be compiled.")
-  add_definitions(-DGROOPS_DISABLE_NRLMSIS)
-endif()
-
-if(${DISABLE_JB2008})
-  message(WARNING "JB2008 thermospheric model will *NOT* be compiled.")
-  add_definitions(-DGROOPS_DISABLE_JB2008)
-endif()
-
-if(${DISABLE_IGRF})
-  message(WARNING "IGRF magnetic field model will *NOT* be compiled.")
-  add_definitions(-DGROOPS_DISABLE_IGRF)
-endif()
-
-if(${DISABLE_IERS})
-  message(WARNING "IERS software routines will *NOT* be compiled.")
-  add_definitions(-DGROOPS_DISABLE_IERS)
+  if(EXPAT_INCLUDE_DIRS)
+    target_include_directories(groopscore PRIVATE ${EXPAT_INCLUDE_DIRS})
+  endif()
+  list(APPEND BASE_LIBRARIES ${EXPAT_LIBRARIES})
 endif()
 
 # =========================================
 
+# Helper for optional library + header pairs
+function(groops_optional_lib var_prefix lib_name header_name define_name warn_msg)
+  find_library(LIB_${var_prefix} ${lib_name})
+  find_path(${var_prefix}_INCLUDE_DIR NAMES ${header_name})
+  if(NOT DISABLE_${var_prefix} AND LIB_${var_prefix} AND ${var_prefix}_INCLUDE_DIR)
+    target_include_directories(groopscore PRIVATE ${${var_prefix}_INCLUDE_DIR})
+    set(BASE_LIBRARIES ${BASE_LIBRARIES} ${LIB_${var_prefix}} PARENT_SCOPE)
+  else()
+    target_compile_definitions(groopscore PUBLIC ${define_name})
+    message(WARNING "${warn_msg}")
+  endif()
+endfunction()
+
+groops_optional_lib(ERFA   erfa   erfa.h   GROOPS_DISABLE_ERFA
+  "ERFA not found or disabled (https://github.com/liberfa). GROOPS cannot compute Earth rotation from IERS EOP files.")
+groops_optional_lib(Z      z      zlib.h   GROOPS_DISABLE_Z
+  "zlib not found or disabled (https://www.zlib.net). GROOPS cannot read/write compressed *.gz files.")
+groops_optional_lib(NETCDF netcdf netcdf.h GROOPS_DISABLE_NETCDF
+  "netCDF not found or disabled (https://www.unidata.ucar.edu/software/netcdf). GROOPS cannot convert netCDF *.grd files.")
+groops_optional_lib(FFTW   fftw3  fftw3.h  GROOPS_DISABLE_FFTW
+  "FFTW not found or disabled (https://www.fftw.org). Skipped.")
+
+# External source toggles
+foreach(model IN ITEMS HWM14 NRLMSIS JB2008 IGRF IERS)
+  if(DISABLE_${model})
+    message(WARNING "${model} will *NOT* be compiled.")
+    target_compile_definitions(groopscore PUBLIC GROOPS_DISABLE_${model})
+  endif()
+endforeach()
+
+# =========================================
+
+# Single-process executable
 add_executable(groops ${PROJECT_SOURCE_DIR}/parallel/parallelSingle.cpp $<TARGET_OBJECTS:groopscore>)
-target_link_libraries(groops ${BASE_LIBRARIES})
-
-install(TARGETS groops DESTINATION bin)
+target_include_directories(groops PRIVATE ${PROJECT_SOURCE_DIR})
+target_link_libraries(groops PRIVATE ${BASE_LIBRARIES})
+install(TARGETS groops RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 
 # =========================================
 
+# MPI executable
 find_package(MPI COMPONENTS CXX)
 if(MPI_FOUND)
-  include_directories(${MPI_CXX_INCLUDE_PATH})
   add_executable(groopsMPI ${PROJECT_SOURCE_DIR}/parallel/parallelCluster.cpp $<TARGET_OBJECTS:groopscore>)
+  target_include_directories(groopsMPI PRIVATE ${PROJECT_SOURCE_DIR})
+  target_link_libraries(groopsMPI PRIVATE ${BASE_LIBRARIES})
 
-  target_link_libraries(groopsMPI ${BASE_LIBRARIES} ${MPI_CXX_LIBRARIES})
-  if(MPI_COMPILE_FLAGS)
-    set_target_properties(groopsMPI PROPERTIES COMPILE_FLAGS "${MPI_CXX_COMPILE_FLAGS}")
+  if(TARGET MPI::MPI_CXX)
+    target_link_libraries(groopsMPI PRIVATE MPI::MPI_CXX)
+  else()
+    if(MPI_CXX_INCLUDE_PATH)
+      target_include_directories(groopsMPI PRIVATE ${MPI_CXX_INCLUDE_PATH})
+    endif()
+    if(MPI_COMPILE_FLAGS)
+      separate_arguments(MPI_COMPILE_FLAGS_LIST NATIVE_COMMAND "${MPI_COMPILE_FLAGS}")
+      target_compile_options(groopsMPI PRIVATE ${MPI_COMPILE_FLAGS_LIST})
+    endif()
+    target_link_libraries(groopsMPI PRIVATE ${MPI_CXX_LIBRARIES})
+    if(MPI_LINK_FLAGS)
+      separate_arguments(MPI_LINK_FLAGS_LIST NATIVE_COMMAND "${MPI_LINK_FLAGS}")
+      target_link_options(groopsMPI PRIVATE ${MPI_LINK_FLAGS_LIST})
+    endif()
   endif()
-  if(MPI_LINK_FLAGS)
-    set_target_properties(groopsMPI PROPERTIES LINK_FLAGS "${MPI_CXX_LINK_FLAGS}")
-  endif()
-  install(TARGETS groopsMPI DESTINATION bin)
+  install(TARGETS groopsMPI RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 else()
   message(WARNING "A GROOPS executable for MPI parallel computing will *NOT* be created.")
 endif()

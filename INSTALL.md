@@ -24,6 +24,7 @@ Optional libraries and tools add extra capabilities and are not required for a b
 - [NetCDF](https://www.unidata.ucar.edu/software/netcdf) for reading and writing NetCDF files
 - [zlib](https://zlib.net) for reading and writing compressed files
 - [liberfa](https://github.com/liberfa/erfa) (Essential Routines for Fundamental Astronomy) for high-precision Earth rotation
+- [fftw](https://www.fftw.org) for accelerating FFT computations.
 - An implementation of the Message Passing Interface (MPI), such as [MPICH](https://www.mpich.org/) or [Microsoft MPI](https://docs.microsoft.com/en-us/message-passing-interface/microsoft-mpi), to run resource-intensive tasks in parallel across distributed systems
 - [Generic Mapping Tools (GMT)](https://www.generic-mapping-tools.org/) for visualizing data sets
 
@@ -291,6 +292,7 @@ Available variables are
 - `DISABLE_IERS`,
 - `DISABLE_ERFA`,
 - `DISABLE_Z`,
-- `DISABLE_NETCDF`.
+- `DISABLE_NETCDF`,
+- `DISABLE_FFTW`.
 
 Instead of passing them to CMake, they can also be defined in [source/base/portable.h](source/base/portable.h).

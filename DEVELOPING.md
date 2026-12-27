@@ -278,8 +278,6 @@ Usage:
 
 ## Code Style & Naming Conventions
 
-Consistent formatting and naming keep the GROOPS codebase readable, predictable, and easy to navigate across hundreds of programs and classes.
-
 ### Formatting & Layout
 
 - Use 2 spaces per indentation level; do not use tab characters.
@@ -304,7 +302,7 @@ Consistent formatting and naming keep the GROOPS codebase readable, predictable,
 
 | Construct | Convention | Examples |
 | :--- | :--- | :--- |
-| **Classes, Types, Namespaces** | `PascalCase`       | `InstrumentFile`, `OrbitArc`, `StarCameraArc` |
+| **Classes, Types, Namespaces** | `PascalCase`       | `InstrumentFile`, `OrbitArc`, `Matrix` |
 | **Functions, Methods**         | `camelCase`        | `readArc()`, `checkSynchronized()`, `myRank()` |
 | **Variables**                  | `camelCase`        | `arcNo`, `fileNameOrbit`, `process` |
 | **Constants, Enum Values**     | `UPPER_SNAKE_CASE` | `LIGHT_VELOCITY`, `PI`, `TRUE`, `FALSE` |

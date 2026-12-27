@@ -24,6 +24,7 @@
 // #define GROOPS_DISABLE_ERFA     // compile without ERFA library
 // #define GROOPS_DISABLE_Z        // compile without Z library
 // #define GROOPS_DISABLE_NETCDF   // compile without NETCDF library
+// #define GROOPS_DISABLE_FFTW     // compile without FFTW library
 
 /// Disable external sources
 // #define GROOPS_DISABLE_NRLMSIS    // do not use external/nrlmsis2 sources

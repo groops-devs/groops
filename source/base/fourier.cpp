@@ -13,6 +13,10 @@
 #include "base/importStd.h"
 #include "base/matrix.h"
 #include "base/fourier.h"
+#include <complex.h>
+#ifndef GROOPS_DISABLE_FFTW
+#include <fftw3.h>
+#endif
 
 /***********************************************/
 
@@ -48,6 +52,7 @@ static inline void butterfly3(std::complex<Double> *f, const std::vector<std::co
 
 static inline void butterfly4(std::complex<Double> *f, const std::vector<std::complex<Double>> &twiddles, UInt step, UInt m, Bool inverse)
 {
+  const Double sign = inverse ? -1. : 1.;
   for(UInt i=0; i<m; i++)
   {
     const auto t0 = f[i+  m] * twiddles[  i*step];
@@ -55,7 +60,7 @@ static inline void butterfly4(std::complex<Double> *f, const std::vector<std::co
     const auto t2 = f[i+3*m] * twiddles[3*i*step];
     const auto t3 = t0   + t2;
     const auto t4 = f[i] - t1;
-    const auto t5 = std::complex<Double>(+t0.imag()-t2.imag(), -t0.real()+t2.real()) * ((inverse) ? -1. : 1.);
+    const auto t5 = std::complex<Double>(+t0.imag()-t2.imag(), -t0.real()+t2.real()) * sign;
     f[i]    += t1;
     f[i+2*m] = f[i] - t3;
     f[i]    += t3;
@@ -97,6 +102,8 @@ static inline void butterfly5(std::complex<Double> *f, const std::vector<std::co
 // perform the butterfly for one stage of a mixed radix FFT.
 static inline void butterfly(std::complex<Double> *f, const std::vector<std::complex<Double>> &twiddles, UInt step, UInt m, UInt p)
 {
+  const UInt count = twiddles.size();
+  auto twiddlesEndPtr = twiddles.data() + count;
   std::vector<std::complex<Double>> t(p);
   for(UInt u=0; u<m; u++)
   {
@@ -104,9 +111,18 @@ static inline void butterfly(std::complex<Double> *f, const std::vector<std::com
       t[i] = f[i*m+u];
     for(UInt i=0; i<p; i++)
     {
-      f[i*m+u] = t[0];
+      const UInt baseIdx = (step*(i*m+u))%count;
+      auto twiddlesPtr = twiddles.data();
+      auto tPtr = &t[1];
+      std::complex<Double> sum = t[0];
       for(UInt k=1; k<p; k++)
-        f[i*m+u] += t[k] * twiddles[(k*step*(i*m+u))%twiddles.size()];
+      {
+        twiddlesPtr += baseIdx;
+        if(twiddlesPtr >= twiddlesEndPtr)
+          twiddlesPtr -= count;
+        sum += *(tPtr++) * *twiddlesPtr;
+      }
+      f[i*m+u] = sum;
     }
   }
 }
@@ -117,7 +133,7 @@ static inline std::vector<UInt> computeRadix(UInt n)
 {
   std::vector<UInt> factors;
   UInt p = 4; // factor out powers of 4, powers of 2, then any remaining primes
-  do
+  while(n > 1)
   {
     while(n % p)
     {
@@ -129,8 +145,6 @@ static inline std::vector<UInt> computeRadix(UInt n)
     factors.push_back(p);
     factors.push_back(n);
   }
-  while(n > 1);
-
   return factors;
 }
 
@@ -170,21 +184,32 @@ std::vector<std::complex<Double>> Fourier::fft(const Vector &data)
   try
   {
     const UInt count = data.rows();
+    if(count == 0)
+      return {};
+    if(count == 1)
+      return {data(0)};
 
-    std::vector<std::complex<Double>> input(count);
+    std::vector<std::complex<Double>> input(count), output(count);
     for(UInt i=0; i<count; i++)
       input[i] = data(i);
 
+#ifdef GROOPS_DISABLE_FFTW
     // compute twiddle factors
     std::vector<std::complex<Double>> twiddles(count);
-    for(UInt i=0; i<twiddles.size(); i++)
-      twiddles[i] = std::exp(std::complex<Double>(0, -2*PI*i/count));
+    const Double omega = -2.*PI/count;
+    for(UInt i=0; i<count; i++)
+      twiddles[i] = std::complex<Double>(std::cos(omega*i), std::sin(omega*i));
 
-    std::vector<std::complex<Double>> F(twiddles.size());
     std::vector<UInt> factors = computeRadix(twiddles.size());
-    recursiveFft(FALSE/*inverse*/, F.data(), input.data(), factors.data(), twiddles, 1);
-    F.resize((count+2)/2);
-    return F;
+    recursiveFft(FALSE/*inverse*/, output.data(), input.data(), factors.data(), twiddles, 1);
+#else
+    fftw_plan plan = fftw_plan_dft_1d(count, reinterpret_cast<fftw_complex*>(input.data()), reinterpret_cast<fftw_complex*>(output.data()), FFTW_FORWARD, FFTW_ESTIMATE);
+    fftw_execute(plan);
+    fftw_destroy_plan(plan);
+#endif
+
+    output.resize((count+2)/2);
+    return output;
   }
   catch(std::exception &e)
   {
@@ -198,25 +223,38 @@ Vector Fourier::synthesis(const std::vector<std::complex<Double>> &F, Bool count
 {
   try
   {
+    if(F.empty())
+      return Vector();
+    if(F.size() == 1)
+      return Vector(1, F[0].real());
+
     const UInt count = 2*F.size() - (countEven ? 2 : 1);
 
-    // extent input symmetric
-    std::vector<std::complex<Double>> F2(count);
+    // extend input symmetrically
+    std::vector<std::complex<Double>> F2(count), F3(count);
     F2[0] = F[0];
     for(UInt i=1; i<F.size(); i++)
     {
       F2[i]       = F[i];
       F2[count-i] = std::conj(F[i]);
     }
+    if(countEven)
+      F2[F.size()-1] = std::complex<Double>(F.back().real(), 0.0);
 
+#ifdef GROOPS_DISABLE_FFTW
     // compute twiddle factors
     std::vector<std::complex<Double>> twiddles(count);
-    for(UInt i=0; i<twiddles.size(); i++)
-      twiddles[i] = std::exp(std::complex<Double>(0, 2*PI*i/count));
+    const Double omega = 2.*PI/count;
+    for(UInt i=0; i<count; i++)
+      twiddles[i] = std::complex<Double>(std::cos(omega*i), std::sin(omega*i));
 
-    std::vector<std::complex<Double>> F3(twiddles.size());
-    std::vector<UInt> factors = computeRadix(twiddles.size());
+    const std::vector<UInt> factors = computeRadix(count);
     recursiveFft(TRUE/*inverse*/, F3.data(), F2.data(), factors.data(), twiddles, 1);
+#else
+    fftw_plan plan = fftw_plan_dft_1d(count, reinterpret_cast<fftw_complex*>(F2.data()), reinterpret_cast<fftw_complex*>(F3.data()), FFTW_BACKWARD, FFTW_ESTIMATE);
+    fftw_execute(plan);
+    fftw_destroy_plan(plan);
+#endif
 
     Vector data(count);
     for(UInt i=0; i<F3.size(); i++)
@@ -245,10 +283,10 @@ void Fourier::complex2AmplitudePhase(const std::vector<std::complex<Double>> &F,
 {
   amplitude = Vector(F.size());
   phase     = Vector(F.size());
-  for(UInt k = 0; k<F.size(); k++)
+  for(UInt k=0; k<F.size(); k++)
   {
-    phase(k)     = std::atan2(F.at(k).imag(), F.at(k).real());
-    amplitude(k) = std::abs(F.at(k));
+    phase(k)     = std::atan2(F[k].imag(), F[k].real());
+    amplitude(k) = std::abs(F[k]);
   }
 }
 
@@ -309,7 +347,7 @@ Vector Fourier::psd2covariance(const Vector &psd, Double dt)
 {
   try
   {
-    Vector cov = 0.25/(dt*(psd.rows()-1))*psd; // from  one sided PSD
+    Vector cov = 0.25/(dt*(psd.rows()-1))*psd; // from one sided PSD
     cosTransformation(cov);
     return cov;
   }
