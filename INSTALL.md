@@ -91,7 +91,7 @@ This installation guide assumes that the GROOPS source code is located in `C:\gr
              mingw-w64-ucrt-x86_64-ninja
    # optional packages:
    pacman -S mingw-w64-ucrt-x86_64-qt6-base mingw-w64-ucrt-x86_64-qt6-svg \
-             mingw-w64-ucrt-x86_64-msmpi mingw-w64-ucrt-x86_64-netcdf \
+             mingw-w64-ucrt-x86_64-msmpi mingw-w64-ucrt-x86_64-netcdf mingw-w64-ucrt-x86_64-fftw\
              mingw-w64-ucrt-x86_64-meson
    ```
    Optional packages are not required for the installation, but are needed to enable the full functionality of GROOPS.
@@ -178,7 +178,7 @@ This installation guide assumes that the GROOPS source code is located in `$HOME
      sudo apt update
      sudo apt install git g++ gfortran cmake ninja-build libexpat1-dev libopenblas-dev qt6-base-dev qt6-svg-dev
      # optional packages:
-     sudo apt install libnetcdf-dev liberfa-dev mpi-default-dev gmt gmt-gshhg
+     sudo apt install libnetcdf-dev liberfa-dev mpi-default-dev gmt gmt-gshhg libfftw3-dev
      ```
 
    - **Fedora** (`dnf`)
@@ -186,7 +186,7 @@ This installation guide assumes that the GROOPS source code is located in `$HOME
      sudo dnf check-update
      sudo dnf install git gcc-c++ gcc-fortran cmake ninja-build expat-devel openblas-devel qt6-qtbase-devel qt6-qtsvg-devel
      # optional packages:
-     sudo dnf install netcdf-devel erfa-devel openmpi-devel GMT gshhg-gmt-nc4
+     sudo dnf install netcdf-devel erfa-devel openmpi-devel GMT gshhg-gmt-nc4 fftw-devel
      ```
 
    - **openSUSE** (`zypper`)
@@ -194,7 +194,7 @@ This installation guide assumes that the GROOPS source code is located in `$HOME
      sudo zypper refresh
      sudo zypper install git gcc-c++ gcc-fortran cmake ninja libexpat-devel openblas-devel qt6-base-devel qt6-svg-devel
      # optional packages:
-     sudo zypper install netcdf-devel erfa-devel openmpi-devel gmt
+     sudo zypper install netcdf-devel erfa-devel openmpi-devel gmt fftw3-devel
      ```
 
    - **Arch Linux** (`pacman`)
@@ -202,10 +202,17 @@ This installation guide assumes that the GROOPS source code is located in `$HOME
      sudo pacman -Syu
      sudo pacman -S git gcc gcc-fortran cmake ninja expat openblas qt6-base qt6-svg
      # optional packages:
-     sudo pacman -S netcdf erfa openmpi gmt
+     sudo pacman -S netcdf erfa openmpi gmt fftw
      ```
 
-2. Compile and install GROOPS:
+2. Get the source code:
+
+   ```bash
+   cd $HOME
+   git clone https://github.com/groops-devs/groops.git
+   ```
+
+3. Compile and install GROOPS:
 
    ```bash
    mkdir -p $HOME/groops/source/build && cd $HOME/groops/source/build
@@ -213,7 +220,7 @@ This installation guide assumes that the GROOPS source code is located in `$HOME
    ninja && ninja install
    ```
 
-3. Install the Graphical User Interface (GUI):
+4. Compile and install the Graphical User Interface (GUI):
 
    ```bash
    mkdir -p $HOME/groops/gui/build && cd $HOME/groops/gui/build
@@ -221,7 +228,7 @@ This installation guide assumes that the GROOPS source code is located in `$HOME
    ninja && ninja install
    ```
 
-4. Add path of the executables to your system PATH:
+5. Add path of the executables to your system PATH:
    ```bash
    echo 'export PATH="$PATH:$HOME/groops/bin"' >> "$HOME/.bashrc"
    source "$HOME/.bashrc"
@@ -246,7 +253,14 @@ This guide assumes that the GROOPS source code is located in `$HOME/groops`.
    Optional packages are not required for the installation, but are needed to enable the full functionality of GROOPS.
    If a package is missing, please check whether the remaining packages can still be installed.
 
-2. Compile and install GROOPS:
+2. Get the source code:
+
+   ```bash
+   cd $HOME
+   git clone https://github.com/groops-devs/groops.git
+   ```
+
+3. Compile and install GROOPS:
 
    ```bash
    mkdir -p $HOME/groops/source/build && cd $HOME/groops/source/build
@@ -256,7 +270,7 @@ This guide assumes that the GROOPS source code is located in `$HOME/groops`.
    ninja && ninja install
    ```
 
-3. Install the Graphical User Interface (GUI):
+4. Compile and install the Graphical User Interface (GUI):
 
    ```bash
    mkdir -p $HOME/groops/gui/build && cd $HOME/groops/gui/build
@@ -265,7 +279,7 @@ This guide assumes that the GROOPS source code is located in `$HOME/groops`.
    ninja && ninja install
    ```
 
-4. Add path of the executables to your system PATH:
+5. Add path of the executables to your system PATH:
 
    ```bash
    echo 'export PATH="$PATH:$HOME/groops/bin"' >> "$HOME/.zshrc"
